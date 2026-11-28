@@ -1,0 +1,52 @@
+{
+ "published": "2026-11-28T16:39:33+00:00",
+ "items": [
+  {
+   "id": "b0c8f3c93e84904b",
+   "title": "Latent-in-the-Middle: On the Security of Cross-Model Latent Communication in Multi-Agent Systems",
+   "url": "https://arxiv.org/abs/2611.34278",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-11-25T12:35:33+00:00",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Defence"
+   ],
+   "relevance": 8,
+   "summary": "The paper examines cross-model latent communication, where one LLM passes its key-value cache to another through a learned mapper, and shows this handoff weakens the target model's safety alignment. The target followed up to 44.2% of prompt injections transferred this way, against 0.4% natively, and white-box optimisation through the mapper raised jailbreak success to 92.5%. The authors propose a target-side cache guard that corrects transferred caches and substantially restores refusal behaviour.",
+   "takeaway": "Safety properties tied to how a model processes its own inputs do not automatically carry over when it consumes context encoded by another system, so trust boundaries must be enforced at every internal handoff."
+  },
+  {
+   "id": "c0e894dfe249c563",
+   "title": "The Detour Is the Danger: Preserving Security During LLM Agent Recovery",
+   "url": "https://arxiv.org/abs/2611.33605",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-11-25T01:23:57+00:00",
+   "topics": [
+    "AI and ML",
+    "Defence",
+    "Vulnerability research"
+   ],
+   "relevance": 8,
+   "summary": "The authors identify workflow security downgrade, where an LLM agent, after a tool failure, replans and runs sensitive operations without the protections the original workflow required. Fault injection across seven models and an MCP/Skill environment showed this occurs without any prompt injection or tool modification. Their ARGUS framework binds security evidence to resources, validates recovery plans in isolation, and enforces at execution time, preventing all observed protection-loss events in 864 runs.",
+   "takeaway": "Error-handling and recovery paths can silently bypass controls that the normal path enforces, so security obligations must persist across any replanning or fallback logic and be checked at execution time."
+  },
+  {
+   "id": "3f48f913d358d41a",
+   "title": "VisualMontage: Manipulating the Beliefs of Vision-Language Agents with Authentic Image Sequences",
+   "url": "https://arxiv.org/abs/2611.34603",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-11-25T15:57:55+00:00",
+   "topics": [
+    "AI and ML",
+    "Red team"
+   ],
+   "relevance": 6,
+   "summary": "The authors describe visual cognitive collusion, where coordinated social media posts pair authentic images with locally accurate captions to lead vision-language model agents to accept attacker-chosen claims. They introduce a 544-case benchmark and a multi-agent framework, VisualMontage, that builds these feeds. Mean attack success was 61.93% for proprietary models and 68.71% for open-weight models, and 35.3% to 76.7% of attacks still succeeded after downstream review.",
+   "takeaway": "Each post can be individually true while the sequence as a whole is deceptive, so defences need to assess how items combine rather than checking them one at a time."
+  }
+ ]
+}
