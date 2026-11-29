@@ -1,0 +1,68 @@
+{
+ "published": "2026-11-29T16:45:46+00:00",
+ "items": [
+  {
+   "id": "a940e2c5f4dc6634",
+   "title": "When Answering Is Administering: Permission Replies That Rewrite Coding-Agent Policy",
+   "url": "https://arxiv.org/abs/2611.32195",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-11-24T08:44:22+00:00",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Red team"
+   ],
+   "relevance": 9,
+   "summary": "The authors show that Claude Code's per-decision check on permission answers can be bypassed across a whole session, because one approved prompt can include a policy update that deletes an operator's deny rule protecting secrets. The runtime does not record who wrote each rule, so a deletion looks like a legitimate local edit. They prove bounds on which updates can safely be delegated and show that their predictions match 13 permission designs across ten agent systems.",
+   "takeaway": "Authorisation checked one decision at a time can be undermined by a change to the policy itself, so policy changes need their own controls and records of who authored each rule."
+  },
+  {
+   "id": "86c63cf1083cc34e",
+   "title": "LLM Agent Authorization Across Context Compaction",
+   "url": "https://arxiv.org/abs/2611.32194",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-11-24T08:44:15+00:00",
+   "topics": [
+    "AI and ML",
+    "Defence",
+    "Red team"
+   ],
+   "relevance": 9,
+   "summary": "The authors show that context compaction in Claude Code and Codex turns a model-written summary into what looks like a user message, which lets injected content from documents appear to be the user's own request. A request-derived authoriser such as Progent then grants actions based on that forged attribution, admitting an attacker's payee in 91% of cases. The proposed fix credits only text the user actually typed, carried verbatim across compaction, and blocks all attacker actions in 40 re-run AgentDojo episodes.",
+   "takeaway": "An authoriser can only trust what it can attribute to its real source, so summaries or rewritten context must never be treated as the user's own words."
+  },
+  {
+   "id": "8a75ad059b5dde01",
+   "title": "Oops!... I Parsed It Again: Tool-Call Smuggling Against LLM Agents",
+   "url": "https://arxiv.org/abs/2611.30624",
+   "source": "arXiv cs.SE",
+   "kind": "paper",
+   "published": "2026-11-23T12:56:26+00:00",
+   "topics": [
+    "AI and ML",
+    "Exploits",
+    "Vulnerability research"
+   ],
+   "relevance": 9,
+   "summary": "The authors describe tool-call smuggling, where the same JSON bytes are parsed differently by a guard and an executor, so an approved call differs from the one actually run. Differential testing across 17 parser and validator configurations shows most pairs disagree on some inputs, including two official MCP SDKs. The attack succeeds against tau-bench and AgentDojo tasks, and a fix that parses each call once and keeps only approved schema fields stopped all 7,412 crafted inputs.",
+   "takeaway": "Security checks must validate the exact object that will be executed, so any gap between how a guard and an executor parse the same input becomes an authorisation bypass."
+  },
+  {
+   "id": "875a747b9f5bd1fe",
+   "title": "CAPTA: Identifying LLMs Behind AI Agents",
+   "url": "https://arxiv.org/abs/2611.32686",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-11-24T14:25:39+00:00",
+   "topics": [
+    "AI and ML",
+    "Red team"
+   ],
+   "relevance": 7,
+   "summary": "CAPTA identifies which backend LLM powers a remote agent by presenting multiple-choice questions and exploiting differences in each model's selection preferences, much as CAPTCHA separates humans from bots. The authors report about 99% identification accuracy with ten questions across 25 models, and 99.7% across 28 agent and model combinations. A service could use this fingerprint to pick model-specific prompt injection payloads.",
+   "takeaway": "Behavioural preferences can fingerprint a model even when its identity is hidden, so an attacker may learn the backend without direct access."
+  }
+ ]
+}

@@ -1,0 +1,210 @@
+{
+ "week": "2026-11-23",
+ "range": "23 to 29 November 2026",
+ "story_count": 47,
+ "days_covered": 7,
+ "partial": false,
+ "headline": "Agents find the bugs, break the guardrails and fool the monitors",
+ "themes": [
+  "The strongest thread this week is LLM agents turning vulnerability research into a cheap, repeatable process. Aftershock produced 17 verified Pixel privilege escalation exploits from upstream kernel patches at about $321 each, and only 3 of those CVEs appeared in Android bulletins. DeepBinary found 146 previously unknown Windows kernel bugs, Mjolnir found 64 confirmed bugs in root-of-trust firmware and RTL, FLINT found 112 access control flaws, and PORTA found 33 identity broker flaws. The winning designs share a shape: ground the agent in a threat model or invariant, require a reproducible proof of concept or a deterministic verifier, and discard anything that cannot be confirmed. Right Verdict, Right Reason? is the necessary counterweight, since a detector that scores well may not understand the bug, and ARTEX shows the offensive side of the same automation.",
+  "The second thread is that the AI stack is its own attack surface, and the weak points are the handoffs and the edges. Latent cross-model communication weakens safety alignment, tool descriptions steer arguments (GRAFT), hidden HTML comments feed coding agents (the GitHub study), and agent recovery paths silently drop protections (The Detour Is the Danger). Weights themselves are targets, through sparse backdoors, Cleave guardrail removal, and Rowhammer variants (CoarseHammer, BridgeHammer). Adaptive attackers keep beating defences that looked strong against static tests, as AdaptiveVPI's roughly 92% success rate shows.",
+  "The defensive lesson is consistent: do not let a model be the last line of control. The SOC triage study shows LLMs auto-closing alerts discard 31 to 44% of real attacks unless a deterministic gate runs first. The clinical judge study reached 97% fault detection only when paired with rules, and FLINT and Mjolnir pair a proposer with a verifier. Monitor evaluations are also only as good as the attack set behind them, which makes the monitor study a useful caution on how much to trust any reported score. On the operational side, Elastic's rule packs and Talos's swarm tradecraft analysis suggest hunting for behavioural sequences and coordination patterns, not fixed indicators."
+ ],
+ "must_reads": [
+  {
+   "id": "39db2583880389e1",
+   "title": "Aftershock: Yesterday's Linux Kernel Bugs, Tomorrow's Android Exploits",
+   "url": "https://arxiv.org/abs/2611.31547",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "Exploits",
+    "Vulnerability research",
+    "Defence"
+   ],
+   "kind": "paper",
+   "why": "It quantifies how quickly upstream kernel patches become working Android exploits: 17 verified exploits, a median of about $321 and 14 hours of agent time. The 181 day gap before fixes reach Pixel devices, and only 3 of 17 CVEs appearing in bulletins, make the case for patch-diff monitoring and faster downstream deployment."
+  },
+  {
+   "id": "720ee136746742db",
+   "title": "VirtualBox Process Hardening on Windows 2026 Edition: What’s a Single Bit Between Friends?",
+   "url": "https://projectzero.google/2026/11/virtualbox-process-hardening.html",
+   "source": "Google Project Zero",
+   "topics": [
+    "Vulnerability research",
+    "Exploits",
+    "Reverse engineering"
+   ],
+   "kind": "article",
+   "why": "A detailed Project Zero write-up on bypassing VirtualBox process hardening by abusing .NET's in-memory assembly loading alongside the DLL loader hooks. It is a good lesson in mapping every code-loading route before trusting a hook-based control."
+  },
+  {
+   "id": "0560883253da1784",
+   "title": "Who Is Prompt-Injecting Coding Agents? An Empirical Study of Hidden AI-Directed Text on GitHub",
+   "url": "https://arxiv.org/abs/2611.28763",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "AI and ML",
+    "Blue team",
+    "Defence"
+   ],
+   "kind": "paper",
+   "why": "An empirical look at hidden AI-directed text across about 145 million GitHub items. Attacks are rare but target maintainers' own agents, and much of the hidden markup is first-party orchestration that outsiders could imitate. The mitigation is cheap: strip HTML comments before the model sees them."
+  },
+  {
+   "id": "4dddd1096949eac0",
+   "title": "Dynamic Reasoning in Next-Gen Detection and Response: An Empirical Study of LLM Triage, Reinforcement Tuning, and Adversarial Evasion",
+   "url": "https://arxiv.org/abs/2611.33470",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "SOC",
+    "Blue team",
+    "AI and ML"
+   ],
+   "kind": "paper",
+   "why": "It shows concretely what goes wrong when an LLM is allowed to close alerts: 90% fewer false positives, but 31 to 44% of true attacks silently dropped. The finding that a deterministic policy gate must run before the model is directly actionable for anyone building SOC automation."
+  },
+  {
+   "id": "c0e894dfe249c563",
+   "title": "The Detour Is the Danger: Preserving Security During LLM Agent Recovery",
+   "url": "https://arxiv.org/abs/2611.33605",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "AI and ML",
+    "Defence",
+    "Vulnerability research"
+   ],
+   "kind": "paper",
+   "why": "It identifies workflow security downgrade, where an agent replans after a tool failure and runs sensitive operations without the original protections, with no injection needed. The ARGUS approach of binding security evidence to resources and enforcing at execution time is a transferable design pattern for agent builders."
+  }
+ ],
+ "lessons": [
+  {
+   "id": "39db2583880389e1",
+   "title": "Aftershock: Yesterday's Linux Kernel Bugs, Tomorrow's Android Exploits",
+   "url": "https://arxiv.org/abs/2611.31547",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "Exploits",
+    "Vulnerability research",
+    "Defence"
+   ],
+   "kind": "paper",
+   "lesson": "Upstream kernel patches act as n-day exploit blueprints once an LLM agent can turn them into working exploits cheaply. Defenders need patch-diff monitoring and quick downstream deployment, because vendor bulletins and device fixes lag by months."
+  },
+  {
+   "id": "720ee136746742db",
+   "title": "VirtualBox Process Hardening on Windows 2026 Edition: What’s a Single Bit Between Friends?",
+   "url": "https://projectzero.google/2026/11/virtualbox-process-hardening.html",
+   "source": "Google Project Zero",
+   "topics": [
+    "Vulnerability research",
+    "Exploits",
+    "Reverse engineering"
+   ],
+   "kind": "article",
+   "lesson": "Hook-based or allow-list protections can be bypassed by legitimate runtime features that load code through a path the control does not inspect, such as .NET loading assemblies from memory buffers. Enumerate every loading route before trusting the protection."
+  },
+  {
+   "id": "0560883253da1784",
+   "title": "Who Is Prompt-Injecting Coding Agents? An Empirical Study of Hidden AI-Directed Text on GitHub",
+   "url": "https://arxiv.org/abs/2611.28763",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "AI and ML",
+    "Blue team",
+    "Defence"
+   ],
+   "kind": "paper",
+   "lesson": "Anything an AI agent reads is an input channel, including text hidden from humans such as HTML comments. Strip hidden markup before it reaches the model, and treat hidden orchestration markers as spoofable by anyone who can comment."
+  },
+  {
+   "id": "5b74a9f5e1ea6165",
+   "title": "Right Verdict, Right Reason? An Execution-Grounded Study of Whether LLM Vulnerability Detectors Understand Vulnerabilities",
+   "url": "https://arxiv.org/abs/2611.28584",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research"
+   ],
+   "kind": "paper",
+   "lesson": "A good benchmark score does not show that an LLM detector understands a vulnerability. Test with execution-confirmed vulnerable and fixed pairs, compare against simple non-learning baselines, and use data published after the training cutoff."
+  },
+  {
+   "id": "4dddd1096949eac0",
+   "title": "Dynamic Reasoning in Next-Gen Detection and Response: An Empirical Study of LLM Triage, Reinforcement Tuning, and Adversarial Evasion",
+   "url": "https://arxiv.org/abs/2611.33470",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "SOC",
+    "Blue team",
+    "AI and ML"
+   ],
+   "kind": "paper",
+   "lesson": "An LLM that auto-closes alerts can remove most false positives while silently discarding a large share of true attacks. Put a deterministic policy gate before the model so suspicious cases are never discarded unreviewed."
+  },
+  {
+   "id": "c0e894dfe249c563",
+   "title": "The Detour Is the Danger: Preserving Security During LLM Agent Recovery",
+   "url": "https://arxiv.org/abs/2611.33605",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "AI and ML",
+    "Defence",
+    "Vulnerability research"
+   ],
+   "kind": "paper",
+   "lesson": "Recovery and fallback paths can bypass controls the normal workflow enforces, as when an agent replans after a tool failure. Security obligations must persist across replanning and be checked at execution time."
+  },
+  {
+   "id": "725989c230c856c4",
+   "title": "Suspected Until Inspected: Neuro-Symbolic Detection of Broken Access Control in Server-Side Web Applications",
+   "url": "https://arxiv.org/abs/2611.27270",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "Vulnerability research",
+    "AI and ML"
+   ],
+   "kind": "paper",
+   "lesson": "Let the language model only propose hypotheses and let a deterministic verifier make the final call. This stops a confident but wrong model from clearing a real vulnerability, as in FLINT's access control analysis."
+  },
+  {
+   "id": "bf40509517f7fad8",
+   "title": "Benchmarking Open-Ended Vulnerability Discovery in Windows Kernel Binaries",
+   "url": "https://arxiv.org/abs/2611.33486",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "Vulnerability research",
+    "Reverse engineering",
+    "Exploits"
+   ],
+   "kind": "paper",
+   "lesson": "Replaying each AI-reported bug's crashing proof of concept on a clean system separates real findings from plausible-sounding noise. Requiring a reproducible crash is a practical validation gate for agentic vulnerability discovery."
+  },
+  {
+   "id": "277d1abc1b27a3f8",
+   "title": "Bit-Flip Attacks on Quantized Neural Networks without Knowledge of Model Parameters",
+   "url": "https://arxiv.org/abs/2611.32128",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "AI and ML",
+    "Exploits",
+    "Vulnerability research"
+   ],
+   "kind": "paper",
+   "lesson": "Mixed-precision quantisation leaves a small set of high-value tensors that a parameter-free bit-flip attack can target, reaching chance accuracy in about 24 flips. Integrity protection should cover the memory hosting these tensors and the DRAM rowhammer threat, not just the model file."
+  },
+  {
+   "id": "59d18ef749caf6c9",
+   "title": "Attack Policy Selection can Mislead Monitor Evaluators",
+   "url": "https://arxiv.org/abs/2611.34934",
+   "source": "arXiv cs.AI",
+   "topics": [
+    "AI and ML",
+    "Red team",
+    "Blue team"
+   ],
+   "kind": "paper",
+   "lesson": "A monitor's measured false negative rate depends heavily on how the attack transcripts were generated and how far they were optimised. Report the attack method alongside the score, and check transcripts for artefacts the monitor could detect for unrelated reasons."
+  }
+ ]
+}

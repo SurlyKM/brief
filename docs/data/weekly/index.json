@@ -1,6 +1,11 @@
 {
  "issues": [
   {
+   "week": "2026-11-23",
+   "range": "23 to 29 November 2026",
+   "headline": "Agents find the bugs, break the guardrails and fool the monitors"
+  },
+  {
    "week": "2026-11-16",
    "range": "16 to 22 November 2026",
    "headline": "Trusted components become the attack path, and AI agents are the newest one"
