@@ -1,0 +1,35 @@
+{
+ "published": "2026-11-29T00:58:55+00:00",
+ "items": [
+  {
+   "id": "14666d3173367cd7",
+   "title": "Shuttle: Dependency-Attributed Workflow Evolution for Smart Contract Auditing",
+   "url": "https://arxiv.org/abs/2611.31929",
+   "source": "arXiv cs.SE",
+   "kind": "paper",
+   "published": "2026-11-24T04:31:14+00:00",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research"
+   ],
+   "relevance": 6,
+   "summary": "The authors argue that unconstrained LLM rewrites of smart contract auditing workflows rarely yield stable gains, because coarse end-to-end scores hide which step lost a clue. Their Shuttle system builds provenance graphs to attribute each vulnerability hit or miss to specific workflow nodes, then accepts only edits that do not regress protected hits. The evolved scanner improved average recall substantially on training and held-out projects and placed near the top of a live public audit contest.",
+   "takeaway": "When iterating on LLM-based detection pipelines, score and attribute results at the level of individual steps rather than the whole run. Otherwise a change that fixes one finding can silently break another and the regression goes unnoticed."
+  },
+  {
+   "id": "7840c669cd04ab4f",
+   "title": "Spec-Test Coverage Gap: Detecting Overspecified Tests in SWE-Bench-Style Benchmarks",
+   "url": "https://arxiv.org/abs/2611.31839",
+   "source": "arXiv cs.SE",
+   "kind": "paper",
+   "published": "2026-11-24T02:33:36+00:00",
+   "topics": [
+    "AI and ML",
+    "Programming"
+   ],
+   "relevance": 5,
+   "summary": "The authors define a Spec-Test Coverage Gap score to find SWE-bench-style tests that enforce details the issue never specified, so correct alternative fixes fail. Two LLM judges flag about 23% of SWE-bench Verified tasks and 35% of SWE-bench Pro tasks as overspecified, and flagged tasks are resolved far less often by top agents. Relaxing the tests lets most failed patches on flagged tasks pass, which would noticeably change the leaderboard.",
+   "takeaway": "A benchmark pass rate only means something if the tests check the stated specification and not incidental implementation choices. Treat failing tests as suspect when the specification leaves the behaviour open."
+  }
+ ]
+}
