@@ -1,0 +1,67 @@
+{
+ "published": "2026-11-30T01:45:03+00:00",
+ "items": [
+  {
+   "id": "81aea015568fb652",
+   "title": "Defending against ARTEX with Microsoft Perception",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/11/29/defending-against-artex-with-microsoft-perception/",
+   "source": "Microsoft Security Blog",
+   "kind": "article",
+   "published": "2026-11-29T18:15:41+00:00",
+   "topics": [
+    "Defence",
+    "Blue team",
+    "SOC"
+   ],
+   "relevance": 6,
+   "summary": "Microsoft describes ARTEX, an open-source framework that runs autonomous AI penetration-test loops with a planner agent and tool-running worker agents. It explains how Microsoft Perception playbooks take threat intelligence, check exposure, author detections and rank fixes in one workflow. The post is largely product-focused, but it highlights how quickly an agentic attack tool can move from repository to real abuse.",
+   "takeaway": "When attackers automate their loop, defenders need a repeatable pipeline from threat intelligence to exposure checks and detections that reruns on every new report."
+  },
+  {
+   "id": "8dc0be5fba85ba13",
+   "title": "Fresh Keys, Stale Secrets: Numeric Leakage across Linked LLM Prompts",
+   "url": "https://arxiv.org/abs/2611.32864",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-11-24T16:02:46+00:00",
+   "topics": [
+    "AI and ML",
+    "Defence"
+   ],
+   "relevance": 6,
+   "summary": "The authors model an honest-but-curious cloud LLM provider that receives repeated prompts from a small business about the same confidential prices and margins. Disguising single prompts gives limited protection, but after 16 linked queries using fresh disguise keys, the attacker recovers margins far more often, rising from 25.0% to 59.4% under order-preserving substitution. Reusing one disguise map leaks less than fresh per-query keys.",
+   "takeaway": "Obfuscation that is safe for one query can leak badly when the same secret is queried repeatedly, because the attacker links the outputs. Evaluate privacy controls across a user's whole query history, not one prompt at a time."
+  },
+  {
+   "id": "14978b04749d525e",
+   "title": "When an AI agent makes a mistake in a database, what decides the damage?",
+   "url": "https://arxiv.org/abs/2611.30483",
+   "source": "arXiv cs.SE",
+   "kind": "paper",
+   "published": "2026-11-23T11:06:44+00:00",
+   "topics": [
+    "AI and ML",
+    "Defence",
+    "Blue team"
+   ],
+   "relevance": 6,
+   "summary": "The authors tested how much damage a mistaken AI agent can do to production databases across nine or more engines, combining a scripted set of 22 canonical mistakes with trials using small open-weight models. Their main finding is that engines differ less in what a mistake destroys than in what they allow you to undo. Several preregistered hypotheses were not supported, and the exploratory analyses are openly flagged as uncorrected for multiple comparisons.",
+   "takeaway": "When assessing the risk of an automated agent with write access, focus on recoverability controls such as backups, point-in-time restore and permission scoping, since these determine the blast radius more than the model's accuracy. Prevention alone will not cover every mistake."
+  },
+  {
+   "id": "f4b893f6bafe5dd6",
+   "title": "FlashProve-Next: Verifiable Inference for Production LLM APIs",
+   "url": "https://arxiv.org/abs/2611.33741",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-11-25T04:01:37+00:00",
+   "topics": [
+    "AI and ML",
+    "Defence"
+   ],
+   "relevance": 5,
+   "summary": "FlashProve-Next produces zero-knowledge proofs that a closed-weight LLM API response came from the advertised model, precision and reasoning budget, without revealing weights or hidden prompts. The system works with native floating-point serving and reports a Lean 4 formal mechanisation of its soundness proofs. Proof generation for a 0.6B model took about 450 seconds on a GPU, while verification was in milliseconds.",
+   "takeaway": "Verifiable inference uses cryptographic proofs to let a client check what a provider actually ran, which addresses trust in opaque AI services. Verification cost is much cheaper than proving cost, which is what makes such checks practical."
+  }
+ ]
+}
