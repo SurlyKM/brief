@@ -1,0 +1,100 @@
+{
+ "published": "2026-11-30T20:52:36+00:00",
+ "items": [
+  {
+   "id": "e07f37a5faa023d5",
+   "title": "From Assistant to Agent: Understanding Failures in LLM-Based Systems for Penetration Testing",
+   "url": "https://arxiv.org/abs/2611.35039",
+   "source": "arXiv cs.SE",
+   "kind": "paper",
+   "published": "2026-11-25T08:03:27+00:00",
+   "topics": [
+    "AI and ML",
+    "Exploits",
+    "Red team"
+   ],
+   "relevance": 9,
+   "summary": "The authors built a benchmark of 20 known-CVE exploitation tasks and audited 360 full trajectories from three LLM pentesting systems. The systems reported 132 successes, but only 69 met evidence-based criteria, and the best configuration solved just 50% of tasks within three attempts. The paper groups failures into four modes and nine root causes, including weak exploit construction, poor path control, environment modelling gaps and unreliable verification.",
+   "takeaway": "Self-reported success from an agent is not evidence of success, so verify outcomes independently against explicit milestones before trusting an AI-driven exploit result."
+  },
+  {
+   "id": "f84a511b8e6ad891",
+   "title": "Blinding LLM Agents | Open-Source Tool Aims to Defeat AI-Assisted Reverse Engineering",
+   "url": "https://www.sentinelone.com/labs/blinding-llm-agents-open-source-tool-aims-to-defeat-ai-assisted-reverse-engineering/",
+   "source": "SentinelOne Labs",
+   "kind": "article",
+   "published": "2026-11-30T14:00:00+00:00",
+   "topics": [
+    "Reverse engineering",
+    "AI and ML",
+    "Defence"
+   ],
+   "relevance": 8,
+   "summary": "SentinelLABS analysed BLA, an open-source obfuscator designed to frustrate AI-assisted reverse engineering with parser-exhaustion traps and budget drain. Their detection rules flagged every modified build tested, and a VirusTotal hunt found 210 matching files from 101 sources in three weeks, mostly ordinary software plus two installers linked to a banking toolkit. Their AI-assisted workflow still recovered the core behaviour of the malware and of BLA's own examples, so the tool slowed analysis without stopping it.",
+   "takeaway": "Obfuscation that targets AI analysts mainly raises the token and time cost, and its own artefacts can become detection signatures."
+  },
+  {
+   "id": "03475a9a17385ecd",
+   "title": "RRC Ping-Pong: Pre-Authentication Denial-of-Service Loops in 4G and 5G",
+   "url": "https://arxiv.org/abs/2611.37545",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-11-27T14:41:53+00:00",
+   "topics": [
+    "Exploits",
+    "Vulnerability research"
+   ],
+   "relevance": 8,
+   "summary": "The authors show that modern smartphones handle pre-authentication RRC signalling inconsistently, and that vendor hardening such as retry budgets and tracking-area failure counters blunts single fake base station attacks. Coordinated fake base stations can keep a handset cycling through setup on attacker-controlled cells, which also resets the attach-attempt counter that would otherwise bar it. Three variants built on RRCRelease, RRCReconfiguration and RRCReject are validated on 11 phones across four chipset families, producing a persistent denial of service in both 4G and 5G SA.",
+   "takeaway": "Defences that count failures can be defeated if the attacker can reset the counter through a different message path. When assessing a protocol-level DoS, test the defensive state machine itself, not just the specification."
+  },
+  {
+   "id": "cfb4d7a8567e6f69",
+   "title": "VULNSEER: Layer-Wise Exploit State Re-expression for Vulnerable-Dependency Exploit Payload Synthesis",
+   "url": "https://arxiv.org/abs/2611.35036",
+   "source": "arXiv cs.SE",
+   "kind": "paper",
+   "published": "2026-11-25T05:46:08+00:00",
+   "topics": [
+    "AI and ML",
+    "Exploits",
+    "Vulnerability research"
+   ],
+   "relevance": 8,
+   "summary": "VULNSEER tackles the question of whether a vulnerable third-party Java library is actually exploitable from a client project. It uses an LLM to work backward from the library sink, plan a forward execution path, and select context with reinforcement learning, then replays the generated payload to validate it. On 269 ground-truth call chains across 49 projects, it reached 87.11% success, well ahead of the baselines it was compared against.",
+   "takeaway": "A dependency being present or reachable does not make it exploitable, so exploitability should be judged by tracing the attacker-controllable state across each layer of the call chain to the sink."
+  },
+  {
+   "id": "7eb99c054fc9abde",
+   "title": "Preinstalled but Not Safe. OnePlus OEM App Session Takeover Vulnerability",
+   "url": "https://blog.doyensec.com/2026/11/30/oneplus-session-takeover.html",
+   "source": "Doyensec",
+   "kind": "article",
+   "published": "2026-11-29T23:00:00+00:00",
+   "topics": [
+    "Vulnerability research",
+    "Exploits",
+    "Reverse engineering"
+   ],
+   "relevance": 7,
+   "summary": "Doyensec reviewed OEM applications on a OnePlus 13R by enumerating exported components from the manifests, prioritising those reachable by untrusted apps, and decompiling the promising ones. They found a session takeover issue in a preinstalled, privileged app and describe it after the vendor failed to give a remediation timeline. The post also discusses the disclosure policy question of when unfixed flaws should be published.",
+   "takeaway": "Preinstalled vendor components with elevated privileges are high-value targets, so start by mapping exported components that untrusted apps can reach and the permissions guarding them."
+  },
+  {
+   "id": "8b48207841c8a366",
+   "title": "Monitoring Activations for Real-Time Detection of Cyber Misuse",
+   "url": "https://arxiv.org/abs/2611.37857",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-11-27T18:12:13+00:00",
+   "topics": [
+    "AI and ML",
+    "Defence",
+    "Blue team"
+   ],
+   "relevance": 7,
+   "summary": "Iris Cyber Probe is a small recurrent classifier that reads a deployed LLM's internal activations at every token to flag cyber misuse in real time, avoiding the cost of running a second LLM as a text monitor. Trained on over a million labelled agentic trace chunks, it detects 93.1% of harmful test chunks against 72.7% for a text monitor at a 5% benign flag rate. The authors integrate it into vLLM and SGLang, reporting only a 0.6% throughput loss when the probe runs on an extra GPU.",
+   "takeaway": "Monitoring internal activations can be far cheaper and more accurate than a second model reading the output, so safety checks can be built into the serving stack. Calibrating against a fixed false positive budget on benign traffic is the right way to compare detectors."
+  }
+ ]
+}
