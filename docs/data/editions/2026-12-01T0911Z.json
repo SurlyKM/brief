@@ -1,0 +1,51 @@
+{
+ "published": "2026-12-01T09:11:09+00:00",
+ "items": [
+  {
+   "id": "0daeca029a8cdb68",
+   "title": "Two Views, One Fix: Multi-Modal Learning for Automated Vulnerability Repair",
+   "url": "https://arxiv.org/abs/2611.40698",
+   "source": "arXiv cs.SE",
+   "kind": "paper",
+   "published": "2026-11-30T08:44:51+00:00",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Programming"
+   ],
+   "relevance": 7,
+   "summary": "GraphT5 is a Transformer for automated vulnerability repair that takes both the source code and a slice of the Code Property Graph, called a Vulnerability Dependence Graph, so it can handle fixes spread across non-contiguous code. It outperforms the VulMaster baseline on static similarity metrics and beats zero-shot GPT-4o and Gemini 2.5 Pro on two datasets. Under dynamic validation, however, it produced plausible patches for only 12 of 81 Vul4C vulnerabilities and test-passing patches for 15 of 35 Vul4J cases.",
+   "takeaway": "Similarity metrics such as BLEU and Exact Match can make a patch look correct, so repair tools should be judged by whether the patch is actually validated by running it."
+  },
+  {
+   "id": "eb5ac99375d2b028",
+   "title": "TinyMonOS: An Operating System Entirely Written by AI Built by a Compiler Entirely Written by AI",
+   "url": "https://arxiv.org/abs/2611.38658",
+   "source": "arXiv cs.SE",
+   "kind": "paper",
+   "published": "2026-11-28T08:52:35+00:00",
+   "topics": [
+    "AI and ML",
+    "Programming"
+   ],
+   "relevance": 6,
+   "summary": "The authors report an x86 operating system, with its own bootloader, kernel, file system, shell and compiler, written entirely by an AI coding agent and built without third-party toolchains. The agent used expected-output, differential and fixed-point oracles, run 125 times, to find 113 defects. Of those, 45 produced no error, and only a test that booted the whole machine caught the subtlest ones.",
+   "takeaway": "When verifying code, especially generated code, a silent failure is the hardest kind to catch, so tests that exercise the complete system can find defects that unit-level checks miss."
+  },
+  {
+   "id": "6da5018ecf07d4c0",
+   "title": "The Evolution of CyberAv3ngers Water and Wastewater Systems Targeting",
+   "url": "https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks/",
+   "source": "Unit 42",
+   "kind": "article",
+   "published": "2026-11-30T22:00:04+00:00",
+   "topics": [
+    "Defence",
+    "Blue team"
+   ],
+   "relevance": 5,
+   "summary": "Unit 42 describes a campaign by a threat actor group against internet-exposed industrial control systems used in water and wastewater. The excerpt provided is only a short teaser, so the specific techniques, targets and findings cannot be confirmed from this text. The full report would need to be read for details.",
+   "takeaway": "Internet-exposed OT devices such as PLCs and HMIs are a recurring entry point for attacks on utilities, so reducing their exposure and securing remote access is a priority."
+  }
+ ]
+}
