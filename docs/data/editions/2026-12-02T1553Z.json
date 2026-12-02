@@ -1,0 +1,99 @@
+{
+ "published": "2026-12-02T15:53:44+00:00",
+ "items": [
+  {
+   "id": "4da65eaa18fc82dc",
+   "title": "Blocked Is Not Fixed: Validating C/C++ Spatial Out-of-Bounds Patches with Counterexamples and Runtime Evidence",
+   "url": "https://arxiv.org/abs/2612.01207",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-01T07:50:17+00:00",
+   "topics": [
+    "Vulnerability research",
+    "Exploits",
+    "Defence"
+   ],
+   "relevance": 8,
+   "summary": "The authors argue that accepting a C/C++ out-of-bounds patch just because the original proof-of-vulnerability input no longer crashes is unsafe. Their validator, Assay, uses an LLM only to generate inputs in isolation, while the host decides acceptance from runtime evidence and found residual paths that replay and fuzzing missed. It also uncovered four unfixed upstream zero-days.",
+   "takeaway": "A patch that blocks the known exploit input is not proof of a complete fix. Test the patched build for other reachable inputs that hit the same dangerous sink, and treat the absence of a crash as weak evidence."
+  },
+  {
+   "id": "cf48e344564d180c",
+   "title": "TraceLift: Execution-Distilled Binary Deobfuscation via Temporal Waypoint Repair and Two-Link Verification",
+   "url": "https://arxiv.org/abs/2611.38722",
+   "source": "arXiv cs.PL",
+   "kind": "paper",
+   "published": "2026-11-28T10:26:40+00:00",
+   "topics": [
+    "Reverse engineering",
+    "AI and ML",
+    "Programming"
+   ],
+   "relevance": 8,
+   "summary": "TraceLift is a training-free framework that recovers readable source-like loops from heavily obfuscated x86 binaries by combining execution traces, symbolic canonicalisation and Z3 equivalence checks. It addresses two specific failure points, self-erasing packers and taint laundering, by capturing snapshots before code is erased and by locating the first divergent loop round before avalanche diffusion. On 48 GCC-compiled binaries it cut dynamic instructions by 59.8% and lifted a local 7B model's functional equivalence from 0% to 91.7%.",
+   "takeaway": "When code erases itself or scrambles its state, capture the program's state at each fetch or loop back-edge before the erasure, and compare runs at the earliest point where they diverge rather than at the end."
+  },
+  {
+   "id": "223e80230a6e332b",
+   "title": "Now You See It, Now You Don't: Manipulating Perception and Attention in Code Vulnerability Detection LLM Agents",
+   "url": "https://arxiv.org/abs/2612.00836",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-01T03:20:50+00:00",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Red team"
+   ],
+   "relevance": 7,
+   "summary": "The authors show that adding tools to LLM vulnerability detectors lowers evasion rates for existing attacks, from 61.19% to 25.43%. They then present PAMA, a black-box attack that manipulates both what context the agent retrieves and where the LLM's attention goes, reaching a 60.98% average evasion rate across several agents.",
+   "takeaway": "Giving an AI agent extra tools and context does not automatically make it robust, because the retrieval step becomes its own attack surface. Red teams should test both what the agent fetches and how the model reasons about it."
+  },
+  {
+   "id": "bf079397bdf7d6f4",
+   "title": "sail-x86: Formalizing x86-64 for Full-System Execution and Machine-Code Verification",
+   "url": "https://arxiv.org/abs/2611.40606",
+   "source": "arXiv cs.PL",
+   "kind": "paper",
+   "published": "2026-11-30T07:32:18+00:00",
+   "topics": [
+    "Reverse engineering",
+    "Vulnerability research"
+   ],
+   "relevance": 7,
+   "summary": "The authors present sail-x86, an executable formal specification covering 96% of the x86-64 instructions in Intel's manual, including paging and virtualisation. It boots unmodified Linux and Windows 95 and found an error in the manual. The authors also use it to check LLM-proposed assembly rewrites, proving 714 equivalent and refuting 41.",
+   "takeaway": "Executable formal specifications give a reference that can be differentially tested against hardware and used to verify machine code. Such specifications can also expose errors in vendor documentation."
+  },
+  {
+   "id": "90ac76e5f96e3e84",
+   "title": "Lawmakers Probe Data Security at ID Verification Firms",
+   "url": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/",
+   "source": "Krebs on Security",
+   "kind": "article",
+   "published": "2026-12-02T15:17:48+00:00",
+   "topics": [
+    "Blue team",
+    "Defence"
+   ],
+   "relevance": 5,
+   "summary": "Congressional lawmakers have written to identity verification firms including Clear, ID.me, Persona and Intellicheck after a breach at IDScan.net exposed scans of over 153 million driver's licences. A study of more than two dozen ID kiosk vendors found that many do not publish how they handle or retain captured images, leaving those choices to commercial customers and integrators. The letter urges zero-trust architectures and minimal retention of personal data.",
+   "takeaway": "Identity-document images are a high-value data store, so limit how long they are retained and who can access them, because the data remains a lasting identity-theft risk after the breach."
+  },
+  {
+   "id": "5ff0b7e6e14b44a1",
+   "title": "Neural Override: The Evolution of a Python RAT That Uses AI to Plan Its Own Attacks and Target SCADA Systems",
+   "url": "https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/",
+   "source": "Unit 42",
+   "kind": "article",
+   "published": "2026-12-02T15:00:42+00:00",
+   "topics": [
+    "Blue team",
+    "SOC",
+    "Red team"
+   ],
+   "relevance": 5,
+   "summary": "Unit 42 analyses Neural Override, a Python-based Windows remote access trojan that uses Telegram as its command channel. According to the post, it can run ransomware, DDoS attacks, credential theft and SCADA commands, and it uses AI to help plan attacks. The excerpt provided is brief, so the technical detail behind these claims cannot be assessed from it.",
+   "takeaway": "Commodity messaging platforms such as Telegram can serve as command-and-control channels, so network monitoring should flag unexpected bot-style traffic from endpoints, particularly from hosts that talk to industrial control networks."
+  }
+ ]
+}
