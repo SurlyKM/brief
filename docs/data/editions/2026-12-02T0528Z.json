@@ -1,0 +1,69 @@
+{
+ "published": "2026-12-02T05:28:14+00:00",
+ "items": [
+  {
+   "id": "c947e45330307adf",
+   "title": "Pushing the Boundaries of PPL: EDR Tampering via PPLhost",
+   "url": "https://unit42.paloaltonetworks.com/bypassing-windows-ppl-pplhost/",
+   "source": "Unit 42",
+   "kind": "article",
+   "published": "2026-12-01T23:00:43+00:00",
+   "topics": [
+    "Vulnerability research",
+    "Exploits",
+    "Red team"
+   ],
+   "relevance": 8,
+   "summary": "Unit 42 presents PPLhost, a proof of concept that bypasses Windows Protected Process Light after an attacker has admin rights, combining BYOVSDLL and a custom service routine to tamper with EDR processes. The excerpt is brief, so technical detail must come from the full write-up.",
+   "takeaway": "PPL is not a boundary against an administrator, so defenders should monitor for driver loading and service configuration changes that precede any attempt to disable security tooling."
+  },
+  {
+   "id": "29de21c8d61be55e",
+   "title": "Threat actors use AI-assisted framework to target Linux systems",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+   "source": "Microsoft Security Blog",
+   "kind": "article",
+   "published": "2026-12-01T22:34:57+00:00",
+   "topics": [
+    "AI and ML",
+    "Blue team",
+    "SOC"
+   ],
+   "relevance": 8,
+   "summary": "Microsoft describes an intrusion at an internet service provider where fast, adaptive Linux activity was consistent with AI-assisted orchestration, linked to infrastructure running CyberStrikeAI. Within minutes the attacker queried subscriber records, dropped PHP shells on peer servers and built an internal relay, and Microsoft found seven similar intrusions with shared task-ID and shell command patterns. Microsoft notes the evidence does not prove full autonomy.",
+   "takeaway": "Treat shell activity spawned by web applications as high priority, and after containment rotate credentials and review downstream databases and identity systems, since attackers move laterally within minutes."
+  },
+  {
+   "id": "885d13a5f08b81e4",
+   "title": "Exploits and vulnerabilities in Q3 2026",
+   "url": "https://securelist.com/vulnerabilities-and-exploits-in-q3-2026/122124/",
+   "source": "Securelist",
+   "kind": "article",
+   "published": "2026-12-01T10:00:35+00:00",
+   "topics": [
+    "Vulnerability research",
+    "AI and ML",
+    "Defence"
+   ],
+   "relevance": 7,
+   "summary": "Kaspersky's Q3 2026 report says AI tools have become routine for finding vulnerabilities, with registrations rising at an exponential rate and critical vulnerabilities almost doubling from the previous quarter. Vendors are struggling to verify and fix reports, and some have paused or changed their bug bounty submission formats. AI-generated code reaching production unreviewed is cited as a further driver.",
+   "takeaway": "As the gap between disclosure and exploitation shrinks and patch queues grow, prioritise remediation by exploitability and exposure rather than CVSS score alone."
+  },
+  {
+   "id": "0e7ca4845c031180",
+   "title": "The times, they are a-changing: A look at evolving third-party testing in the agentic AI era",
+   "url": "https://blog.talosintelligence.com/the-times-they-are-a-changing-a-look-at-evolving-third-party-testing-in-the-agentic-ai-era/",
+   "source": "Cisco Talos",
+   "kind": "article",
+   "published": "2026-12-01T11:00:00+00:00",
+   "topics": [
+    "Defence",
+    "Blue team",
+    "AI and ML"
+   ],
+   "relevance": 5,
+   "summary": "Cisco Talos argues that AI agents are changing how vulnerabilities are found and weaponised, shortening exploitation windows and lowering the skill needed to attack. The accompanying paper reviews current third-party testing practice and proposes continuous independent assurance based on adaptive testing and repeatable evidence.",
+   "takeaway": "Vendor security claims should be validated in representative environments, and the key measures are whether fixes hold and how quickly an attack is contained, not just detection rates."
+  }
+ ]
+}
