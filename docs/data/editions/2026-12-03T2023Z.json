@@ -1,0 +1,100 @@
+{
+ "published": "2026-12-03T20:23:46+00:00",
+ "items": [
+  {
+   "id": "82c6ef593651a601",
+   "title": "Countering AI with AI: Reconstructing UAT-10147’s observed operational attack chain",
+   "url": "https://blog.talosintelligence.com/countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chain/",
+   "source": "Cisco Talos",
+   "kind": "article",
+   "published": "2026-12-03T11:00:00+00:00",
+   "topics": [
+    "AI and ML",
+    "Blue team",
+    "Exploits"
+   ],
+   "relevance": 8,
+   "summary": "Talos analysed 6,360 files from an exposed server belonging to the actor UAT-10147, including target lists, exploit scripts, password dictionaries, logs and web shells. The files point to mass scanning of more than 650,000 internet-facing systems, with a reconstructed attack on a Vietnamese government server covering reconnaissance, credential attacks and attempts against web applications and ArcGIS services. The authors used LLMs to help correlate the data, but checked findings against the original files, and they found that many attempts had no confirmed result.",
+   "takeaway": "Open directories left by threat actors can reveal the full operational sequence, including failed attempts that show what the actor could not do. When using LLMs for forensic correlation, verify each claim against the source artefact before relying on it."
+  },
+  {
+   "id": "ecf75cbf8e4f4b73",
+   "title": "Living-off-the-Agent: Enforcing MCP-to-Kernel Capability Boundaries",
+   "url": "https://arxiv.org/abs/2612.03557",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-02T10:11:34+00:00",
+   "topics": [
+    "AI and ML",
+    "Blue team",
+    "Defence"
+   ],
+   "relevance": 8,
+   "summary": "The authors formalise 'Living-off-the-Agent' compromises, where coding agents using the Model Context Protocol (MCP) perform actions that look like ordinary engineering but are indistinguishable from post-exploitation to EDR tools. They propose LotAGuard, a runtime monitor for Linux eBPF and Windows Sysmon/ETW that attributes OS activity back to MCP tool calls and tracks persistent rule files such as CLAUDE.md. It detects all 16 cross-boundary attacks with no false positives on the tested benchmarks, while explicitly leaving semantic edits to authorised files outside its scope.",
+   "takeaway": "When an agent's legitimate actions mirror attacker tradecraft, detection has to link OS activity back to the originating tool call, because process telemetry alone cannot tell the two apart."
+  },
+  {
+   "id": "1c00d1bf6e55101b",
+   "title": "Multi Surface Attack: An Agent Is Only as Safe as Its Weakest Surface",
+   "url": "https://arxiv.org/abs/2612.04309",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-02T18:40:59+00:00",
+   "topics": [
+    "AI and ML",
+    "Red team",
+    "Vulnerability research"
+   ],
+   "relevance": 7,
+   "summary": "The authors study how the same malicious prompt behaves when delivered through different attack surfaces of an LLM agent, such as user messages, system prompts, tool outputs and environment state. Routing the same payload through a weaker surface raised attack success rates by up to 100%, and chat models were also vulnerable to fake agentic context payloads. Attacking several surfaces at once was not reliably additive, since surfaces could interact to make the agent more resistant, and the authors release a multi-surface benchmark built from four existing suites.",
+   "takeaway": "Evaluating an agent's prompt injection risk on a single input channel gives a misleading picture, because the weakest ingress point determines the real exposure."
+  },
+  {
+   "id": "11b4128f943e70df",
+   "title": "Fast but Forgetful: Cross-Agent KV Reuse Breaks Decision Fidelity in LLM Security Review",
+   "url": "https://arxiv.org/abs/2612.03697",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-02T12:04:10+00:00",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Defence"
+   ],
+   "relevance": 7,
+   "summary": "The study examines whether cross-agent key-value cache reuse, a common speed optimisation, preserves the decisions of LLM security reviewers. Across 533 paired executions, approximate reuse changed 40.6 to 85.7% of security reports and suppressed 21.7 to 89.5% of dense vulnerability findings, mostly by flipping FAIL verdicts to NOT APPLICABLE. The same directional failure appeared with a second reuse method, and it also suppressed detections of externally labelled vulnerabilities in PrimeVul.",
+   "takeaway": "Inference optimisations can silently change security verdicts in a one-directional way, so any efficiency gain in an automated review pipeline needs fidelity testing against exact inference."
+  },
+  {
+   "id": "de53a457bfd767c4",
+   "title": "M365 Device Code Phishing Campaign Leads to Hundreds of Rogue Entra ID Registrations",
+   "url": "https://www.huntress.com/blog/device-code-phishing-m365-registrations",
+   "source": "Huntress",
+   "kind": "article",
+   "published": "2026-12-03T14:00:00+00:00",
+   "topics": [
+    "Blue team",
+    "SOC"
+   ],
+   "relevance": 6,
+   "summary": "Huntress reports an active device code phishing campaign that has led to hundreds of rogue device registrations in Microsoft 365 environments. The excerpt is brief and gives no technical detail about lures, token use or detection logic. The headline indicates that attackers are abusing device code authentication to register their own devices in Entra ID.",
+   "takeaway": "Device code flow can be abused to register attacker-controlled devices, so monitor for unexpected device registrations and restrict device code authentication where your organisation does not need it."
+  },
+  {
+   "id": "b2747db95095af39",
+   "title": "Superlog Photon 1.0: Matching Frontier LLM Accuracy in Log Anomaly Detection at 65,000x Lower Latency on CPU",
+   "url": "https://arxiv.org/abs/2612.04258",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-02T18:02:05+00:00",
+   "topics": [
+    "AI and ML",
+    "SOC",
+    "Blue team"
+   ],
+   "relevance": 6,
+   "summary": "Superlog Photon is a 33.4M-parameter CPU-first log anomaly detector designed for unseen systems, adapting online from investigator feedback instead of relying on offline warm-up data. Across four unseen supercomputer and cluster log datasets it reaches a mean F1 of 0.989 and runs 10x to 85x faster than LSTM and MoE baselines. It also cuts LLM investigator calls by 39.5x compared with escalating every new template, and matches a frontier LLM's F1 at a fraction of the latency.",
+   "takeaway": "A cheap first-stage detector that escalates only uncertain or novel events to an expensive LLM investigator can keep most of the accuracy while drastically cutting cost and latency."
+  }
+ ]
+}
