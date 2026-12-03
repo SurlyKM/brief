@@ -1,0 +1,97 @@
+{
+ "published": "2026-12-03T09:53:07+00:00",
+ "items": [
+  {
+   "id": "1c8534d0a57faa89",
+   "title": "How Elastic’s SOC decided to let AI close 12% of cases on its own",
+   "url": "https://www.elastic.co/security-labs/blog/ai-alert-triage-auto-close-soc-cases",
+   "source": "Elastic Security Labs",
+   "kind": "article",
+   "published": "2026-12-03T10:17:36+00:00",
+   "topics": [
+    "SOC",
+    "AI and ML",
+    "Blue team"
+   ],
+   "relevance": 8,
+   "summary": "Elastic describes how its internal SOC lets AI triage agents auto-close 12% of cases, with five conditions that must all hold, including medium severity, benign verdict, at least 90% confidence, and similarity to a case an analyst already closed by hand. Auto-closed cases are excluded from history for later cases, so every automated closure traces back to a human decision. The 90% threshold was set using 30 days of accuracy data.",
+   "takeaway": "Gate autonomous decisions behind several conjunctive conditions and keep automated outcomes out of the reference data that future decisions depend on."
+  },
+  {
+   "id": "85687e72b8a432ea",
+   "title": "From EAGERBEE to PhantomNet 2026: tracing the links between backdoors and the HelloNet campaign in attacks on Russia",
+   "url": "https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/",
+   "source": "Securelist",
+   "kind": "article",
+   "published": "2026-12-03T07:00:00+00:00",
+   "topics": [
+    "Reverse engineering",
+    "Blue team"
+   ],
+   "relevance": 8,
+   "summary": "Kaspersky researchers link the EAGERBEE backdoor, the ShadowRelay implant, and the PhantomNet backdoor to the HelloNet campaign against Russian and Belarusian targets. They describe a previously undocumented EAGERBEE plugin with more than 50 commands, two new ShadowRelay plugins, and a new loader called Typhoon Loader. The work traces PhantomNet's development and attribution history and shows how components are shared across these families.",
+   "takeaway": "Shared plugins, loaders, and naming across backdoor families are useful clustering signals, so tracking components rather than single malware names reveals the wider campaign."
+  },
+  {
+   "id": "63a9d84153c98879",
+   "title": "Unpacking the SoftwareOK attack chain: A Python RAT and native backdoor",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/",
+   "source": "Microsoft Security Blog",
+   "kind": "article",
+   "published": "2026-12-03T02:34:26+00:00",
+   "topics": [
+    "Blue team",
+    "Defence"
+   ],
+   "relevance": 8,
+   "summary": "Microsoft describes a supply chain compromise in which attackers tampered with installers and updaters for SoftwareOK's Q-Dir and DesktopOK utilities on the vendor's official download channel. The altered files launched the legitimate app while silently installing DeviceSync, a Python RAT, and on some devices a separate native backdoor with plugin support. Persistence lets the malware relaunch at sign-in, so removing the app alone is not enough.",
+   "takeaway": "A trusted vendor channel can be compromised, so verify signatures and hashes and treat persistence checks as part of any remediation, not just removing the application."
+  },
+  {
+   "id": "27efa78dfa329ad9",
+   "title": "94% noise and 20 silent rules: What our first automated detection tuning run found",
+   "url": "https://www.elastic.co/security-labs/blog/detection-rule-tuning-elastic-workflows",
+   "source": "Elastic Security Labs",
+   "kind": "article",
+   "published": "2026-12-02T10:02:24+00:00",
+   "topics": [
+    "SOC",
+    "Blue team"
+   ],
+   "relevance": 7,
+   "summary": "Elastic built a weekly automated workflow that scores every detection rule on noise rate, alert volume, and silence, then sends a prioritised digest to its detection team. The first run found that 94% of alerts were noise and that 20 rules were silent. The approach replaces an analyst-initiated tuning button with proactive review.",
+   "takeaway": "Silent rules deserve the same scrutiny as noisy ones, because a rule that never fires may be broken rather than well tuned."
+  },
+  {
+   "id": "703913853bdfdbe3",
+   "title": "When Automation Acts: Accountability Gaps in AI-Enabled SIEM/SOAR",
+   "url": "https://arxiv.org/abs/2612.01969",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-01T14:54:47+00:00",
+   "topics": [
+    "AI and ML",
+    "SOC",
+    "Blue team"
+   ],
+   "relevance": 7,
+   "summary": "The paper argues that AI-enabled SIEM and SOAR should be governed as separate objects, since SIEM shapes analyst attention while SOAR can autonomously disable accounts, isolate hosts, and block traffic. It introduces the active-decisional accountability gap, where responsibility fragments across vendors, integrators, operators, and deploying organisations as automation moves from classification to intervention. It also treats automation bias, trust calibration, and operator deskilling as structural requirements for oversight.",
+   "takeaway": "Once automation can take consequential action, accountability must be assigned explicitly, because responsibility otherwise diffuses across the vendor, integrator, and operator."
+  },
+  {
+   "id": "8c07b0325ee21cc1",
+   "title": "SuriTrain: A Platform to Train Network Intrusion Detection Rule Engineers",
+   "url": "https://arxiv.org/abs/2612.03796",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-02T13:12:40+00:00",
+   "topics": [
+    "SOC",
+    "Blue team"
+   ],
+   "relevance": 6,
+   "summary": "The authors present SuriTrain, a framework and platform that helps instructors design Suricata rule-engineering exercises, track trainee progress, and surface actionable insights. It was tested with a professional SOC and two managed security service providers, and interviews suggest it fits wider industry training needs. The work frames rule engineering as something still closer to art than engineering practice.",
+   "takeaway": "Detection rule quality is a skill that can be taught and measured, so training should give engineers feedback on the effects of their rules rather than relying on intuition alone."
+  }
+ ]
+}
