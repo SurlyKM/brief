@@ -1,0 +1,82 @@
+{
+ "published": "2026-12-04T16:40:52+00:00",
+ "items": [
+  {
+   "id": "494750eac924a7ab",
+   "title": "SteelYourHeart: Catching LLMs Taking Shortcuts in Vulnerability Detection",
+   "url": "https://arxiv.org/abs/2612.05531",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-03T11:49:34+00:00",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Blue team"
+   ],
+   "relevance": 8,
+   "summary": "SteelYourHeart is a benchmark of 195 incomplete security fixes, each with a documented bypass later closed by a follow-up patch. Four LLMs often gave correct verdicts without explaining the real bypass, and in patch review, one model approved an incomplete fix it had correctly flagged in detection. Scoring only verdicts overstated performance, and aggregate patch-review gains hid regressions on individual fixes.",
+   "takeaway": "Judge a security reviewer by whether its explanation identifies the actual bypass, not just its verdict, because a correct label can rest on faulty reasoning."
+  },
+  {
+   "id": "a7c41ee349dca8aa",
+   "title": "From Binary to Source Code: Measuring LLMs Reverse Engineering Capabilities on Obfuscated Binaries",
+   "url": "https://arxiv.org/abs/2612.05213",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-03T08:18:11+00:00",
+   "topics": [
+    "AI and ML",
+    "Reverse engineering"
+   ],
+   "relevance": 8,
+   "summary": "The authors tested GPT 5.5 on reconstructing C programs containing backdoors after Tigress obfuscation, using Ghidra and Binary Ninja via MCP. With extra-high reasoning effort, the model produced functionally equivalent programs for up to 91.7% of binaries. Virtualisation was the strongest protection, dropping the execution pass rate to 78.8%, and the order in which transformations were layered affected results.",
+   "takeaway": "Frontier LLMs substantially weaken common obfuscation, so virtualisation and carefully ordered transformation layers are the protections that still add measurable resistance."
+  },
+  {
+   "id": "3c747f9e42b737cd",
+   "title": "Hidden Infostealers in Browser Extensions: A YouTube Campaign Targeting Roblox Players",
+   "url": "https://research.checkpoint.com/2026/hidden-infostealers-in-browser-extensions-a-youtube-campaign-targeting-roblox-players/",
+   "source": "Check Point Research",
+   "kind": "article",
+   "published": "2026-12-04T14:00:48+00:00",
+   "topics": [
+    "Blue team",
+    "SOC"
+   ],
+   "relevance": 7,
+   "summary": "Check Point Research found over a thousand YouTube videos across 334 channels promoting fake Chrome extensions to Roblox players, with 3.57 million views in total. The extensions steal session cookies and form data from email, messaging, social and AI services, and some variants download a further native payload. Signs of AI-assisted development suggest several actors may be reusing a common template.",
+   "takeaway": "Session cookies are a high-value target because they can bypass passwords and multi-factor prompts, so monitoring for unexpected browser extensions and cookie access is a practical detection focus."
+  },
+  {
+   "id": "bd4a6aab27e43153",
+   "title": "StageGate-RSI: Stage-Decoupled Attribution and Statistically Gated Recursive Self-Improvement for Agentic Vulnerability Discovery",
+   "url": "https://arxiv.org/abs/2612.06134",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-03T17:36:07+00:00",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research"
+   ],
+   "relevance": 7,
+   "summary": "The authors identify three obstacles to self-improving vulnerability discovery agents: label leakage in benchmarks, a collapse in post-fix specificity, and noisy optimisation. They build zero-leakage paired benchmarks and separate hypothesis generation from verification, which attributed most post-fix false positives to topic shift. Gated statistical controls then gave a small but confirmed improvement that avoided overfitting.",
+   "takeaway": "When evaluating an LLM vulnerability scanner, separate hypothesis generation from verification to find where errors arise, and use pre-registered statistical gates to stop self-improvement from chasing noise."
+  },
+  {
+   "id": "889bdb105fb708cc",
+   "title": "Not Affected, Says Who? An Empirical Study of the Transparency and Verifiability of Vulnerability Exploitability eXchange (VEX) Claims",
+   "url": "https://arxiv.org/abs/2612.06042",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-03T16:42:35+00:00",
+   "topics": [
+    "Defence",
+    "Blue team",
+    "SOC"
+   ],
+   "relevance": 7,
+   "summary": "The authors analysed the complete VEX repositories from Red Hat, SUSE and Ubuntu, covering about 95,000 CVEs and over 108 million \"not affected\" statements. Most claims were unexplained or used a single generic justification, suppliers disagreed in 9 to 29% of comparable cases, and many \"component not present\" claims could not be checked by consumers. Red Hat also withdrew 281,259 VEX files, and most timestamps reflected bulk regeneration rather than reassessment.",
+   "takeaway": "Machine-readable \"not affected\" claims are only as useful as their justification and verifiability, so automated tooling should not suppress findings on assertions it cannot check."
+  }
+ ]
+}
