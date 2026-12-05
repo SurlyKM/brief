@@ -1,0 +1,63 @@
+{
+ "published": "2026-12-05T16:50:53+00:00",
+ "items": [
+  {
+   "id": "2ed70af70ae44d7a",
+   "title": "Drift Monitor: Calling a Smarter Model Only When a Cheaper Agent Drifts",
+   "url": "https://arxiv.org/abs/2612.06122",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-03T17:29:21+00:00",
+   "topics": [
+    "AI and ML",
+    "Blue team"
+   ],
+   "relevance": 6,
+   "summary": "The authors fine-tune a small open model to score how far a cheaper agent's session has drifted from the user's request, and call a stronger advisor only when the score crosses a threshold. On held-out real sessions, the monitor raises AUROC from 0.552 to 0.960 and cuts false alarms on clean steps from 100% to 5.4%. In a live test it removed all unrequested files the agent left behind while using a fraction of the advisor calls of per-turn review, and the authors also report where it fails.",
+   "takeaway": "Gating an expensive reviewer behind a cheap monitor that scores behaviour against intent can give most of the oversight benefit at a small fraction of the cost, but it is worth checking which failure modes the monitor misses."
+  },
+  {
+   "id": "688ec0dfd55688c1",
+   "title": "RLVR Makes Agents Win More, but Not Necessarily Reason More Reliably",
+   "url": "https://arxiv.org/abs/2612.06002",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-03T16:17:18+00:00",
+   "topics": [
+    "AI and ML"
+   ],
+   "relevance": 6,
+   "summary": "The paper studies whether reinforcement learning from verifiable rewards makes an agent's visible reasoning more reliable, not just more successful. Across training, task success and trace reliability often rise together, but higher-scoring trajectories are not clearly more reliable within a checkpoint, and reliability tends to fall in later turns even when the task succeeds. Audits found agents carrying stale or unsupported beliefs about task state after failed actions.",
+   "takeaway": "A successful outcome does not validate the reasoning behind it, so oversight of multi-turn agents should audit traces at later turns where stale beliefs tend to accumulate."
+  },
+  {
+   "id": "5e35e00c23d588c4",
+   "title": "PQCMigrate-Bench: Can LLM Agents perform Real-World Post-Quantum Cryptographic Migrations?",
+   "url": "https://arxiv.org/abs/2612.06106",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-03T17:23:41+00:00",
+   "topics": [
+    "AI and ML",
+    "Programming"
+   ],
+   "relevance": 5,
+   "summary": "PQCMigrate-Bench is a set of 22 tasks drawn from real post-quantum cryptography migrations across 17 open-source repositories in nine languages. Two LLM agents resolved 50% and 55% of the tasks under hidden tests, and per-component analysis showed that most of the gap lay in key encapsulation and decapsulation. Migrated software must also remain compatible with peers still using classical algorithms.",
+   "takeaway": "Cryptographic migrations fail mostly at the component level, such as encapsulation, so testing each piece separately reveals weaknesses that an overall pass rate hides."
+  },
+  {
+   "id": "20e9b890f365510a",
+   "title": "TraceMetis: Towards Agent Comprehensibility",
+   "url": "https://arxiv.org/abs/2612.05953",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-03T15:45:50+00:00",
+   "topics": [
+    "AI and ML"
+   ],
+   "relevance": 5,
+   "summary": "TraceMetis reorganises flat action logs from long-running LLM agents into a goal tree that links each action to the subgoal it served and each subgoal to the wider task. The tree is revised by an LLM as new batches arrive and checked by code, and a web viewer highlights exceptions and links claims back to raw actions. In a blind study of 142 sessions, 78.7% of trees were judged helpful, rising to 86.8% for sessions longer than 450 actions.",
+   "takeaway": "Reviewing long agent runs is far easier when raw logs are grouped by purpose and every summary claim links back to the underlying evidence."
+  }
+ ]
+}
