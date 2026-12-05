@@ -1,0 +1,68 @@
+{
+ "published": "2026-12-05T02:11:17+00:00",
+ "items": [
+  {
+   "id": "a33ef4d400cded0f",
+   "title": "Quietus: Detecting False Finality in DMA Buffer Reclamation",
+   "url": "https://arxiv.org/abs/2612.04862",
+   "source": "arXiv cs.SE",
+   "kind": "paper",
+   "published": "2026-12-03T02:43:31+00:00",
+   "topics": [
+    "Vulnerability research",
+    "Programming",
+    "Reverse engineering"
+   ],
+   "relevance": 8,
+   "summary": "The authors describe 'false finality' in DMA buffer reclamation, where drivers reuse memory before all device operations, queued descriptors, or deferred bounce-buffer copies have actually retired. Their QUIETUS framework formalises this in Lean, checks reconstructed driver lifecycles against each DMA provider's retirement guarantees, and reports 32 machine-checked violations across 29 Linux and Zephyr drivers. Several were reproduced on physical embedded hardware and in kernel emulation, including use-after-free writes in Linux.",
+   "takeaway": "Completing a stop request or seeing one completion event does not prove a device is finished with a buffer, so reuse should wait for the provider's actual retirement guarantee."
+  },
+  {
+   "id": "d9cbaf26321e6f8e",
+   "title": "Who Checks the Model Checkers: Hardened Testing of TLA+ Tools",
+   "url": "https://arxiv.org/abs/2612.06013",
+   "source": "arXiv cs.SE",
+   "kind": "paper",
+   "published": "2026-12-03T16:25:17+00:00",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Programming"
+   ],
+   "relevance": 7,
+   "summary": "FuzzTLA applies differential testing, metamorphic testing, mutation, and property-based generation to the TLC and Apalache TLA+ model checkers, cross-checking their verdicts on generated inputs. Over the testing period the authors report 110 issues across SANY, TLC, Apalache, Manyan, and related modules, including incorrect verdicts and a race condition. The authors say the work would not have been feasible for one researcher in months without frontier AI coding tools.",
+   "takeaway": "Verification tools can give false confidence when they are wrong, so they need the same adversarial testing as the software they check, and cross-checking independent implementations is a practical way to find soundness bugs."
+  },
+  {
+   "id": "a31957363b62e8f8",
+   "title": "System Prompt Extraction against Vision-Language Models",
+   "url": "https://arxiv.org/abs/2612.05070",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-03T06:18:07+00:00",
+   "topics": [
+    "AI and ML",
+    "Red team"
+   ],
+   "relevance": 7,
+   "summary": "The paper presents DISPEL, the first attack that extracts a vision-language model's hidden system prompt using only image inputs. A pretrained diffusion model is fine-tuned with LoRA and reinforcement learning to generate images that encode the leak signal in semantic content rather than as a perturbation. The method outperforms text-based baselines on exact-match metrics and resists purification defences.",
+   "takeaway": "Any modality that is projected into the model's context, including images, is an injection channel, so defences that only filter text leave system prompts exposed."
+  },
+  {
+   "id": "954facf193315cb9",
+   "title": "SoK: Mapping LLM Agent Guardrails Against Real-World Incidents",
+   "url": "https://arxiv.org/abs/2612.06023",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-03T16:33:05+00:00",
+   "topics": [
+    "AI and ML",
+    "Defence",
+    "Blue team"
+   ],
+   "relevance": 6,
+   "summary": "The authors survey runtime guardrails for LLM agents by mapping them against duties from agency law and protected interests from tort, privacy, and computer-misuse law, rather than by the threats they claim to address. They trace 25 research mechanisms and 28 first-party incident disclosures to this shared grid. Mechanisms decide 27 propositions while incidents breach 52, leaving 39 coverage gaps, mostly in truthfulness, disclosure, and third-party legal interests.",
+   "takeaway": "Evaluate defences by what they actually inspect and decide, and compare that set against real incident failures to find coverage gaps, rather than by the threat label they carry."
+  }
+ ]
+}
