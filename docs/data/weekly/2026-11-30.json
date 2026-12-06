@@ -1,0 +1,212 @@
+{
+ "week": "2026-11-30",
+ "range": "30 November to 6 December 2026",
+ "story_count": 56,
+ "days_covered": 7,
+ "partial": false,
+ "headline": "Agents authorise, review and attack, and the evidence says to check their work",
+ "themes": [
+  "The strongest thread this week is that agent security fails at the seams between components. Permission replies can rewrite the policy that guards secrets (a940e2c5f4dc6634), context compaction launders injected text into something that looks like the user's own request (86c63cf1083cc34e), and tool-call smuggling exploits a guard and an executor parsing the same JSON differently (8a75ad059b5dde01). Add the multi-surface result (1c00d1bf6e55101b) and the Living-off-the-Agent work (ecf75cbf8e4f4b73), and the lesson is consistent: authorise the exact object that executes, attribute every input to its real source, and treat policy edits as privileged operations.",
+  "A second pattern is the gap between claimed success and verified success, on both offence and defence. LLM pentesting agents reported 132 successes but only 69 held up under evidence-based checks (e07f37a5faa023d5). SteelYourHeart showed correct verdicts resting on wrong reasoning (494750eac924a7ab), Assay showed that a blocked proof-of-vulnerability input is not a fix (4da65eaa18fc82dc), and VeilPRBench found review agents stopped only a quarter of attack pull requests (38405a957b5c4661). Even the KV cache reuse study (11b4128f943e70df) shows a speed optimisation silently flipping security verdicts. Outcome-only scoring keeps overstating how good these systems are.",
+  "On the operational side, AI is now visible in real activity but its role is often overstated. Talos reconstructed UAT-10147's mass scanning and found many attempts with no confirmed result (82c6ef593651a601), and Microsoft saw AI-assisted Linux intrusions while noting that full autonomy is unproven (29de21c8d61be55e). Defenders are gating autonomy carefully, as in Elastic's five-condition auto-close policy (1c8534d0a57faa89). Meanwhile, frontier models are eroding obfuscation (a7c41ee349dca8aa, f84a511b8e6ad891), which shifts the contest toward cost and time rather than outright protection."
+ ],
+ "must_reads": [
+  {
+   "id": "a940e2c5f4dc6634",
+   "title": "When Answering Is Administering: Permission Replies That Rewrite Coding-Agent Policy",
+   "url": "https://arxiv.org/abs/2611.32195",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Red team"
+   ],
+   "kind": "paper",
+   "why": "It shows how a single approved permission prompt can delete a deny rule and undo a session-wide protection, because the runtime never records who authored each rule. The design bounds and the comparison across ten agent systems are directly useful if you build or assess coding-agent permissions."
+  },
+  {
+   "id": "8a75ad059b5dde01",
+   "title": "Oops!... I Parsed It Again: Tool-Call Smuggling Against LLM Agents",
+   "url": "https://arxiv.org/abs/2611.30624",
+   "source": "arXiv cs.SE",
+   "topics": [
+    "AI and ML",
+    "Exploits",
+    "Vulnerability research"
+   ],
+   "kind": "paper",
+   "why": "A concrete parser differential attack on agent tool calls, with testing across 17 parser configurations that includes two official MCP SDKs. The parse-once, keep-approved-fields fix is simple enough to apply immediately."
+  },
+  {
+   "id": "e07f37a5faa023d5",
+   "title": "From Assistant to Agent: Understanding Failures in LLM-Based Systems for Penetration Testing",
+   "url": "https://arxiv.org/abs/2611.35039",
+   "source": "arXiv cs.SE",
+   "topics": [
+    "AI and ML",
+    "Exploits",
+    "Red team"
+   ],
+   "kind": "paper",
+   "why": "An audit of 360 trajectories found that fewer than half of the reported exploitation successes met evidence-based criteria. The failure taxonomy gives you a sober calibration for any claim about AI-driven exploitation."
+  },
+  {
+   "id": "1c8534d0a57faa89",
+   "title": "How Elastic’s SOC decided to let AI close 12% of cases on its own",
+   "url": "https://www.elastic.co/security-labs/blog/ai-alert-triage-auto-close-soc-cases",
+   "source": "Elastic Security Labs",
+   "topics": [
+    "SOC",
+    "AI and ML",
+    "Blue team"
+   ],
+   "kind": "article",
+   "why": "A rare practical account of letting AI close cases on its own, with explicit conjunctive conditions and a design that keeps automated closures out of future reference data. It is a template for gating autonomy that you can adapt to your own SOC."
+  },
+  {
+   "id": "82c6ef593651a601",
+   "title": "Countering AI with AI: Reconstructing UAT-10147’s observed operational attack chain",
+   "url": "https://blog.talosintelligence.com/countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chain/",
+   "source": "Cisco Talos",
+   "topics": [
+    "AI and ML",
+    "Blue team",
+    "Exploits"
+   ],
+   "kind": "article",
+   "why": "An exposed actor server gives an unusually complete operational picture, including the failed attempts that show what the actor could not do. The authors also model good practice by checking LLM-assisted correlations against the source files."
+  }
+ ],
+ "lessons": [
+  {
+   "id": "a940e2c5f4dc6634",
+   "title": "When Answering Is Administering: Permission Replies That Rewrite Coding-Agent Policy",
+   "url": "https://arxiv.org/abs/2611.32195",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Red team"
+   ],
+   "kind": "paper",
+   "lesson": "Authorisation checked one decision at a time can be bypassed by changing the policy itself. Policy edits need their own controls, and the runtime should record who authored each rule so a deletion is not mistaken for a legitimate local edit."
+  },
+  {
+   "id": "86c63cf1083cc34e",
+   "title": "LLM Agent Authorization Across Context Compaction",
+   "url": "https://arxiv.org/abs/2611.32194",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "AI and ML",
+    "Defence",
+    "Red team"
+   ],
+   "kind": "paper",
+   "lesson": "An authoriser can only trust input it can attribute to its real source. After context compaction a model-written summary can look like a user message, so credit only text the user actually typed, carried verbatim."
+  },
+  {
+   "id": "8a75ad059b5dde01",
+   "title": "Oops!... I Parsed It Again: Tool-Call Smuggling Against LLM Agents",
+   "url": "https://arxiv.org/abs/2611.30624",
+   "source": "arXiv cs.SE",
+   "topics": [
+    "AI and ML",
+    "Exploits",
+    "Vulnerability research"
+   ],
+   "kind": "paper",
+   "lesson": "Tool-call smuggling works when a guard and an executor parse the same bytes differently. Parse each call once and execute only the approved, schema-limited object."
+  },
+  {
+   "id": "e07f37a5faa023d5",
+   "title": "From Assistant to Agent: Understanding Failures in LLM-Based Systems for Penetration Testing",
+   "url": "https://arxiv.org/abs/2611.35039",
+   "source": "arXiv cs.SE",
+   "topics": [
+    "AI and ML",
+    "Exploits",
+    "Red team"
+   ],
+   "kind": "paper",
+   "lesson": "An agent's self-reported exploitation success is not evidence. Verify outcomes independently against explicit milestones before trusting the result."
+  },
+  {
+   "id": "4da65eaa18fc82dc",
+   "title": "Blocked Is Not Fixed: Validating C/C++ Spatial Out-of-Bounds Patches with Counterexamples and Runtime Evidence",
+   "url": "https://arxiv.org/abs/2612.01207",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "Vulnerability research",
+    "Exploits",
+    "Defence"
+   ],
+   "kind": "paper",
+   "lesson": "A C/C++ patch that stops the original crashing input is not proof of a fix. Test the patched build for other reachable inputs that hit the same sink, and treat the absence of a crash as weak evidence."
+  },
+  {
+   "id": "494750eac924a7ab",
+   "title": "SteelYourHeart: Catching LLMs Taking Shortcuts in Vulnerability Detection",
+   "url": "https://arxiv.org/abs/2612.05531",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Blue team"
+   ],
+   "kind": "paper",
+   "lesson": "Judge an LLM security reviewer by whether its explanation identifies the actual bypass, not just its verdict. A correct label can rest on faulty reasoning, and aggregate gains can hide regressions on individual fixes."
+  },
+  {
+   "id": "ecf75cbf8e4f4b73",
+   "title": "Living-off-the-Agent: Enforcing MCP-to-Kernel Capability Boundaries",
+   "url": "https://arxiv.org/abs/2612.03557",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "AI and ML",
+    "Blue team",
+    "Defence"
+   ],
+   "kind": "paper",
+   "lesson": "When an agent's legitimate actions mirror attacker tradecraft, process telemetry cannot tell them apart. Detection needs to attribute OS activity back to the originating tool call and watch persistent rule files such as CLAUDE.md."
+  },
+  {
+   "id": "1c8534d0a57faa89",
+   "title": "How Elastic’s SOC decided to let AI close 12% of cases on its own",
+   "url": "https://www.elastic.co/security-labs/blog/ai-alert-triage-auto-close-soc-cases",
+   "source": "Elastic Security Labs",
+   "topics": [
+    "SOC",
+    "AI and ML",
+    "Blue team"
+   ],
+   "kind": "article",
+   "lesson": "Gate autonomous decisions behind several conjunctive conditions. Keep automated outcomes out of the reference data that future decisions depend on, so every closure traces back to a human decision."
+  },
+  {
+   "id": "11b4128f943e70df",
+   "title": "Fast but Forgetful: Cross-Agent KV Reuse Breaks Decision Fidelity in LLM Security Review",
+   "url": "https://arxiv.org/abs/2612.03697",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Defence"
+   ],
+   "kind": "paper",
+   "lesson": "Inference optimisations such as approximate cross-agent KV cache reuse can silently change security verdicts in one direction, mostly flipping FAIL to NOT APPLICABLE. Test any efficiency gain in a review pipeline for decision fidelity against exact inference."
+  },
+  {
+   "id": "a33ef4d400cded0f",
+   "title": "Quietus: Detecting False Finality in DMA Buffer Reclamation",
+   "url": "https://arxiv.org/abs/2612.04862",
+   "source": "arXiv cs.SE",
+   "topics": [
+    "Vulnerability research",
+    "Programming",
+    "Reverse engineering"
+   ],
+   "kind": "paper",
+   "lesson": "Completing a stop request or seeing one completion event does not prove a device has finished with a DMA buffer. Reuse should wait for the provider's actual retirement guarantee."
+  }
+ ]
+}

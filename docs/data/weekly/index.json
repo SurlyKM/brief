@@ -1,6 +1,11 @@
 {
  "issues": [
   {
+   "week": "2026-11-30",
+   "range": "30 November to 6 December 2026",
+   "headline": "Agents authorise, review and attack, and the evidence says to check their work"
+  },
+  {
    "week": "2026-11-23",
    "range": "23 to 29 November 2026",
    "headline": "Agents find the bugs, break the guardrails and fool the monitors"

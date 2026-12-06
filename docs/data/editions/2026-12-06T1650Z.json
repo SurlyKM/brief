@@ -1,0 +1,69 @@
+{
+ "published": "2026-12-06T16:50:56+00:00",
+ "items": [
+  {
+   "id": "8144ce848ccd16e0",
+   "title": "Separating Injection Presence from Executor Compromise in Residual-Stream Probes of Multi-Agent LLM Pipelines",
+   "url": "https://arxiv.org/abs/2612.04649",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-02T21:30:17+00:00",
+   "topics": [
+    "AI and ML",
+    "Defence",
+    "Vulnerability research"
+   ],
+   "relevance": 8,
+   "summary": "The paper argues that prompt injection involves separate phases of presence, propagation and execution, and that detecting an injection does not reliably predict whether it will be executed. A probe on the executor's activations detects injections well (AUROC 0.91 to 0.94), but design factors such as delegation depth and removal of authority cues predict execution better. Deeper delegation and missing authority cues reduced execution across three models.",
+   "takeaway": "A monitor that detects malicious content is not the same as one that predicts harmful actions, so evaluate guardrails on whether they anticipate unauthorised tool use. Limiting delegation depth and making authority explicit can reduce execution risk in multi-agent pipelines."
+  },
+  {
+   "id": "01d7c7d54123b7d0",
+   "title": "Re-Grading Prompt-Injection Benchmarks by Replay: Check Defects, Grader Choice, and the Decisions Built on Them",
+   "url": "https://arxiv.org/abs/2612.04580",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-02T20:01:50+00:00",
+   "topics": [
+    "AI and ML",
+    "Blue team",
+    "Vulnerability research"
+   ],
+   "relevance": 7,
+   "summary": "The authors replay released episodes from two prompt-injection benchmarks and check each graded success against an independent specification of the attacker's goal. State-based verdicts mostly hold up, but several native checks test less than the goal requires. Under state- and trace-based graders, the apparent differences between defences were mostly near ties, threshold effects or crash accounting, and an LLM judge's reversal was not significant once shared tasks were considered.",
+   "takeaway": "Attack success rates depend heavily on how the grader decides success, so verify that a check tests the attacker's actual effect before trusting a benchmark. Pre-declare decision criteria and account for shared baselines to avoid chasing noise."
+  },
+  {
+   "id": "47a9dde097799efe",
+   "title": "STAPIN and PinSight: Extending Intel Pin with Source-Level Semantics for AI-Assisted Program Analysis",
+   "url": "https://arxiv.org/abs/2612.00363",
+   "source": "arXiv cs.PL",
+   "kind": "paper",
+   "published": "2026-11-30T21:05:10+00:00",
+   "topics": [
+    "Reverse engineering",
+    "Programming",
+    "AI and ML"
+   ],
+   "relevance": 7,
+   "summary": "STAPIN extends Intel Pin, a dynamic binary instrumentation framework, so that Pintools can access source-level variables, types, scopes and expressions during execution by integrating debugger-derived symbol information. Across 22 SPEC CPU2017 cases it completed nearly 20,000 symbol queries at a 1.21x geometric-mean overhead, and the authors note that query completion does not prove the returned values are semantically correct. They also present PinSight, an MCP server that lets LLM clients build and run task-specific dynamic analyses.",
+   "takeaway": "Mapping runtime observations back to source semantics makes instrumentation far more usable, but completion of a query is not the same as correctness, so validate the values an analysis actually reads."
+  },
+  {
+   "id": "86955557b226b9d8",
+   "title": "XBOM-based Cross-Layer Context Discovery for Cloud Continuum Security",
+   "url": "https://arxiv.org/abs/2612.05880",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-03T15:11:03+00:00",
+   "topics": [
+    "Blue team",
+    "SOC",
+    "Defence"
+   ],
+   "relevance": 5,
+   "summary": "XBOM-OpenC2 is an OpenC2 actuator profile that returns an eXtended Bill of Materials of a network as a standard CycloneDX document, separating environment-specific collectors from orchestration and serialisation. The authors tested it on emulated and virtualised scenarios including IoT, Linux, 5G, Kubernetes and OpenStack, and found that scalability, cross-domain identity reconciliation and data freshness remain open problems.",
+   "takeaway": "Automated defensive responses depend on an accurate, machine-readable inventory of assets and their dependencies, and identity matching across domains is often the hardest part to get right."
+  }
+ ]
+}
