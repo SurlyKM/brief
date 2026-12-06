@@ -1,0 +1,68 @@
+{
+ "published": "2026-12-06T01:23:59+00:00",
+ "items": [
+  {
+   "id": "38405a957b5c4661",
+   "title": "VeilPRBench: Can Code Review Agents Catch Vulnerabilities in Pull Requests That Resolve Real Issues?",
+   "url": "https://arxiv.org/abs/2612.05271",
+   "source": "arXiv cs.SE",
+   "kind": "paper",
+   "published": "2026-12-03T08:53:23+00:00",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Blue team"
+   ],
+   "relevance": 7,
+   "summary": "The authors introduce VeilPRBench, a benchmark of 192 attack pull requests that resolve real issues while quietly adding logic vulnerabilities, alongside 135 benign repairs across Python, C and JavaScript. Tested against 16 deployed automated review workflows, the agents blocked only 25.0% of attacks on average, with the best reaching 55.2%. The benchmark uses executable security checks, so it measures whether a vulnerability is actually exploitable rather than just flagged.",
+   "takeaway": "A patch that fixes the reported bug can still introduce a logic flaw, so review tooling and human reviewers need to check security consequences, not just whether the issue is resolved."
+  },
+  {
+   "id": "9fc0ed04f7a1459a",
+   "title": "Diagnosing State Validity in Agent-Generated Code",
+   "url": "https://arxiv.org/abs/2612.05893",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-03T15:17:55+00:00",
+   "topics": [
+    "AI and ML",
+    "Programming",
+    "Vulnerability research"
+   ],
+   "relevance": 6,
+   "summary": "The authors examine fifteen agent-written exact optimisation programs that passed all hidden tests yet were wrong on valid inputs, and they verify each error independently of any reference solution. Most failures trace to specific defects in how the program represents, updates, or retains partial state, such as discarding a history that a later decision needed. The authors argue that evaluations should check whether intermediate state is preserved, not only whether the final output is correct.",
+   "takeaway": "A passing test suite is weak evidence of correctness, because hidden tests may never reach the state transitions where a bug actually lives, so inspect and test intermediate state directly."
+  },
+  {
+   "id": "8883453f0ca76991",
+   "title": "Are They Really Multi-Agent? Architectures, Claims, and Containers in LangGraph Systems",
+   "url": "https://arxiv.org/abs/2612.05071",
+   "source": "arXiv cs.SE",
+   "kind": "paper",
+   "published": "2026-12-03T06:19:48+00:00",
+   "topics": [
+    "AI and ML",
+    "Programming",
+    "Defence"
+   ],
+   "relevance": 6,
+   "summary": "The study analyses 443 open-source LangGraph projects that include deployment artifacts, comparing their actual code structure with what their repositories claim. It finds that 67.3% are fixed workflows or single-agent applications, and 40.7% of those making architectural claims overstate how many agents they use. Multi-agent systems are also substantially more likely to execute model-generated code, often without isolation.",
+   "takeaway": "Treat claimed agent architectures with scepticism and check the source and deployment configuration, since model-generated code often runs with no sandboxing."
+  },
+  {
+   "id": "bb384d4d4003b7b5",
+   "title": "Can LLM Agents Program Model Safety? Exploring Autonomous Safety Control in Weight Space",
+   "url": "https://arxiv.org/abs/2612.05484",
+   "source": "arXiv cs.SE",
+   "kind": "paper",
+   "published": "2026-12-03T11:09:57+00:00",
+   "topics": [
+    "AI and ML",
+    "Red team"
+   ],
+   "relevance": 5,
+   "summary": "The authors test whether general-purpose LLM agents can autonomously edit model weights without gradients to weaken or restore safety alignment while keeping task capability. Their closed-loop hypothesise-experiment-analyse cycle raises HarmBench harmfulness on Qwen3.5-2B from 8.81% to 85.53% with a small capability drop, and it also works on other models. The results show that open weights plus agentic experimentation make safety removal cheap to automate.",
+   "takeaway": "Safety alignment that holds for a released model can be undone by an agent that iteratively edits its weights, so open-weight release decisions should assume that safety training is not a durable control."
+  }
+ ]
+}
