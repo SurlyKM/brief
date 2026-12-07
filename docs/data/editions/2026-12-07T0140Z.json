@@ -1,0 +1,21 @@
+{
+ "published": "2026-12-07T01:40:05+00:00",
+ "items": [
+  {
+   "id": "81279a97a835fde6",
+   "title": "TensorRace: Verifying Data-Race Freedom of Modern GPU Kernels",
+   "url": "https://arxiv.org/abs/2612.03145",
+   "source": "arXiv cs.PL",
+   "kind": "paper",
+   "published": "2026-12-02T04:45:55+00:00",
+   "topics": [
+    "Programming",
+    "Vulnerability research",
+    "AI and ML"
+   ],
+   "relevance": 6,
+   "summary": "The authors present TensorRace, an automated verifier that proves GPU kernels free of data races, including races involving asynchronous operations. It builds a happens-before graph, uses five well-formedness conditions to order async operations by static occurrence counts, and checks the graph with SMT solvers. Applied to 345 real kernels from major libraries, it found 12 new harmful races, all confirmed and fixed by developers.",
+   "takeaway": "Races in asynchronous GPU code are easy to miss in testing, so ordering operations with a happens-before model and checking every conflicting pair is a sound way to find them. Restricting the kernel shape to well-formed patterns is what makes that check tractable."
+  }
+ ]
+}
