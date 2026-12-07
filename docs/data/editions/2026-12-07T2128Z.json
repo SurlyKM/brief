@@ -1,0 +1,52 @@
+{
+ "published": "2026-12-07T21:28:06+00:00",
+ "items": [
+  {
+   "id": "ccfce8e8c5101ce5",
+   "title": "Too Many Paths to Forget: Adaptive Layer Skipping Defeats Unlearning in Vision-Language Models",
+   "url": "https://arxiv.org/abs/2612.06638",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-03T23:35:55+00:00",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Red team"
+   ],
+   "relevance": 8,
+   "summary": "The authors show that open-weight vision-language models can be made to reveal content that was supposedly unlearned or safety-trained away. Their attack, ALaSkA, keeps the prompt fixed and instead searches over which backbone submodules and visual entry steps to skip at inference time. This recovers harmful outputs and memorised secrets at rates well above direct decoding, including against a separately safety-aligned model.",
+   "takeaway": "A model's safety under a fixed forward pass does not guarantee safety when the attacker controls the inference-time computation path. Evaluate robustness against adaptive changes to how the model runs, not just adversarial prompts."
+  },
+  {
+   "id": "7839b73b785494b4",
+   "title": "30 new rules for GitHub attacks that start with a stolen identity",
+   "url": "https://www.elastic.co/security-labs/blog/github-threat-detection-identity-tokens-cicd",
+   "source": "Elastic Security Labs",
+   "kind": "article",
+   "published": "2026-12-07T15:30:00+00:00",
+   "topics": [
+    "SOC",
+    "Blue team"
+   ],
+   "relevance": 7,
+   "summary": "Elastic has added 30 new GitHub detection rules, bringing its set to 50, and maps them to MITRE ATT&CK tactics. The rules focus on identity and token abuse, OAuth apps, SSH and deploy keys, self-hosted runners, branch protection changes, and Actions run history. The post also provides an ES|QL query that groups quieter alerts sharing an identity, token, network or repository into one investigation.",
+   "takeaway": "Low-severity events such as an unfamiliar sign-in or a new OAuth grant become meaningful when they share context with later repository downloads or deleted workflow runs. Correlate on shared identity and token to build investigations."
+  },
+  {
+   "id": "1e780083d9bd07fc",
+   "title": "From Exploits to Guidelines: What LLMs Can and Cannot Automate in IoT Threat Intelligence",
+   "url": "https://arxiv.org/abs/2612.07019",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-04T07:49:54+00:00",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Defence"
+   ],
+   "relevance": 6,
+   "summary": "The authors use language models to map flaws from CISA's KEV catalogue and documented IoT attacks onto 180 IoT security guidelines, a sevenfold increase on earlier manual work. Injection and memory-safety flaws make up most KEV-listed IoT vulnerabilities, while weak or default credentials drive many incidents outside the catalogue. Whether a guideline actually prevents a given flaw still needs human judgement, and the EN 303 645 standard covers exploited device flaws far better than phone-platform and chip flaws.",
+   "takeaway": "Most exploited IoT flaws are classic injection, memory-safety and credential weaknesses, so guidance that does not name the specific weakness gives little assurance against real attacks. Map standards to known exploited flaws to find real gaps."
+  }
+ ]
+}
