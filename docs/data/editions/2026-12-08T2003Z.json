@@ -1,0 +1,100 @@
+{
+ "published": "2026-12-08T20:03:54+00:00",
+ "items": [
+  {
+   "id": "8ea3e4e1728bc7c3",
+   "title": "SWE-Fuzz: Coding Agents Are Autonomous Software Fuzzers",
+   "url": "https://arxiv.org/abs/2612.11350",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-07T15:54:42+00:00",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Programming"
+   ],
+   "relevance": 8,
+   "summary": "SWE-Fuzz runs off-the-shelf coding agents such as Claude Code and Codex CLI as fully autonomous, coverage-guided fuzzers, with no custom harness or AFL-style engine. Across modules from 12 real-world projects including LLVM, GCC, OpenSSL and SQLite, it beat developer tests and several existing fuzzers, covering 38.5% more branches than the strongest baseline on whole programs. The campaign found 339 previously unknown bugs, with 120 confirmed and 96 fixed by maintainers.",
+   "takeaway": "Coverage feedback combined with an agent that can read and reason about code can reach hard branches that traditional fuzzers and existing test suites miss, so agents are worth adding to a fuzzing programme."
+  },
+  {
+   "id": "3711c9f0e08b320e",
+   "title": "DecompilAI: Training LLM Decompilers on Behaviour, Not Tests",
+   "url": "https://arxiv.org/abs/2612.11061",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-07T13:32:39+00:00",
+   "topics": [
+    "Reverse engineering",
+    "AI and ML",
+    "Vulnerability research"
+   ],
+   "relevance": 8,
+   "summary": "The authors show that LLM decompilers can produce C that compiles and passes shipped tests yet still behaves differently from the original function on other inputs, in 8 to 33% of test-passing outputs. Their test-free checker runs original and candidate side by side on seeded, type-aware and coverage-guided inputs under sanitizers, and using it as the sole reinforcement learning reward raises the share of verified-equivalent outputs on held-out and fresh functions. The checker is released under Apache-2.0.",
+   "takeaway": "A passing test suite is weak evidence of behavioural equivalence, so differential testing against the original binary on generated inputs catches divergences that fixed tests miss. Remember that agreement on sampled inputs is evidence, not proof."
+  },
+  {
+   "id": "eb316ccd805e9a30",
+   "title": "A patching playbook built from 500+ merged fixes",
+   "url": "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/",
+   "source": "Trail of Bits",
+   "kind": "article",
+   "published": "2026-12-08T12:00:00+00:00",
+   "topics": [
+    "Vulnerability research",
+    "Programming",
+    "AI and ML"
+   ],
+   "relevance": 7,
+   "summary": "Trail of Bits shares a patching playbook drawn from over 500 merged fixes to critical open-source projects such as PHP, Node.js, SQLite and OpenSSL. It covers reproducing bugs, proving repairs, checking for regressions and packaging evidence for reviewers, with agent skills and repository guidance files to support each step. The playbook is based on about 33,500 upstream commits checked for breakage and on feedback from maintainers who reviewed the patches.",
+   "takeaway": "Patches merge faster when they come with a threat model, a reproduction, regression evidence and maintainer-style documentation, because reviewers reject fixes whose assumptions they cannot verify."
+  },
+  {
+   "id": "e94be426a1adcfbe",
+   "title": "Scaling Long-Horizon Cyber Red-Teaming Capabilities for Frontier LLMs",
+   "url": "https://arxiv.org/abs/2612.11046",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-07T13:24:56+00:00",
+   "topics": [
+    "Red team",
+    "Exploits",
+    "AI and ML"
+   ],
+   "relevance": 7,
+   "summary": "The paper introduces Compositional Range Synthesis, which automatically chains public CVEs into multi-segment, black-box penetration test environments that can support reinforcement learning at scale. Across 56 trials of eight frontier LLMs with an 8-hour budget, pass@1 was between 0.0% and 8.3%, but decomposing the same CVEs into isolated tasks raised one model from 0.0% to 99.4%. The authors suggest composition, not individual vulnerability difficulty, drives the challenge.",
+   "takeaway": "For autonomous attack agents, the hard part is chaining steps over long horizons, not any single exploit. When evaluating offensive capability, benchmarks of isolated vulnerabilities can badly overstate or understate real risk."
+  },
+  {
+   "id": "aba760bd5ac098ac",
+   "title": "ReFuzzRTL: Fuzzing RISC-V RTL with Reinforcement Learning and Mined Assertions",
+   "url": "https://arxiv.org/abs/2612.11070",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-07T13:38:25+00:00",
+   "topics": [
+    "Vulnerability research",
+    "AI and ML"
+   ],
+   "relevance": 6,
+   "summary": "ReFuzzRTL is a fuzzing framework for RISC-V processor RTL that uses a multi-armed bandit (UCB1 and epsilon-greedy) to choose mutations and filters unreliable mined assertions. It is evaluated on Boom, Rocket and CVA6, improving coverage and differential-mismatch detection and catching all nine injected hardware Trojans in the tests.",
+   "takeaway": "Bandit-style mutation selection can focus a fuzzer on the stimulus strategies that are currently producing new coverage, which is a practical improvement over random generation. Validate mined assertions before trusting them as oracles."
+  },
+  {
+   "id": "507ea9acd4bfeb1f",
+   "title": "Machine learning threat detection in Elastic Security",
+   "url": "https://www.elastic.co/security-labs/blog/machine-learning-threat-detection",
+   "source": "Elastic Security Labs",
+   "kind": "article",
+   "published": "2026-12-08T09:59:15+00:00",
+   "topics": [
+    "SOC",
+    "Blue team",
+    "AI and ML"
+   ],
+   "relevance": 5,
+   "summary": "Elastic Security describes its seven prebuilt ML integrations, which pair anomaly detection jobs and supervised classifiers with 60 MITRE ATT&CK mapped detection rules. Anomaly jobs learn per-user and per-host baselines without requiring training data, while supervised models score events as malicious or benign. The post covers how to read results in Anomaly Explorer and Discover and how to tune jobs when the environment differs from the baseline.",
+   "takeaway": "Unsupervised baselines are only useful once they are tuned to the environment, so expect to adjust them for local normal behaviour before trusting the alerts they generate."
+  }
+ ]
+}
