@@ -1,0 +1,69 @@
+{
+ "published": "2026-12-08T06:37:11+00:00",
+ "items": [
+  {
+   "id": "0e2e1c63e00cefe3",
+   "title": "What You Scan Is Not What You Consume: Charset-Induced Smuggling in LLM Application Pipelines (Extended Version)",
+   "url": "https://arxiv.org/abs/2612.10582",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-07T08:15:02+00:00",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Exploits"
+   ],
+   "relevance": 9,
+   "summary": "The authors audited more than 20 systems, including SkillSpector and LlamaIndex, across 13 character encodings and found that security scanners often inspect text differently from the components that later consume it. They built PoisonedChar, which uses these charset mismatches to turn payloads blocked in plain text into inputs that pass the scanner, succeeding in some settings on over 80% of blocked inputs. They also propose a lightweight mojibake detector and design principles for charset-robust scanning.",
+   "takeaway": "A scanner is only as good as its agreement with the consumer about what the bytes mean, so normalise and decode input to the same canonical form before any filtering or validation."
+  },
+  {
+   "id": "9f4d41ec743e1dcf",
+   "title": "Practical Binary 1-day Vulnerability Discovery via Binary-to-Source Code Matching",
+   "url": "https://arxiv.org/abs/2612.10160",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-07T01:11:28+00:00",
+   "topics": [
+    "Vulnerability research",
+    "Reverse engineering",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The authors propose matching stripped binary functions directly against CVE-related source code, rather than against a limited binary vulnerability database. Their pipeline combines an alignment model, a context-aware filter to reduce false positives, and an LLM validator that separates patched from unpatched code. It beats the BinaryAI baseline on precision, recall and F1, and found two newly exploited vulnerabilities in a case study.",
+   "takeaway": "Source-side CVE corpora are far larger and easier to update than binary databases, so cross-matching binaries against source can widen 1-day coverage. Filtering by context and confirming patch state are what keep the false positives manageable."
+  },
+  {
+   "id": "c1f4acd65a8649f0",
+   "title": "Forensic Localization in LLM Multi-Agent Systems",
+   "url": "https://arxiv.org/abs/2612.09438",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-06T06:19:01+00:00",
+   "topics": [
+    "AI and ML",
+    "Blue team",
+    "Defence"
+   ],
+   "relevance": 7,
+   "summary": "The paper frames forensic localisation for LLM multi-agent systems as identifying the compromised source agent, the exploited module, and the specific malicious units within that module after a wrong tool call. The authors build MAFL-Bench, a benchmark with 21,200 annotated interaction logs across 12 attack instances, and propose MATracer, a black-box coarse-to-fine method that uses proxy-model log-likelihood queries. They report that it outperforms ten baselines on nearly every configuration and stays robust under adaptive attacks.",
+   "takeaway": "When defences can be bypassed, forensic tracing that attributes an incident back to its root cause through logs gives a complementary way to find and fix the source of compromise."
+  },
+  {
+   "id": "40c49f7a3e368431",
+   "title": "DriftKaller: Drift-Aware PoC Migration to Downstream Linux Kernels",
+   "url": "https://arxiv.org/abs/2612.07666",
+   "source": "arXiv cs.SE",
+   "kind": "paper",
+   "published": "2026-12-04T15:35:56+00:00",
+   "topics": [
+    "Exploits",
+    "Vulnerability research",
+    "AI and ML"
+   ],
+   "relevance": 7,
+   "summary": "DriftKaller is a multi-agent system that migrates kernel PoC exploits from upstream Linux to downstream distributions such as Ubuntu, Fedora, SUSE and Debian. It handles configuration option drift, which stops kernels booting, and code context drift, which changes the conditions needed to trigger a bug, using execution-trace comparison and runtime state capture. It migrated 327 of 361 pairs, roughly 1.5 times the best baseline, and found 42 previously unreported downstream impacts of known upstream vulnerabilities.",
+   "takeaway": "A vendor kernel can be patched or configured differently enough that a known bug stops being exploitable, or becomes exploitable where it was not expected. Verify each downstream build against its own configuration and runtime state rather than assuming upstream results carry over."
+  }
+ ]
+}
