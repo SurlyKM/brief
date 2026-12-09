@@ -1,0 +1,114 @@
+{
+ "published": "2026-12-09T23:08:15+00:00",
+ "items": [
+  {
+   "id": "e0704e3bd13be13c",
+   "title": "When the web shell never lands: Detecting NemesIIS and iis2bleed",
+   "url": "https://www.elastic.co/security-labs/threat-command/nemesiis-iis2bleed-detection",
+   "source": "Elastic Security Labs",
+   "kind": "article",
+   "published": "2026-12-09T20:08:01+00:00",
+   "topics": [
+    "SOC",
+    "Exploits",
+    "Blue team"
+   ],
+   "relevance": 8,
+   "summary": "Elastic describes NemesIIS (code execution inside w3wp.exe via ASP.NET compilation) and iis2bleed (an HTTP.sys over-read that can leak web.config and machineKey). Neither exploit needs a child process, so endpoint rules may never fire. Elastic provides two ES|QL rules over IIS access and error logs, a Range header hunt, and notes that IIS Enhanced Logging is required to see the iis2bleed header.",
+   "takeaway": "When an exploit creates no child process, detection has to move to the web server's own logs, which means enabling the right logging fields before an incident."
+  },
+  {
+   "id": "84b7c19cb7c4b039",
+   "title": "Rethinking LLM-based Web Vulnerability Scanning with Bounded Agency",
+   "url": "https://arxiv.org/abs/2612.13578",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-08T17:41:03+00:00",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Red team"
+   ],
+   "relevance": 8,
+   "summary": "Scannolo is an LLM-driven web vulnerability scanner that keeps orchestration in explicit control logic and only consults the model for application-semantic judgements such as workflow discovery, browser action selection, and outcome assessment. In tests against 10 classical scanners and two agentic pentest tools on 17 instances of 8 real applications, it achieved the highest coverage and found 49 of 73 confirmed true positives, including 13 previously unknown vulnerabilities.",
+   "takeaway": "Constraining an LLM's autonomy to narrow semantic judgements while keeping the overall control flow deterministic can outperform fully agentic designs on coverage and reliability."
+  },
+  {
+   "id": "d1a4e275216c3e2f",
+   "title": "Rosetta: Reinforcement Learning for Binary Decompilation via Differential Execution",
+   "url": "https://arxiv.org/abs/2612.12500",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-08T05:30:20+00:00",
+   "topics": [
+    "Reverse engineering",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "Rosetta fine-tunes a small LoRA model with reinforcement learning to turn Ghidra pseudocode into cleaner C, rewarding outputs that pass differential fuzzing, sanitiser checks and crash parity. On stripped-binary benchmarks it improves re-execution agreement and cuts token use, and it preserves memory-safety bugs in 78 of 108 ASan-verified proofs of concept. The authors say their verifier stops the model from silently removing crashes, which supervised training often does.",
+   "takeaway": "When training a decompiler with LLMs, reward outputs by executing them against the original binary, including crash behaviour, so the model cannot quietly erase vulnerabilities."
+  },
+  {
+   "id": "92cc6d950ffb0983",
+   "title": "A Fix Is a Specification: Synthesizing Vulnerability Detection Rules with Provable Alert Bounds",
+   "url": "https://arxiv.org/abs/2612.12464",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-08T04:43:30+00:00",
+   "topics": [
+    "Vulnerability research",
+    "Programming",
+    "Defence"
+   ],
+   "relevance": 8,
+   "summary": "VulFix2Rule treats each security fix as a test: a generated static-analysis rule must fire on the vulnerable version, stay silent on the patched one and rarely alert elsewhere. Its monotone rule language lets it enumerate the most general accepted rules and bound how often they fire on unseen code. It finds about 73% of recurrences across 211 C fixes with around 3.3 held-out alerts per fix, and a scan of 14,795 repositories found 521 unpatched CVE instances, 240 of which were privately reported.",
+   "takeaway": "A fix provides a built-in acceptance test for detection rules, with a must-fire on vulnerable code and a must-stay-silent on patched code, which keeps rule noise measurable."
+  },
+  {
+   "id": "a08ba59b4ae22da2",
+   "title": "A Typestate-Guided Agent with Multi-Dimensional Kernel Knowledge for Cost-Effective Bug Detection",
+   "url": "https://arxiv.org/abs/2612.12419",
+   "source": "arXiv cs.SE",
+   "kind": "paper",
+   "published": "2026-12-08T03:47:36+00:00",
+   "topics": [
+    "Vulnerability research",
+    "Programming",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "KernelSleuth combines alias-aware typestate analysis across the Linux kernel with an LLM agent that uses kernel-specific knowledge from source, comments, docs and build data to verify reports. On Linux 6.16 it flagged 109 candidate bugs for null dereferences, uninitialised use and use-after-free, with 80 confirmed and 26 previously unknown, at about $32 in API costs for the whole kernel. The authors report 8 CVEs and a 26.6% false-positive rate.",
+   "takeaway": "Use cheap static analysis to narrow the search space, then spend LLM reasoning only on the candidates it produces, which makes whole-codebase analysis affordable and cuts false positives."
+  },
+  {
+   "id": "39c517c1fc196aec",
+   "title": "Caspian Raven Targets Energy and Defense Across the Caucasus",
+   "url": "https://research.checkpoint.com/2026/caspian-raven-targets-energy-and-defense-across-the-caucasus/",
+   "source": "Check Point Research",
+   "kind": "article",
+   "published": "2026-12-09T14:00:31+00:00",
+   "topics": [
+    "Defence",
+    "Blue team"
+   ],
+   "relevance": 6,
+   "summary": "Check Point tracks Caspian Raven, a suspected espionage actor targeting energy, defence, and aviation entities across the Caucasus and Central Asia since April 2026. The group uses reverse SSH tunnels, cloudflared for persistence, and compromised Exchange mailboxes for phishing, with initial access via Fortinet devices. Its operational security included VPS hops and Starlink exit IPs, and attribution to a Russian-speaking operator rests on circumstantial evidence.",
+   "takeaway": "Reverse SSH tunnels and legitimate tunnelling tools like cloudflared are durable persistence paths, so hunting for unexpected outbound tunnel tools is a useful detection step."
+  },
+  {
+   "id": "44ffd08233971fa9",
+   "title": "Drupal Webshell Attack Builds a Microsoft 365 Phishing Page",
+   "url": "https://www.huntress.com/blog/drupal-webshell-attack",
+   "source": "Huntress",
+   "kind": "article",
+   "published": "2026-12-09T14:00:00+00:00",
+   "topics": [
+    "Blue team",
+    "Defence"
+   ],
+   "relevance": 6,
+   "summary": "An attacker used a Drupal admin login to install a fake module and a webshell on the victim's own website. They then built a Microsoft 365 adversary-in-the-middle phishing page hosted on that trusted domain. The article is a short teaser, so the technical detail is limited to this outline of the chain.",
+   "takeaway": "A compromised CMS admin account can turn your own site into a phishing host, so watch for unexpected modules and new files in web directories as well as login anomalies."
+  }
+ ]
+}
