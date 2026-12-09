@@ -1,0 +1,85 @@
+{
+ "published": "2026-12-09T04:29:27+00:00",
+ "items": [
+  {
+   "id": "dedb8d5ba319d93c",
+   "title": "ClickFix campaign targets crypto users with AI coding agent",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+   "source": "Microsoft Security Blog",
+   "kind": "article",
+   "published": "2026-12-08T19:31:32+00:00",
+   "topics": [
+    "Blue team",
+    "Defence",
+    "SOC"
+   ],
+   "relevance": 8,
+   "summary": "Microsoft Threat Intelligence describes a ClickFix campaign against cryptocurrency users, starting with a fake CAPTCHA that tells victims to paste a PowerShell command into the Run dialog. The command installs a malicious PDF Viewer browser extension that can steal cookies, take screenshots and inject JavaScript, plus a PowerShell task runner that periodically prompts the legitimate OpenCode AI coding agent with attacker instructions. The post includes indicators of compromise, detection guidance and advanced hunting queries.",
+   "takeaway": "Legitimate AI agents can be abused as a flexible, periodically scheduled command channel on endpoints. Incident response must remove the scheduled task and task runner as well as the extension, and assess whether browser sessions or credentials were exposed."
+  },
+  {
+   "id": "56599a44e0367a36",
+   "title": "MatterProbe: Directed Greybox Fuzzing of Vendor-Specific Firmware Logic",
+   "url": "https://arxiv.org/abs/2612.12917",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-08T10:56:01+00:00",
+   "topics": [
+    "Vulnerability research",
+    "Reverse engineering",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The authors present MatterProbe, a framework that finds vendor-specific code in Matter IoT firmware by treating it as out-of-distribution relative to the known SDK and OS functions. They then run directed greybox fuzzing on that code, using a rehosting environment for ESP and nRF devices that exposes basic-block coverage. The approach rehosts 36 production firmware images and reaches up to 96.7% AUROC for the detector.",
+   "takeaway": "Vendor customisations sit outside the heavily tested reference code, so isolating the unfamiliar parts of a firmware image is a practical way to focus fuzzing effort. Rehosting firmware to gain coverage feedback is often the key enabler for testing embedded devices."
+  },
+  {
+   "id": "d44bf429a11892e9",
+   "title": "STAV: Validating Access-Control Vulnerabilities via Latent Policy Recovery and Witness-Guided State Exploration",
+   "url": "https://arxiv.org/abs/2612.12784",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-08T09:15:37+00:00",
+   "topics": [
+    "Vulnerability research",
+    "AI and ML",
+    "Exploits"
+   ],
+   "relevance": 7,
+   "summary": "STAV is an agent-based framework that detects access-control flaws in smart contracts, particularly in DeFi protocols where the intended authorisation policy is implicit across many contracts. A Policy Agent infers the authorisation rules, and a Witness Agent explores multi-transaction state with symbolic-execution feedback to confirm exploit reachability via SMT. The authors report that it outperforms program-analysis tools and LLM-only detectors on real CVEs and DeFi protocols.",
+   "takeaway": "Authorisation bugs often emerge only across sequences of transactions, not in any single check, so a useful tool must recover the implied policy and then test whether state changes can break it. Requiring a concrete, solver-confirmed witness trace reduces the false positives common in LLM-driven audits."
+  },
+  {
+   "id": "e5cf7fae31f11a46",
+   "title": "Layered Role Authorization for LLM-Enabled Smart-Home Assistants: Execution-Time Enforcement Against Prompt Injection",
+   "url": "https://arxiv.org/abs/2612.12274",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-08T01:07:29+00:00",
+   "topics": [
+    "AI and ML",
+    "Defence",
+    "Blue team"
+   ],
+   "relevance": 7,
+   "summary": "The paper proposes a layered architecture for LLM-enabled smart-home assistants in which an external policy gate checks every proposed device action against the authenticated user's role just before execution. Across 11,520 simulated trials on four local models, role metadata given only to the model still allowed 93 of 120 forbidden probes through, while execution-time enforcement blocked all targeted attacks. The cost was lower benign task completion with some pre-inference controls, and the authors stress that enforcement does not guarantee task correctness.",
+   "takeaway": "Never rely on the model to respect permissions it has been told about. Enforce authorisation deterministically at the point of action, and measure the usability cost separately because controls that rewrite context can quietly reduce task success."
+  },
+  {
+   "id": "a1a2256693cab4e7",
+   "title": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",
+   "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
+   "source": "Krebs on Security",
+   "kind": "article",
+   "published": "2026-12-09T00:42:14+00:00",
+   "topics": [
+    "Vulnerability research",
+    "Defence",
+    "Blue team"
+   ],
+   "relevance": 6,
+   "summary": "Krebs reports on Microsoft's December Patch Tuesday, with more than 1,300 fixes and an actively exploited, still-unpatched Outlook Web Access XSS in Exchange Server. Ivanti's Chris Goettl notes that Microsoft has re-enabled a temporary mitigation from July after admins had been told to remove it, and that the mitigation breaks some OWA features. Exchange 2016 and 2019 will not receive a fix, so Microsoft considers them permanently vulnerable.",
+   "takeaway": "Interim mitigations can be silently reverted or fall out of step with later guidance, so verify their current state on every server rather than assuming they remain in place. Out-of-support platforms with unpatched exposure need a migration or isolation plan, not a wait for a patch."
+  }
+ ]
+}
