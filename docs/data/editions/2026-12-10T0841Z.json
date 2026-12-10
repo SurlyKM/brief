@@ -1,0 +1,85 @@
+{
+ "published": "2026-12-10T08:41:01+00:00",
+ "items": [
+  {
+   "id": "a6715502800acac5",
+   "title": "PatchlessBench: Can Coding Agents Spot High-Severity Fixes Inside the Patchless Window?",
+   "url": "https://arxiv.org/abs/2612.13924",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-08T19:57:39+00:00",
+   "topics": [
+    "Vulnerability research",
+    "AI and ML",
+    "Blue team"
+   ],
+   "relevance": 9,
+   "summary": "PatchlessBench tests whether coding agents can identify high-severity security fixes hidden among recent open-source commits before any advisory is published. The best agent misses 59% of the 89 fixes, and 31 are missed by every agent in every attempt. Many of the missed fixes had most of their changed code shown to an agent, so the failure is in recognising the security significance rather than reading the code.",
+   "takeaway": "Security fixes often land publicly with innocuous commit titles, so defenders should watch upstream commits in their dependencies and not rely only on advisories and scanners."
+  },
+  {
+   "id": "151c951ed8f922ff",
+   "title": "CVE-2026-142748 (NemesIIS) and CVE-2026-145705 (IIS2Bleed)",
+   "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+   "source": "Cisco Talos",
+   "kind": "article",
+   "published": "2026-12-10T00:22:19+00:00",
+   "topics": [
+    "Vulnerability research",
+    "Exploits",
+    "Blue team"
+   ],
+   "relevance": 8,
+   "summary": "Cisco Talos describes two Microsoft IIS-related flaws patched in December. NemesIIS (CVE-2026-142748, CVSS 9.8) is an unauthenticated code injection in the ASP.NET dynamic compilation pipeline on .NET Framework, and IIS2Bleed (CVE-2026-145705, CVSS 7.5) is an out-of-bounds read in HTTP.sys triggered by crafted multipart byte-range requests over HTTP/2 or HTTP/3. Proof-of-concept code appeared quickly, and active exploitation has been reported, so internet-facing IIS servers should be patched and checked for compromise.",
+   "takeaway": "A flaw in a shared runtime or driver can expose every application built on it, so inventory the platform components your services depend on as well as your own code."
+  },
+  {
+   "id": "f9c1eb76c40c09e0",
+   "title": "When Firmware Analysis Gets Taint Wrong: LLM-Guided Taint Analysis of IoT Source Code",
+   "url": "https://arxiv.org/abs/2612.14384",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-09T05:43:22+00:00",
+   "topics": [
+    "Vulnerability research",
+    "AI and ML",
+    "Programming"
+   ],
+   "relevance": 8,
+   "summary": "The authors present Claris, an agentic framework that uses LLMs to analyse IoT vendor source code rather than firmware binaries, where semantic gaps hurt accuracy. It adds backward constraint analysis to check whether candidate sources are reachable from exposed services, and an LLM-driven symbolic engine to verify that taint paths are feasible. On 36 real firmware codebases it reports 92.8% source recall, 90.3% precision on confirmed vulnerabilities, and 38 new CVEs.",
+   "takeaway": "Reachability from an exposed entry point is a separate question from whether data flows to a dangerous sink, and filtering candidates on the first question sharply cuts false positives. Verifying each candidate path for feasibility is a practical way to tame static analysis noise."
+  },
+  {
+   "id": "bd4b2e54ef845cb4",
+   "title": "The Agent Runs in Ring 3: An Operating System Kernel for LLM Agents (AaOS)",
+   "url": "https://arxiv.org/abs/2612.14107",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-09T00:00:04+00:00",
+   "topics": [
+    "AI and ML",
+    "Defence",
+    "Programming"
+   ],
+   "relevance": 8,
+   "summary": "AaOS runs an LLM agent as an untrusted process in ring 3 on unmodified Linux, with a root daemon that decides every effect using deterministic rules. It mediates shells and child processes, holds irreversible actions in an outbox until commit, shrinks capabilities under delegation, and applies a taint gate with a hash-chained log. The authors report that none of ten attacks succeeded across five models, compared with 25 of 50 for an unprotected agent.",
+   "takeaway": "Put the enforcement point outside the component being attacked, using a reference monitor the agent cannot talk its way past. Classifying actions by whether they can be undone is a useful way to decide where to place human or transactional controls."
+  },
+  {
+   "id": "d61c1c9fd6d99769",
+   "title": "Anomalous API Request Detection using LLM-Assisted Factorized Naive Bayes",
+   "url": "https://arxiv.org/abs/2612.15320",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-09T17:13:17+00:00",
+   "topics": [
+    "SOC",
+    "AI and ML",
+    "Blue team"
+   ],
+   "relevance": 7,
+   "summary": "The authors describe an unsupervised detector for API request logs that normalises URIs into pattern signatures, scores surprise with Factorized Naive Bayes, and weights scores by historical support as a form of Bayesian shrinkage. A multi-stage pipeline removes scanner and benign noise, deduplicates alerts, and uses an LLM for first-line SOC triage. Across billions of HTTP requests over 10 days it cut output to 2 to 5 prioritised threats per day.",
+   "takeaway": "Weighting anomaly scores by how much history supports a pattern stops rare but benign endpoints from flooding the queue. Splitting the work so a cheap statistical stage gives recall and an LLM stage assesses impact is a sensible way to manage alert volume."
+  }
+ ]
+}
