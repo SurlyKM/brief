@@ -1,0 +1,21 @@
+{
+ "published": "2026-12-11T09:56:42+00:00",
+ "items": [
+  {
+   "id": "4426a994c5ff4258",
+   "title": "Microsoft Releases Update to Address CVE-2026-105519",
+   "url": "https://blog.talosintelligence.com/microsoft-oob-cve-2026-105519/",
+   "source": "Cisco Talos",
+   "kind": "article",
+   "published": "2026-12-11T01:30:30+00:00",
+   "topics": [
+    "Exploits",
+    "Defence",
+    "Blue team"
+   ],
+   "relevance": 6,
+   "summary": "Cisco Talos reports an out-of-band Microsoft patch for CVE-2026-105519, a critical unauthenticated remote code execution flaw in IIS with a CVSS 3.1 score of 8.1. The bug is an improper resolution of path equivalence issue that is already being exploited in the wild and has been added to CISA's KEV list. Exploitation complexity is high, requiring ASP.NET Forms authentication and configuration-based access restrictions, and the patch is cumulative and linked to the related NemesIIS flaw, CVE-2026-142748.",
+   "takeaway": "Path equivalence bugs let crafted URLs slip past access rules that check the literal path, so exploitability often depends on how authentication and access restrictions are configured. Check your real exposure against those preconditions, but still patch quickly when a flaw is known to be exploited."
+  }
+ ]
+}
