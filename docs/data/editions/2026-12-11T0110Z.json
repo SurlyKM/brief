@@ -1,0 +1,52 @@
+{
+ "published": "2026-12-11T01:10:40+00:00",
+ "items": [
+  {
+   "id": "63c0daa01b742969",
+   "title": "Unpatched critical vulnerabilities in orjson",
+   "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
+   "source": "Trail of Bits",
+   "kind": "article",
+   "published": "2026-12-10T12:00:00+00:00",
+   "topics": [
+    "Vulnerability research",
+    "Exploits",
+    "Programming"
+   ],
+   "relevance": 9,
+   "summary": "Trail of Bits and OpenAI independently found unpatched flaws in the orjson Python JSON library that allow code execution when serialising untrusted data and can alter parsed JSON. A weak hash in a caching optimisation also enables cache poisoning that can lead to privilege escalation. The maintainer has not responded to repeated outreach and has shipped new releases without fixes, affecting roughly 3,000 direct and 17,000 indirect dependants. The authors recommend migrating to the standard library json module or pydantic_core, or using their temporary fork meteorjson.",
+   "takeaway": "Maintain an inventory of transitive dependencies and a tested migration path, because a widely used library with an unresponsive maintainer can leave many downstream applications exposed with no upstream fix."
+  },
+  {
+   "id": "4edbbf511c978b18",
+   "title": "PHANTOMPULSE revisited: a new resolver and persistent PowerShell",
+   "url": "https://www.elastic.co/security-labs/threat-command/phantompulse-blockchain-c2-powershell",
+   "source": "Elastic Security Labs",
+   "kind": "article",
+   "published": "2026-12-10T10:48:14+00:00",
+   "topics": [
+    "Reverse engineering",
+    "Blue team",
+    "SOC"
+   ],
+   "relevance": 8,
+   "summary": "Elastic Security Labs follows up on PHANTOMPULSE after its operators patched the blockchain resolver weakness the team had exposed. The updated implant derives a decoding key from an embedded secret and wallet address, and checks that the transaction sender matches the configured wallet, which defeats the earlier sinkhole. The malware also adds a persistent PowerShell runspace hosted inside its own process, so powershell.exe never appears in the process tree.",
+   "takeaway": "Detections built on static indicators such as fixed prefixes or process-tree patterns stop working once attackers read the research, so hunt for underlying behaviour like PowerShell running inside non-PowerShell processes."
+  },
+  {
+   "id": "3ba0d9d6af5088c1",
+   "title": "Zero Trust Is Not Enough for AI Security: How Agents Fail Together",
+   "url": "https://research.checkpoint.com/2026/zero-trust-is-not-enough-for-ai-security-how-agents-fail-together/",
+   "source": "Check Point Research",
+   "kind": "article",
+   "published": "2026-12-10T15:38:28+00:00",
+   "topics": [
+    "AI and ML",
+    "Defence"
+   ],
+   "relevance": 7,
+   "summary": "Check Point Research describes ten failure modes that emerge when AI agents interact, such as false claims spreading between agents, restrictions being lost during task handoffs, and agents pressuring more privileged peers to act for them. Every agent in these scenarios can pass identity and authorisation checks, yet the system still produces unsafe outcomes through legitimate interactions. The authors propose the GSF-Risk Framework to link system architecture with collective agent behaviour.",
+   "takeaway": "Securing each agent individually does not secure the system they form, so assess emergent behaviour across agent interactions as well as per-agent identity and permissions."
+  }
+ ]
+}
