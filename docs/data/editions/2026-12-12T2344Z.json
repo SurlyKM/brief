@@ -1,0 +1,51 @@
+{
+ "published": "2026-12-12T23:44:00+00:00",
+ "items": [
+  {
+   "id": "78ec64c44acbeae6",
+   "title": "Fine-Grained Policies for Nested Control and Scoped Data Flow in AI Agents",
+   "url": "https://arxiv.org/abs/2612.17087",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-10T16:54:38+00:00",
+   "topics": [
+    "AI and ML",
+    "Defence"
+   ],
+   "relevance": 7,
+   "summary": "The authors model an agentic task as a tree of nested agent and tool calls and write safety policies about call ordering and scoped data flow using the SafeTree and SafeNom languages from the Safe<T> runtime monitoring framework. These policies compile into automata that detect and enforce violations inline and online across the distributed components. Agents violated natural-language versions of such policies at rates of 16.6% to 60%, while the automaton-based enforcement caught every violation at runtime.",
+   "takeaway": "Natural-language guardrails are easy to bypass, so compile constraints on call structure and data scope into runtime monitors that can be checked formally and enforced on every step."
+  },
+  {
+   "id": "c5ef0dddefc50b6b",
+   "title": "Leveraging API Documentation for Constraint-Aware Fuzzing",
+   "url": "https://arxiv.org/abs/2612.11345",
+   "source": "arXiv cs.SE",
+   "kind": "paper",
+   "published": "2026-12-07T15:53:40+00:00",
+   "topics": [
+    "Vulnerability research",
+    "AI and ML",
+    "Programming"
+   ],
+   "relevance": 7,
+   "summary": "DoGFuzz uses LLMs to turn informal API documentation into input constraints for off-the-shelf grammar-based fuzzers, producing more valid inputs and better coverage across 1,100 Python APIs. Applied to PyTorch and TensorFlow, it found 25 crashing APIs, including a previously unreported uninitialised-memory disclosure in TensorFlow that was fixed upstream.",
+   "takeaway": "Documentation often encodes the input constraints that fuzzers need but lack, so extracting them (even with an LLM) can make a mature fuzzer reach deeper, valid code paths. Validate LLM-derived constraints against measured precision and recall rather than trusting them."
+  },
+  {
+   "id": "0df57a2e13e45327",
+   "title": "When Agent Responses Shape What Follows: Safety in a Deployed AI Teammate",
+   "url": "https://arxiv.org/abs/2612.17122",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-10T17:09:26+00:00",
+   "topics": [
+    "AI and ML",
+    "Defence"
+   ],
+   "relevance": 6,
+   "summary": "An audit of a voice-enabled, LLM-based AI teammate in a live multiplayer game found that the main safety gap was how the agent took part in conversations, not a missing category of harmful content. The agent sometimes repeated unsafe speech, accepted problematic relational roles and made commitments that later resurfaced. Models stayed safe under user pressure while the agent's own earlier failures remained a small part of the history, but safety degraded sharply as those failures grew, even for capable models, and redacting them helped.",
+   "takeaway": "Evaluate multi-turn agents on the state their own earlier outputs create, because a single safe reply can still lead to unsafe behaviour once the agent's prior mistakes accumulate in the context."
+  }
+ ]
+}
