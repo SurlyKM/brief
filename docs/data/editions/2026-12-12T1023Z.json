@@ -1,0 +1,83 @@
+{
+ "published": "2026-12-12T10:23:22+00:00",
+ "items": [
+  {
+   "id": "48aed1f145d62d90",
+   "title": "Beyond patching: Protecting your business against AI-enabled attacks like ARTEX",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/",
+   "source": "Microsoft Security Blog",
+   "kind": "article",
+   "published": "2026-12-12T03:20:24+00:00",
+   "topics": [
+    "Blue team",
+    "Exploits",
+    "AI and ML"
+   ],
+   "relevance": 7,
+   "summary": "Microsoft reports that attackers are using ARTEX, an open-source agentic offensive framework, to exploit the NemesIIS ASP.NET vulnerability and an actively exploited IIS flaw. One campaign went from initial targeting to highly privileged cloud access in under three hours. The post warns that patching alone may not be enough, since attackers holding stolen keys or credentials can keep access after updates are applied.",
+   "takeaway": "After a compromise, rotate keys and credentials as well as applying patches, because stolen secrets can outlive the vulnerability that gave access."
+  },
+  {
+   "id": "c9025ba226cc02ee",
+   "title": "What the DOM Forgets: Provenance, Relevance, and Browser-Agent Security",
+   "url": "https://arxiv.org/abs/2612.15715",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-09T19:24:36+00:00",
+   "topics": [
+    "AI and ML",
+    "Defence",
+    "Vulnerability research"
+   ],
+   "relevance": 7,
+   "summary": "The paper introduces ProvDOM, which instruments the browser runtime to record which script origin created or edited each DOM element, and uses a task-based relevance scorer to filter content before it reaches a browser agent. It defines In-Page State Forgery, where a third-party script rewrites task-relevant content, and reports attack success falling from 72.7 to 96.4 percent to at most 10.5 percent on WebArena-Verified shopping tasks.",
+   "takeaway": "Agents that act on web content should track which principal produced each piece of data, since a page's human-facing appearance does not reveal whether a third-party script altered it."
+  },
+  {
+   "id": "ab6ce955e13026da",
+   "title": "Towards a Zero-Trust Communication Plane for Networked LLM Agent Systems",
+   "url": "https://arxiv.org/abs/2612.17184",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-10T17:44:19+00:00",
+   "topics": [
+    "AI and ML",
+    "Defence"
+   ],
+   "relevance": 6,
+   "summary": "The authors argue that messages between LLM agents carry no provenance or trust labels, so a single compromised agent can spread malicious content across a deployment. They propose AGENTGUARD, which labels messages with provenance, sensitivity and taint and places inspection points to cut attack reach under a compute budget, with a service-mesh prototype showing reduced attack success at low added latency.",
+   "takeaway": "In multi-agent systems, security controls should sit on the communication path between agents rather than only at the model or host, because lateral movement happens through messages."
+  },
+  {
+   "id": "42687cc0f98bba28",
+   "title": "Generalizing Across Networks: Evaluating Model Transferability for Intrusion Detection",
+   "url": "https://arxiv.org/abs/2612.17143",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-10T17:18:53+00:00",
+   "topics": [
+    "SOC",
+    "Blue team",
+    "AI and ML"
+   ],
+   "relevance": 6,
+   "summary": "The study tests whether ML and DL intrusion detection models such as LGBM, RF, XGB and LSTM generalise to unseen attacks and other networks. It finds that feature inconsistencies between flow exporters hurt reliability, that rebuilding datasets from raw PCAPs helps, and that transfer performance varies widely between datasets.",
+   "takeaway": "A detection model's reported accuracy may not carry over to a different network, so validate on datasets from other environments and check how flow features were computed."
+  },
+  {
+   "id": "b96b7ebae8d675a4",
+   "title": "From Vibe-Coding to Verified-Coding: A Case Study in Human-Architected, AI-Assisted, Human-Audited Verification of MoE-Inference Support in nano-vLLM",
+   "url": "https://arxiv.org/abs/2612.16993",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-10T16:03:00+00:00",
+   "topics": [
+    "AI and ML",
+    "Programming"
+   ],
+   "relevance": 6,
+   "summary": "The authors propose a workflow in which a human architects the system, an AI agent drafts Verus proofs, a human audits them, and an agent assembles the verified components. They applied it to adding Qwen3-30B-A3B Mixture-of-Experts inference to nano-vLLM, verifying nine subcomponents and a composition theorem covering two equivalent block-level replacements. The certified variants gave up to a 1.43x end-to-end speedup, though production vLLM's hand-tuned kernels remained 1.5 to 2.6x faster.",
+   "takeaway": "Breaking a system into small components with machine-checkable contracts lets AI-drafted code be verified rather than merely tested, provided humans audit the specifications."
+  }
+ ]
+}
