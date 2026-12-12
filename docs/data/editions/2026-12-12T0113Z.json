@@ -1,0 +1,133 @@
+{
+ "published": "2026-12-12T01:13:21+00:00",
+ "items": [
+  {
+   "id": "374d4439d3e6d69c",
+   "title": "ShadowWraith & FrostyMorph: Reverse engineering Secret Blizzard’s .NET arsenal",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/",
+   "source": "Microsoft Security Blog",
+   "kind": "article",
+   "published": "2026-12-11T17:00:00+00:00",
+   "topics": [
+    "Reverse engineering",
+    "Defence",
+    "Blue team"
+   ],
+   "relevance": 9,
+   "summary": "Microsoft reverse engineers ShadowWraith, a .NET backdoor used by a Secret Blizzard sub-cluster (Storm-2453) against Asian and Middle Eastern networks, and FrostyStash, a modular framework used by the Kazuar sub-cluster. It also details FrostyMorph, a custom obfuscator shared across the tooling, and provides detection and hunting guidance.",
+   "takeaway": "A custom obfuscator reused across different malware families can link tooling to a common developer and help attribute clusters that otherwise look separate."
+  },
+  {
+   "id": "dd636aac1d234bd7",
+   "title": "Beyond the exploit: Hunting NemesIIS post-exploitation in the wild",
+   "url": "https://www.elastic.co/security-labs/threat-command/nemesiis-post-exploitation-hunting-iis",
+   "source": "Elastic Security Labs",
+   "kind": "article",
+   "published": "2026-12-10T20:00:00+00:00",
+   "topics": [
+    "Blue team",
+    "SOC",
+    "Exploits"
+   ],
+   "relevance": 9,
+   "summary": "Elastic reviewed about 19,000 alerts from 630 IIS servers after NemesIIS exploitation spread, finding roughly 280 hosts with exploitation or post-exploitation activity. In the lab, a forged cookie from a stolen ASP.NET machine key still worked after patching until the key was rotated. The team also found that compilation residue in Temporary ASP.NET Files matched the exploit artefacts with no false positives against benign controls.",
+   "takeaway": "Patching does not invalidate secrets that were already stolen, so after a pre-authentication compromise you must rotate machine keys and hunt for on-disk artefacts that survive without web logs."
+  },
+  {
+   "id": "b9bd5c62ea7cb591",
+   "title": "Testing ubiquitous binary formats, Part 1: zlib(s)",
+   "url": "https://projectzero.google/2026/12/ubiquitous-binary-zlib.html",
+   "source": "Google Project Zero",
+   "kind": "article",
+   "published": "2026-12-10T08:00:00+00:00",
+   "topics": [
+    "Vulnerability research",
+    "Programming",
+    "Exploits"
+   ],
+   "relevance": 9,
+   "summary": "Project Zero introduces ZForge, which pairs a synthesiser that produces syntactically valid but semantically invalid zlib bitstreams with an IL-based fuzzer that decodes, mutates and re-encodes streams. The approach is used to reach deep decompression paths and uncovers CVE-2026-28920, an uninitialised memory disclosure in Apple's zlib inflate that works on devices with Memory Integrity Enforcement.",
+   "takeaway": "For dense binary formats, generating inputs that respect the format's structure but break its semantics reaches deep code paths far faster than random fuzzing or manual proof-of-concept construction."
+  },
+  {
+   "id": "81b4e5898c48d9c9",
+   "title": "36 hours, no isolation: Automating containment for agentic attacks",
+   "url": "https://www.elastic.co/security-labs/threat-command/agentic-attack-endpoint-telemetry-detection",
+   "source": "Elastic Security Labs",
+   "kind": "article",
+   "published": "2026-12-11T11:54:42+00:00",
+   "topics": [
+    "SOC",
+    "AI and ML",
+    "Blue team"
+   ],
+   "relevance": 8,
+   "summary": "Elastic analysed over 15,000 Defend behaviour alerts from four suspected agentic attack sessions across eight hosts, which kept alerting for 36 hours even after some actions were blocked. Recurring artefacts such as numbered task identifiers, Base64 payload staging, shell loops and echo banners were used to build an ES|QL rule tied to a workflow that isolates the host in about three seconds.",
+   "takeaway": "Agentic attack frameworks retry around blocks and generate alerts faster than people can triage, so containment needs automation triggered by the recurring artefacts these tools leave behind."
+  },
+  {
+   "id": "ffaf797e8ad1f9bc",
+   "title": "Critical RCE vulnerability in Microsoft IIS ASP.NET (CVE-2026-142748)",
+   "url": "https://securelist.com/tr/cve-2026-142748-nemesiis/122238/",
+   "source": "Securelist",
+   "kind": "article",
+   "published": "2026-12-10T14:00:31+00:00",
+   "topics": [
+    "Vulnerability research",
+    "Exploits",
+    "Defence"
+   ],
+   "relevance": 8,
+   "summary": "Securelist covers NemesIIS (CVE-2026-142748, CVSS 9.8), an unauthenticated remote code execution flaw in IIS with ASP.NET enabled, patched in December's update. The flaw chains logic errors in file path handling, cookieless session management and dynamic page compilation to inject VB.NET code, and it works against default configurations with public proof-of-concept exploits and in-the-wild use appearing within a day.",
+   "takeaway": "Logic flaws that chain across validation, session and compilation stages can yield code execution even on default configurations, so patch priority should consider exposure of the component rather than the complexity of the bug."
+  },
+  {
+   "id": "8fbbda7b56d7e206",
+   "title": "Agentic Fault Analysis: Autonomous Key Recovery on Cryptographic Devices",
+   "url": "https://arxiv.org/abs/2612.16737",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-10T13:16:17+00:00",
+   "topics": [
+    "AI and ML",
+    "Exploits",
+    "Reverse engineering"
+   ],
+   "relevance": 8,
+   "summary": "The authors built an agent layer that lets an LLM agent control fault-injection hardware, derive attacks from known techniques and run them end to end. The agent recovered master keys across eight firmware and hardware ciphers, and a frontier model succeeded in 12 of 20 attempts with multiple faults. Each key cost only a few dollars of model usage with no human expertise required.",
+   "takeaway": "Physical fault attacks that once needed rare expertise can be scaled by automating the workflow, so defences should rely on hardware sensors that detect fault injection rather than assuming the attacker is scarce."
+  },
+  {
+   "id": "70cdbce553f25735",
+   "title": "From Edge Appliances to Fileless Windows Residency: PLUME CASTLE Deploys FLASHHILL Bootkit and COLDSTART Memory-Only Framework",
+   "url": "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework/",
+   "source": "Google Cloud Threat Intelligence",
+   "kind": "article",
+   "published": "2026-12-10T10:00:00+00:00",
+   "topics": [
+    "Exploits",
+    "Red team",
+    "Blue team"
+   ],
+   "relevance": 8,
+   "summary": "Google's report describes a PRC-nexus espionage cluster that ran months-long intrusions using a zero-day and custom malware. The group implanted a bootkit at the FreeBSD bootloader of Citrix NetScaler appliances and kept Windows access in volatile memory to evade EDR. Persistence survived reboots and firmware upgrades, so routine patching alone did not evict the actor.",
+   "takeaway": "After an intrusion, verify persistence below the operating system, including appliance bootloaders and firmware, and treat memory-only implants as a separate hunt rather than assuming a clean reboot removes them."
+  },
+  {
+   "id": "da14fd7895190653",
+   "title": "Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+   "source": "Microsoft Security Blog",
+   "kind": "article",
+   "published": "2026-12-11T21:40:18+00:00",
+   "topics": [
+    "Exploits",
+    "Defence",
+    "Blue team"
+   ],
+   "relevance": 7,
+   "summary": "Microsoft reports active exploitation of NemesIIS (CVE-2026-142748) in ASP.NET runtime compilation and a separate IIS access-bypass flaw (CVE-2026-105519) that can lead to RCE. It says attackers used an agentic offensive framework named ARTEX, and assesses that such frameworks will likely accelerate exploitation of the IIS bug. The post sets out patching steps, Defender detections and mitigations.",
+   "takeaway": "Agentic offensive frameworks can run scanning, exploitation and post-breach steps as one loop, so the window between a disclosed flaw and mass exploitation is shrinking and patch timelines need to shrink with it."
+  }
+ ]
+}
