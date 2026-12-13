@@ -1,0 +1,35 @@
+{
+ "published": "2026-12-13T08:20:51+00:00",
+ "items": [
+  {
+   "id": "e0d365ab07376aa3",
+   "title": "Reliability Must Be A Protocol-Level Requirement of the Agentic Web",
+   "url": "https://arxiv.org/abs/2612.16953",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-10T15:40:47+00:00",
+   "topics": [
+    "AI and ML",
+    "Defence"
+   ],
+   "relevance": 5,
+   "summary": "The authors argue that protocols such as MCP and A2A cannot stop agents from confidently committing wrong answers after a semantically corrupted tool response that passes transport checks. They propose the Agent Contract Protocol, which adds persistent context handles, structured error signalling and deterministic task bounds. Across four benchmarks and three model families under injected noise, it reports zero false commitments, compared with 0.27 to 1.00 for MCP.",
+   "takeaway": "Validating that messages are well formed is not the same as validating that their content is correct, so agent pipelines need an independent check on outputs before they are acted on."
+  },
+  {
+   "id": "07bf7f90db27f1bc",
+   "title": "MemCtrl: Do users have control over their agent's memory?",
+   "url": "https://arxiv.org/abs/2612.16892",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-10T15:07:23+00:00",
+   "topics": [
+    "AI and ML",
+    "Defence"
+   ],
+   "relevance": 5,
+   "summary": "MemCtrl is a benchmark testing whether AI agents honour user requests to avoid storing, forget, or temporarily disregard personal information. Six memory systems and two production chatbots were tested, and none reliably followed all three instruction types. Even ChatGPT and Claude surfaced restricted information in 39.4% to 64.7% of controlled cases, which the authors trace to failure modes at several levels.",
+   "takeaway": "A user's request to forget data is not a control unless the system enforces it across storage, retrieval and output, so privacy guarantees need to be tested rather than assumed."
+  }
+ ]
+}
