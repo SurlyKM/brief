@@ -1,0 +1,212 @@
+{
+ "week": "2026-12-07",
+ "range": "7 to 13 December 2026",
+ "story_count": 57,
+ "days_covered": 7,
+ "partial": false,
+ "headline": "NemesIIS floods the week as agents speed up attackers and bug hunters alike",
+ "themes": [
+  "NemesIIS (CVE-2026-142748) dominated the defensive reading, covered by Securelist, Cisco Talos, Microsoft and three Elastic pieces. The shared lesson is that patching is not remediation. Elastic's lab showed a forged cookie from a stolen ASP.NET machine key still worked after the patch until the key was rotated, and Microsoft's ARTEX write-up made the same point about stolen credentials. Detection is harder than usual too. Neither NemesIIS nor iis2bleed spawns a child process, so endpoint rules can stay quiet. Elastic's answer is IIS access and error logs, Temporary ASP.NET Files residue and Enhanced Logging, which must be switched on before an incident. The path-equivalence bug CVE-2026-105519 and the unpatched Exchange OWA zero-day in Krebs's Patch Tuesday piece add the same message about mitigations drifting out of step.",
+  "Agents now sit on both sides of the contest. ARTEX compressed targeting to privileged cloud access in under three hours, and Elastic's containment work shows agentic frameworks retrying around blocks for 36 hours and leaving recurring artefacts that can trigger automated isolation. The ClickFix campaign abusing OpenCode as a scheduled command channel shows legitimate agents becoming attacker infrastructure. On the research side, the same tooling finds bugs cheaply. SWE-Fuzz, KernelSleuth ($32 for the whole kernel), Claris, Scannolo and the agentic fault-injection work all show that pairing a cheap deterministic stage with an LLM for narrow judgements beats giving the model free rein. PatchlessBench and the Red-Teaming paper are the counterweight. Agents still miss most silent security fixes, and chaining steps over long horizons remains the hard part.",
+  "A third thread is enforcement outside the model. AaOS, the Safe‹T› policies, the smart-home role gate and AGENTGUARD all place a deterministic reference monitor where the agent cannot talk its way past it. The charset smuggling paper, the prompt-injection re-grading study and the ProvDOM work add the caution that checks are only as good as their agreement with the consumer, or with the attacker's real goal. Meanwhile Project Zero's ZForge, the orjson disclosure and the Secret Blizzard obfuscator analysis are reminders that careful classic craft still matters, whether in structure-aware fuzzing, dependency hygiene or reverse engineering."
+ ],
+ "must_reads": [
+  {
+   "id": "dd636aac1d234bd7",
+   "title": "Beyond the exploit: Hunting NemesIIS post-exploitation in the wild",
+   "url": "https://www.elastic.co/security-labs/threat-command/nemesiis-post-exploitation-hunting-iis",
+   "source": "Elastic Security Labs",
+   "topics": [
+    "Blue team",
+    "SOC",
+    "Exploits"
+   ],
+   "kind": "article",
+   "why": "This is the most practical NemesIIS piece. It shows a stolen machine key outlives the patch, and that compilation residue on disk gave a clean hunt with no false positives. It is a good model for investigating a pre-authentication compromise without web logs."
+  },
+  {
+   "id": "374d4439d3e6d69c",
+   "title": "ShadowWraith & FrostyMorph: Reverse engineering Secret Blizzard’s .NET arsenal",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/",
+   "source": "Microsoft Security Blog",
+   "topics": [
+    "Reverse engineering",
+    "Defence",
+    "Blue team"
+   ],
+   "kind": "article",
+   "why": "A deep reverse engineering write-up of ShadowWraith, FrostyStash and the shared FrostyMorph obfuscator. It shows how a reused custom tool links clusters that otherwise look separate, and it comes with hunting guidance."
+  },
+  {
+   "id": "63c0daa01b742969",
+   "title": "Unpatched critical vulnerabilities in orjson",
+   "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
+   "source": "Trail of Bits",
+   "topics": [
+    "Vulnerability research",
+    "Exploits",
+    "Programming"
+   ],
+   "kind": "article",
+   "why": "Unpatched code execution and cache poisoning flaws in a library with about 20,000 dependants, and a maintainer who has not responded. It forces the question of whether you have a tested migration path for a critical dependency when upstream goes silent."
+  },
+  {
+   "id": "b9bd5c62ea7cb591",
+   "title": "Testing ubiquitous binary formats, Part 1: zlib(s)",
+   "url": "https://projectzero.google/2026/12/ubiquitous-binary-zlib.html",
+   "source": "Google Project Zero",
+   "topics": [
+    "Vulnerability research",
+    "Programming",
+    "Exploits"
+   ],
+   "kind": "article",
+   "why": "Project Zero's ZForge generates zlib streams that are syntactically valid but semantically wrong, which reaches deep decompression paths. It found an uninitialised memory disclosure that works even with Memory Integrity Enforcement. A strong template for fuzzing dense binary formats."
+  },
+  {
+   "id": "0e2e1c63e00cefe3",
+   "title": "What You Scan Is Not What You Consume: Charset-Induced Smuggling in LLM Application Pipelines (Extended Version)",
+   "url": "https://arxiv.org/abs/2612.10582",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Exploits"
+   ],
+   "kind": "paper",
+   "why": "Shows that scanners and the components that consume their input often disagree about what the bytes mean, across 13 encodings and more than 20 systems. If you rely on content scanning in LLM pipelines, the canonicalise-before-filter lesson applies directly."
+  }
+ ],
+ "lessons": [
+  {
+   "id": "dd636aac1d234bd7",
+   "title": "Beyond the exploit: Hunting NemesIIS post-exploitation in the wild",
+   "url": "https://www.elastic.co/security-labs/threat-command/nemesiis-post-exploitation-hunting-iis",
+   "source": "Elastic Security Labs",
+   "topics": [
+    "Blue team",
+    "SOC",
+    "Exploits"
+   ],
+   "kind": "article",
+   "lesson": "Patching does not invalidate secrets already stolen. After a pre-authentication compromise of ASP.NET, rotate machine keys and hunt for on-disk artefacts such as Temporary ASP.NET Files residue, which survive even when web logs show nothing."
+  },
+  {
+   "id": "e0704e3bd13be13c",
+   "title": "When the web shell never lands: Detecting NemesIIS and iis2bleed",
+   "url": "https://www.elastic.co/security-labs/threat-command/nemesiis-iis2bleed-detection",
+   "source": "Elastic Security Labs",
+   "topics": [
+    "SOC",
+    "Exploits",
+    "Blue team"
+   ],
+   "kind": "article",
+   "lesson": "When an exploit runs inside the server process and creates no child process, endpoint rules may never fire. Detection has to move to the web server's own logs, and fields like the IIS Enhanced Logging header must be enabled before an incident."
+  },
+  {
+   "id": "374d4439d3e6d69c",
+   "title": "ShadowWraith & FrostyMorph: Reverse engineering Secret Blizzard’s .NET arsenal",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/",
+   "source": "Microsoft Security Blog",
+   "topics": [
+    "Reverse engineering",
+    "Defence",
+    "Blue team"
+   ],
+   "kind": "article",
+   "lesson": "A custom obfuscator reused across different malware families can point to a common developer. It is a useful pivot for attributing clusters that otherwise look separate."
+  },
+  {
+   "id": "4edbbf511c978b18",
+   "title": "PHANTOMPULSE revisited: a new resolver and persistent PowerShell",
+   "url": "https://www.elastic.co/security-labs/threat-command/phantompulse-blockchain-c2-powershell",
+   "source": "Elastic Security Labs",
+   "topics": [
+    "Reverse engineering",
+    "Blue team",
+    "SOC"
+   ],
+   "kind": "article",
+   "lesson": "Detections built on static indicators or process-tree patterns fail once attackers read the research. Hunt for underlying behaviour instead, such as PowerShell running inside a non-PowerShell process via an in-process runspace."
+  },
+  {
+   "id": "81b4e5898c48d9c9",
+   "title": "36 hours, no isolation: Automating containment for agentic attacks",
+   "url": "https://www.elastic.co/security-labs/threat-command/agentic-attack-endpoint-telemetry-detection",
+   "source": "Elastic Security Labs",
+   "topics": [
+    "SOC",
+    "AI and ML",
+    "Blue team"
+   ],
+   "kind": "article",
+   "lesson": "Agentic attack frameworks retry around blocks and generate alerts faster than people can triage. Containment should be automated and triggered by the recurring artefacts they leave, such as numbered task identifiers, Base64 staging and shell loops."
+  },
+  {
+   "id": "70cdbce553f25735",
+   "title": "From Edge Appliances to Fileless Windows Residency: PLUME CASTLE Deploys FLASHHILL Bootkit and COLDSTART Memory-Only Framework",
+   "url": "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework/",
+   "source": "Google Cloud Threat Intelligence",
+   "topics": [
+    "Exploits",
+    "Red team",
+    "Blue team"
+   ],
+   "kind": "article",
+   "lesson": "After an intrusion on edge appliances, verify persistence below the operating system, including bootloaders and firmware, and treat memory-only implants as a separate hunt. A clean reboot or routine patching may not evict the actor."
+  },
+  {
+   "id": "b9bd5c62ea7cb591",
+   "title": "Testing ubiquitous binary formats, Part 1: zlib(s)",
+   "url": "https://projectzero.google/2026/12/ubiquitous-binary-zlib.html",
+   "source": "Google Project Zero",
+   "topics": [
+    "Vulnerability research",
+    "Programming",
+    "Exploits"
+   ],
+   "kind": "article",
+   "lesson": "For dense binary formats, generate inputs that respect the format's structure but break its semantics. This reaches deep code paths far faster than random fuzzing or hand-built proof-of-concept files."
+  },
+  {
+   "id": "0e2e1c63e00cefe3",
+   "title": "What You Scan Is Not What You Consume: Charset-Induced Smuggling in LLM Application Pipelines (Extended Version)",
+   "url": "https://arxiv.org/abs/2612.10582",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Exploits"
+   ],
+   "kind": "paper",
+   "lesson": "A scanner is only as good as its agreement with the consumer about what the bytes mean. Normalise and decode input to one canonical form before any filtering or validation."
+  },
+  {
+   "id": "bd4b2e54ef845cb4",
+   "title": "The Agent Runs in Ring 3: An Operating System Kernel for LLM Agents (AaOS)",
+   "url": "https://arxiv.org/abs/2612.14107",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "AI and ML",
+    "Defence",
+    "Programming"
+   ],
+   "kind": "paper",
+   "lesson": "Put the enforcement point outside the component under attack, as a reference monitor the agent cannot talk its way past. Classifying actions by whether they can be undone helps decide where to hold them for human or transactional control."
+  },
+  {
+   "id": "a08ba59b4ae22da2",
+   "title": "A Typestate-Guided Agent with Multi-Dimensional Kernel Knowledge for Cost-Effective Bug Detection",
+   "url": "https://arxiv.org/abs/2612.12419",
+   "source": "arXiv cs.SE",
+   "topics": [
+    "Vulnerability research",
+    "Programming",
+    "AI and ML"
+   ],
+   "kind": "paper",
+   "lesson": "Use cheap static analysis to narrow the search space, then spend LLM reasoning only on the candidates it produces. This made whole-kernel bug detection affordable and cut false positives."
+  }
+ ]
+}

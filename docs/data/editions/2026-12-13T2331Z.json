@@ -1,0 +1,68 @@
+{
+ "published": "2026-12-13T23:31:02+00:00",
+ "items": [
+  {
+   "id": "f72074a7e7ec4611",
+   "title": "Characterizing Malicious MCP Server Packages: Observable Signals and Security Scanner",
+   "url": "https://arxiv.org/abs/2612.16868",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-10T14:52:02+00:00",
+   "topics": [
+    "AI and ML",
+    "Defence",
+    "Vulnerability research"
+   ],
+   "relevance": 8,
+   "summary": "The authors measured 86 features across 264 labelled Python MCP server packages, 130 benign and 134 malicious, and found that security-sensitive APIs also appear often in benign code. They tested three MCP scanners and found wide variation: one configuration reached 100% recall but 0% specificity, while another reached only 3.05% recall. Scanner package-level alerts often failed to point to the actual attack indicator.",
+   "takeaway": "A dangerous API call is weak evidence of malice on its own, so scanner alerts should be treated as leads for investigation and checked against the specific finding, not accepted as verdicts."
+  },
+  {
+   "id": "fa988c3ffb88e69d",
+   "title": "When the Gate Fails: Failure Semantics and the Limits of Pre-Tool Mediation in AI Agents",
+   "url": "https://arxiv.org/abs/2612.16477",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-10T10:08:10+00:00",
+   "topics": [
+    "AI and ML",
+    "Defence",
+    "Blue team"
+   ],
+   "relevance": 8,
+   "summary": "The authors argue that pre-tool gates in AI agent harnesses are software that can crash, time out or emit malformed output, and that the harness's fallback decides whether an action proceeds. Across several harnesses, crashes and timeouts split between fail-open and fail-closed behaviour, and identical guards produced 50 to 62.5 percentage point swings in attack success rate. They also found that 0.85% of audited runs were invalid, and removing them changed model rankings.",
+   "takeaway": "A security control is only as strong as its failure mode, so you must test what happens when the guard crashes, times out or returns nothing, not just whether it blocks bad inputs."
+  },
+  {
+   "id": "b1d9f368996ac15f",
+   "title": "FerroLens: Detecting Flawed Safety Comments and Resulting Soundness Bugs in Rust-for-Linux",
+   "url": "https://arxiv.org/abs/2612.15912",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-09T23:50:35+00:00",
+   "topics": [
+    "Vulnerability research",
+    "Programming",
+    "Exploits"
+   ],
+   "relevance": 8,
+   "summary": "FerroLens is a tool that checks the safety comments developers write to justify unsafe Rust code in the Rust-for-Linux codebase. The authors found 391 flawed safety comments and used the tool to detect 26 soundness bugs in the kernel. The work shows that incorrect reasoning in documentation can point to real memory safety issues.",
+   "takeaway": "Justifications for unsafe code are claims that can be wrong, so auditing them against the code they describe is a practical way to find soundness bugs."
+  },
+  {
+   "id": "6f2467e95cda1eb4",
+   "title": "Authorizing Agent Tool Calls on Clean Model State",
+   "url": "https://arxiv.org/abs/2612.15274",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-09T16:39:27+00:00",
+   "topics": [
+    "AI and ML",
+    "Defence"
+   ],
+   "relevance": 8,
+   "summary": "The paper proposes Escrow, a reference monitor in the LLM serving layer that tags each input token by source and holds side-effecting tool calls once untrusted data has been read. A call proceeds only if a fork of the clean pre-session model state names the same targets, otherwise the user is asked. On AgentDojo and AgentDyn, including adaptive attacks, it completed as many tasks as always asking the user, ran no attacker-supplied target without approval, and asked 15% to 19% less often.",
+   "takeaway": "Indirect prompt injection can be countered by checking the targets of a tool call against the user's original request in a state that never saw untrusted content, rather than relying on a model to judge attacker-controlled text."
+  }
+ ]
+}
