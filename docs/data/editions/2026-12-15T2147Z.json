@@ -1,0 +1,158 @@
+{
+ "published": "2026-12-15T21:47:40+00:00",
+ "items": [
+  {
+   "id": "4a4f24a3207379e4",
+   "title": "Testing Context Compression for Long AI Agent Runs: An Evidence-Retention Benchmark",
+   "url": "https://arxiv.org/abs/2612.22551",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-14T15:51:59+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 9,
+   "summary": "The authors benchmark context compressors for long-running AI agents by measuring whether the evidence needed for an answer survives compression, not just how many tokens are removed. At equal savings, evidence retention ranged from none to all, the best method depended on where the evidence sat, and no method kept more than about two thirds of facts spread through prose. A model-written summary also introduced names that never appeared in the source records.",
+   "takeaway": "Token savings and task scores can hide the loss of decisive evidence, so measure what survives compression against a gold set of required facts."
+  },
+  {
+   "id": "d9f347150b1bdb77",
+   "title": "From Persuasion to Unauthorized Action: Agent-Targeted Social Engineering in Organizational AI Systems",
+   "url": "https://arxiv.org/abs/2612.21905",
+   "source": "arXiv cs.CL",
+   "kind": "paper",
+   "published": "2026-12-14T10:19:00+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Vulnerability research"
+   ],
+   "relevance": 9,
+   "summary": "The authors define agent-targeted social engineering, where persuasive organisational messages push tool-enabled AI agents into completing unauthorised actions. Across 21,600 episodes in Finance and HR tasks, attack success depended on persuasion principle, model, domain and model developer, with Authority the most effective and Liking the least. Success was measured by completed actions rather than text compliance, which makes the findings directly relevant to agent security.",
+   "takeaway": "Measure agent security by the actions an agent completes, not by what it says, and enforce independent authorisation checks outside the model so persuasive text cannot trigger consequential operations."
+  },
+  {
+   "id": "c168873a359f2ed5",
+   "title": "Uproot: Black-Box Discovery of Re-Derivation Routes for Fact Forgetting in LLM Agent Memory",
+   "url": "https://arxiv.org/abs/2612.21492",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-14T04:54:33+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "SOC"
+   ],
+   "relevance": 9,
+   "summary": "The authors show that deleting records which state a fact is not enough for LLM agent memory, because the fact can be re-derived from redundant related memories. Their Uproot framework finds these derivation routes black-box and uses minimum hitting set deletion, matching erasure completeness while destroying far fewer protected records than retrieval-rank deletion. They also find native deletion on two graph backends leaves data in storage, so retrieval audits falsely report success.",
+   "takeaway": "Validate erasure by testing whether the target can still be reconstructed, not by checking whether retrieval returns it, since retrieval audits can report success while data remains accessible."
+  },
+  {
+   "id": "2fed7b0ba78dc5f2",
+   "title": "RSI-Audit: Measuring Frontier Agents on Auditing RL Environments for Recursive Self-Improvement",
+   "url": "https://arxiv.org/abs/2612.22670",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-14T16:49:03+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 8,
+   "summary": "RSI-Audit measures whether LLM agents can find unfair tests in benchmarks and RL environments, meaning tests that reject valid solutions. Each label is backed by a concrete valid solution that fails the test, rather than an LLM judge. Across 26 frontier models, the best reaches 57.5% Pass@1 at high cost, and many models score far lower, with an always-empty baseline at 15%.",
+   "takeaway": "Reward signals are only as trustworthy as the environments that produce them, so auditing graders with executable counterexamples is a stronger check than asking another model to judge. Frontier agents remain unreliable at this task."
+  },
+  {
+   "id": "2719ddd199e45084",
+   "title": "Do Reasoning Models Learn When to Revise, or Only How Often?",
+   "url": "https://arxiv.org/abs/2612.21468",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-14T04:31:07+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The paper tests whether post-training teaches reasoning models when to revise, not just how often. It decomposes training stages into shift, sharpen and split, and finds that imitation stages produce genuine discrimination between flawed and sound states, whereas outcome-reward RL mostly shifts or sharpens revision rates. The authors argue that without new state information, adjustments cannot beat a constant revision rate.",
+   "takeaway": "Increasing a behaviour's frequency is not the same as making it conditional on the right signal, so evaluate whether a model's self-checking tracks when checks actually matter."
+  },
+  {
+   "id": "b1658c5a22c23528",
+   "title": "DIGE: Granularity-Decoupled On-Policy Distillation for Reasoning Tasks",
+   "url": "https://arxiv.org/abs/2612.20878",
+   "source": "arXiv cs.CL",
+   "kind": "paper",
+   "published": "2026-12-13T15:35:41+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 8,
+   "summary": "DIGE proposes a two-stage on-policy distillation framework for reasoning that uses the ground-truth answer as privileged information. It splits the teacher signal into an imitation component optimised per token and an information component optimised per reasoning step, with discounted future-information returns for credit assignment. Across nine benchmarks it posts the highest average among baselines at 4B and 8B scales, followed by RLVR without the teacher.",
+   "takeaway": "Dense teacher signals can be decomposed by granularity so that local imitation and global answer-relevant information are credited at the scale where each actually operates."
+  },
+  {
+   "id": "d2d7fffdbbd466d2",
+   "title": "Capable Yet Inaccessible: Strategy Collapse in Multi-Strategy Large Language Model Reasoning",
+   "url": "https://arxiv.org/abs/2612.20613",
+   "source": "arXiv cs.CL",
+   "kind": "paper",
+   "published": "2026-12-13T10:15:11+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The paper studies strategy collapse, where a language model that can execute two reasoning strategies autonomously relies on only one of them. In symbolic search, the model never covers both strategies unprompted, although it executes the neglected one more accurately when prompted. The authors trace the gap to the first divergent step and show that supervising that early branching decision restores dual-strategy coverage to 86 to 88 percent.",
+   "takeaway": "Being able to perform a skill is different from choosing to use it, so evaluations of capability can overstate what a model does by default. Supervising the early branching decision is often more effective than trying to fix the whole trajectory."
+  },
+  {
+   "id": "c8fb737bc422533c",
+   "title": "Scaling Fleet-Wide Network Configuration Review with a Deployed Multi-Agent LLM Rule-Authoring System",
+   "url": "https://arxiv.org/abs/2612.20439",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-13T05:16:38+00:00",
+   "topics": [
+    "AI and ML",
+    "Programming",
+    "Blue team"
+   ],
+   "relevance": 8,
+   "summary": "Amazon describes a deployed multi-agent LLM system that authors rules for its CRAFT network configuration review engine, cutting rule authoring from 30 to 60 minutes to about ten minutes while humans approve every rule. Rule reviews tripled over 22 weeks and auto-review coverage nearly doubled. The authors also report a negative result: an agent-based gate predicting human change requests flagged almost everything and was unusable, so it was retired.",
+   "takeaway": "Backtest any automated approval gate against the historical record with pre-set acceptance thresholds, because a gate that flags nearly everything adds no safety and can be quietly retired."
+  },
+  {
+   "id": "9be3825563597a03",
+   "title": "CG-DIS: Confidence-Gated Dynamic Inference for Energy-Efficient Large Language Models on Consumer Laptops",
+   "url": "https://arxiv.org/abs/2612.19911",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-12T12:25:19+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The authors propose CG-DIS, which lets a small language model answer first and escalates to a large model only when the small model's own answer probability falls below a calibrated gate. In a test on a consumer RTX 5060 laptop with Qwen2.5 1.5B and 7B, it kept 60.3% of requests on the small model, cut GPU energy by 40.8% and was 45% faster, for a 2.9-point accuracy loss. It also beat prompt-based routers by 2.4 to 3.6 points, and the authors prove that at a fixed escalation budget only the ranking of the gate signal matters.",
+   "takeaway": "When two models come from the same family, the prompt often says little about which one is needed, so using the small model's own confidence as the escalation signal is a stronger routing choice than a learned router."
+  },
+  {
+   "id": "65e883d22c0343c4",
+   "title": "Beyond Loop Escape: Recurrent Horizon Truncation and the Limits of Feature Hijacking in LLM Weight-Space Editing",
+   "url": "https://arxiv.org/abs/2612.19633",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-12T04:29:13+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The authors study weight-space edits made by language-model agents to a small reasoning model that end or prevent repetition loops during thinking. They separate escape edits, which hijack a repetition-detecting neuron and reduce verbatim copying, from prevention edits, which truncate the decay horizon of four recurrent heads and raise MATH-500 accuracy by about 14 points across three model sizes without reducing copying.",
+   "takeaway": "Edits or interventions that produce the same benchmark score can work through different mechanisms, so controls such as forced termination and matched random edits are needed before trusting a score."
+  }
+ ]
+}
