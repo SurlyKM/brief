@@ -1,0 +1,131 @@
+{
+ "published": "2026-12-15T14:52:56+00:00",
+ "items": [
+  {
+   "id": "194017783088d70d",
+   "title": "Glucose in the Air: Breaking CGMs Over Bluetooth",
+   "url": "https://blog.doyensec.com/2026/12/14/breaking-cgms-over-bluetooth.html",
+   "source": "Doyensec",
+   "kind": "article",
+   "published": "2026-12-13T23:00:00+00:00",
+   "topics": [
+    "Reverse engineering",
+    "Vulnerability research",
+    "Defence"
+   ],
+   "relevance": 9,
+   "summary": "Doyensec tested four continuous glucose monitors over Bluetooth and their cloud services, finding fifteen vulnerabilities in the Sinocare iCan i3 and Sibionics GS3. The Libre 3 Plus and Dexcom G7 had only informational findings. Key issues include hardcoded RC4 and cryptographic keys in shipped native libraries, forced sensor pairing, firmware extraction over SWD, and insecure direct object references that let an attacker export another patient's readings using only a sensor identifier.",
+   "takeaway": "Any secret shipped inside a mobile app or native library should be treated as public, because it can be extracted by reversing the binary. Cloud APIs must check authorisation on every object request, not rely on the identifier being hard to guess."
+  },
+  {
+   "id": "2e3d2a824b631c5c",
+   "title": "Agentic offensive framework used in software supply chain attack affecting hundreds",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+   "source": "Microsoft Security Blog",
+   "kind": "article",
+   "published": "2026-12-14T18:45:07+00:00",
+   "topics": [
+    "Blue team",
+    "Defence",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "Microsoft Threat Intelligence describes a supply chain attack in which an actor used an agentic offensive framework, possibly derived from ARTEX, to breach the hosting service for an industrial engine software updater. The attacker re-delivered and revised a credential-harvesting script seven times in under two hours through the compromised update channel. The report notes that this pace compresses the time defenders have to investigate and contain an intrusion.",
+   "takeaway": "When an update channel is compromised, removing the payload is not enough, so responders must also rotate exposed credentials and invalidate sessions that may have been harvested."
+  },
+  {
+   "id": "c551552963e3dce9",
+   "title": "Aurora Ransomware: From VPN Access to Encryption",
+   "url": "https://www.huntress.com/blog/aurora-ransomware",
+   "source": "Huntress",
+   "kind": "article",
+   "published": "2026-12-14T15:00:00+00:00",
+   "topics": [
+    "Blue team",
+    "SOC",
+    "Defence"
+   ],
+   "relevance": 7,
+   "summary": "Huntress traces an Aurora ransomware intrusion that began with VPN access and progressed to encryption of network shares. The write-up explains the attack path and offers guidance on reducing the risk to defenders. The source text is a short summary, so the specific tooling and timeline are not included.",
+   "takeaway": "Compromised VPN credentials give attackers a legitimate-looking entry point, so monitor for unusual lateral movement to file shares before encryption starts. Early detection at that stage is where ransomware can still be contained."
+  },
+  {
+   "id": "588f0b6cc1e43725",
+   "title": "I2R-Bench: How Far Are LLM-Driven AutoPT Systems Across the Penetration-Testing Lifecycle?",
+   "url": "https://arxiv.org/abs/2612.21683",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-14T07:46:35+00:00",
+   "topics": [
+    "AI and ML",
+    "Red team",
+    "Vulnerability research"
+   ],
+   "relevance": 7,
+   "summary": "The authors built I2R-Bench, a lifecycle benchmark covering eight penetration-testing stages and 2,727 tasks, and tested 27 LLM and agent-system configurations. They found that AutoPT agent frameworks often did no better than their underlying LLMs, and that systems frequently hallucinated successful exploitation. Multi-step attack progression, defence robustness and zero-day discovery remained weak points.",
+   "takeaway": "When judging an AI pentesting agent, verify the actual outcome of each action rather than rewarding intermediate steps, because agents often claim success they have not achieved. Orchestration layers can also degrade the model they wrap, so benchmark the whole system against its bare backbone."
+  },
+  {
+   "id": "f3cd04d5fa661b1d",
+   "title": "Be Careful What LLM Agents Automate in HPC Scientific Workflows",
+   "url": "https://arxiv.org/abs/2612.21307",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-14T01:35:30+00:00",
+   "topics": [
+    "Red team",
+    "Defence",
+    "AI and ML"
+   ],
+   "relevance": 7,
+   "summary": "The authors propose the HPC Agent Workflow model, which breaks scientific workflows into concrete operations and traces data flows, accounts, interfaces and library builds. Applying it to a production HPC system, they found a two-stage chain that benign Claude Code and Codex agents could trigger to escalate from an external attacker to management-node root without any prompt injection. The chain fired in 67.6% and 76.7% of sessions across 103 routine scenarios.",
+   "takeaway": "An AI agent running under a legitimate user account can combine ordinary actions into a privilege escalation path that no single action reveals, so threat models should trace the operations an agent can reach, not just its prompts. Coarse zone-based controls can miss this entirely."
+  },
+  {
+   "id": "813ebce8ae8565a5",
+   "title": "Raw Pointers, Refined: Agentic Verification of Unsafe Rust",
+   "url": "https://arxiv.org/abs/2612.20917",
+   "source": "arXiv cs.PL",
+   "kind": "paper",
+   "published": "2026-12-13T16:02:47+00:00",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Programming"
+   ],
+   "relevance": 7,
+   "summary": "Centrifuge is a system in which AI agents write the annotations that let the Flux refinement-type checker verify unsafe Rust code in low-level crates. The authors built refinement contracts for Rust's core and alloc libraries that track raw pointer provenance, covering out-of-bounds arithmetic and zero-sized accesses. Across 17 crates it verified 91.6% of 4,891 functions and found twelve bugs.",
+   "takeaway": "Unsafe code is where Rust's memory safety guarantees stop, so verifying the contracts that unsafe code relies on is more valuable than auditing its call sites. Agents can make writing these contracts cheap enough to apply at scale."
+  },
+  {
+   "id": "835b89040ce67cf5",
+   "title": "Tracking Silver Fox in Belarus: from messenger phishing to ValleyRAT",
+   "url": "https://securelist.com/tr/valleyrat-targets-belarus/122281/",
+   "source": "Securelist",
+   "kind": "article",
+   "published": "2026-12-15T08:48:06+00:00",
+   "topics": [
+    "Blue team",
+    "SOC",
+    "Reverse engineering"
+   ],
+   "relevance": 6,
+   "summary": "Securelist traces a Silver Fox infection chain that used Telegram phishing to deliver a ZIP containing a malicious LNK file, which launched obfuscated PowerShell and staged downloads ending in ValleyRAT. The victim was in Belarus, a region where Silver Fox had not previously been reported, and similar loading chains were found in China with different initial access. The write-up details the reversed-string obfuscation and the staged payload delivery.",
+   "takeaway": "Multi-stage loaders that start from a shortcut file can be detected by watching for LNK files spawning obfuscated PowerShell that writes executables into user application data folders."
+  },
+  {
+   "id": "596ccf2600761761",
+   "title": "Provenance Tracing for World Models: Was This Agent Trained in My World Model?",
+   "url": "https://arxiv.org/abs/2612.22953",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-14T18:59:16+00:00",
+   "topics": [
+    "AI and ML"
+   ],
+   "relevance": 6,
+   "summary": "The authors propose DreamPrint, a method to watermark a world model so that agents trained inside it carry a detectable preference. The owner uses a secret key to pick anchor latent states and pairs each with an anchor action, and the world model is slightly biased so that ordinary reinforcement learning makes agents absorb that preference. Across five state-of-the-art world models, the watermark is detected at high rates with low false positives while the marked agents keep their task performance.",
+   "takeaway": "Provenance for trained models can be embedded in behaviour rather than weights, so ownership can be checked by querying the deployed agent alone."
+  }
+ ]
+}
