@@ -7,7 +7,13 @@ lookback_hours: 168
 
 # arXiv categories. Full list: https://arxiv.org/category_taxonomy
 arxiv:
-  max_per_category: 150    # newest N per category per run (cs.AI, cs.LG and cs.CL get hundreds a day)
+  # One query over all categories for papers submitted in the last
+  # window_hours. arXiv lists papers 12 to 60 hours after submission (Friday
+  # papers appear on Monday), so the window overlaps earlier runs on purpose.
+  # Papers already handled are skipped, so the overlap costs nothing.
+  window_hours: 96
+  page_size: 500           # papers per request; arXiv asks for 3 seconds between requests
+  max_total: 3000          # safety cap; a busy weekday window is about 1,500 to 1,900
   categories:
     - cs.CR   # Cryptography and Security
     - cs.AI   # Artificial Intelligence

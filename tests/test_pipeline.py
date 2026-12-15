@@ -222,3 +222,76 @@ def test_hf_paper_has_same_id_as_arxiv_copy_and_dedupe_keeps_one():
 
 def test_hf_unexpected_format_is_harmless():
     assert fetch.parse_hf_papers({"error": "nope"}, CUTOFF) == ([], 0)
+
+
+# ---- arXiv date-range fetch ----
+
+from datetime import timedelta  # noqa: E402
+
+ARXIV_CATS = ["cs.CR", "cs.AI", "cs.CL"]
+
+
+def arxiv_feed_xml(entries, total):
+    body = "".join(
+        f"""<entry><id>http://arxiv.org/abs/{pid}v1</id>
+        <published>{pub}</published><title>T {pid}</title><summary>S {pid}</summary>
+        <arxiv:primary_category term="{prim}"/>
+        {''.join(f'<category term="{c}"/>' for c in cats)}</entry>"""
+        for pid, pub, prim, cats in entries)
+    return f"""<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom"
+      xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/"
+      xmlns:arxiv="http://arxiv.org/schemas/atom">
+      <opensearch:totalResults>{total}</opensearch:totalResults>{body}</feed>"""
+
+
+def test_arxiv_query_covers_all_categories_and_window():
+    end = datetime(2026, 12, 15, 21, 0, tzinfo=timezone.utc)
+    q = fetch.arxiv_query(["cs.CR", "cs.AI"], end - timedelta(hours=96), end)
+    assert q == "(cat:cs.CR OR cat:cs.AI) AND submittedDate:[202612112100 TO 202612152100]"
+
+
+def test_arxiv_fetch_pages_labels_and_dedupes(monkeypatch):
+    import feedparser
+    pages = [
+        arxiv_feed_xml([("2612.00001", "2026-12-15T10:00:00Z", "cs.CL", ["cs.CL", "cs.AI"]),
+                        ("2612.00002", "2026-12-15T09:00:00Z", "cs.CV", ["cs.CV", "cs.AI"])], 3),
+        arxiv_feed_xml([("2612.00001", "2026-12-15T10:00:00Z", "cs.CL", ["cs.CL"]),
+                        ("2612.00003", "2026-12-14T09:00:00Z", "cs.CR", ["cs.CR"])], 3),
+    ]
+    urls = []
+
+    def fake_parse(url, name, attempts=3, wait=10):
+        urls.append(url)
+        return feedparser.parse(pages[len(urls) - 1])
+
+    monkeypatch.setattr(fetch, "parse_feed", fake_parse)
+    monkeypatch.setattr(fetch.time, "sleep", lambda s: None)
+    now = datetime(2026, 12, 15, 21, 0, tzinfo=timezone.utc)
+    cfg = {"categories": ARXIV_CATS, "window_hours": 96, "page_size": 2}
+    items = fetch.fetch_arxiv(cfg, now - timedelta(hours=168), now=now)
+    assert len(urls) == 2 and "start=0" in urls[0] and "start=2" in urls[1]
+    assert "submittedDate" in urls[0]
+    by_url = {i["url"]: i for i in items}
+    assert set(by_url) == {f"https://arxiv.org/abs/2612.0000{n}" for n in (1, 2, 3)}
+    assert by_url["https://arxiv.org/abs/2612.00001"]["source"] == "arXiv cs.CL"   # primary
+    assert by_url["https://arxiv.org/abs/2612.00002"]["source"] == "arXiv cs.AI"   # cross-list
+    assert by_url["https://arxiv.org/abs/2612.00003"]["source"] == "arXiv cs.CR"
+
+
+def test_arxiv_fetch_stops_at_max_total(monkeypatch):
+    import feedparser
+    calls = []
+
+    def fake_parse(url, name, attempts=3, wait=10):
+        calls.append(url)
+        n = len(calls)
+        return feedparser.parse(arxiv_feed_xml(
+            [(f"2612.0{n}001", "2026-12-15T10:00:00Z", "cs.AI", ["cs.AI"]),
+             (f"2612.0{n}002", "2026-12-15T10:00:00Z", "cs.AI", ["cs.AI"])], 100))
+
+    monkeypatch.setattr(fetch, "parse_feed", fake_parse)
+    monkeypatch.setattr(fetch.time, "sleep", lambda s: None)
+    now = datetime(2026, 12, 15, 21, 0, tzinfo=timezone.utc)
+    cfg = {"categories": ARXIV_CATS, "page_size": 2, "max_total": 4}
+    items = fetch.fetch_arxiv(cfg, now - timedelta(hours=168), now=now)
+    assert len(calls) == 2 and len(items) == 4

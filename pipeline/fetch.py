@@ -12,8 +12,9 @@ import re
 import socket
 import sys
 import time
+import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import feedparser
 
@@ -70,43 +71,93 @@ def canonical_arxiv_url(url):
     return re.sub(r"v\d+$", "", url)
 
 
-def fetch_arxiv(cfg, cutoff):
-    """One API call per category, newest first. Papers in several categories
-    are de-duplicated by canonical URL."""
-    items = {}
-    cats = cfg.get("categories", [])
-    for n, cat in enumerate(cats):
-        if n:
+def arxiv_query(categories, start, end):
+    """One search over every category for papers submitted in [start, end].
+    A paper cross-listed in several of our categories comes back once."""
+    cats = " OR ".join(f"cat:{c}" for c in categories)
+    span = f"[{start:%Y%m%d%H%M} TO {end:%Y%m%d%H%M}]"
+    return f"({cats}) AND submittedDate:{span}"
+
+
+def arxiv_item(e, categories):
+    """One arXiv API entry -> our item dict, or None if it is unusable.
+
+    The source label is the paper's primary category when that is one of
+    ours, otherwise the first of our categories it is listed in."""
+    when = entry_time(e)
+    link = canonical_arxiv_url(e.get("id") or e.get("link", ""))
+    if when is None or not link:
+        return None
+    primary = (e.get("arxiv_primary_category") or {}).get("term")
+    if primary not in categories:
+        tags = [t.get("term") for t in e.get("tags", [])]
+        primary = next((c for c in categories if c in tags), categories[0])
+    return {
+        "id": item_id(link),
+        "title": clean(e.get("title")),
+        "url": link,
+        "source": "arXiv " + primary,
+        "kind": "paper",
+        "published": when.isoformat(),
+        "text": clean(e.get("summary"))[:TEXT_LIMIT],
+        "bonus": 0,
+    }
+
+
+def fetch_arxiv(cfg, cutoff, now=None):
+    """Everything submitted in the last `window_hours` across all categories,
+    fetched in pages. arXiv announces once a day, often a day or more after
+    submission (Friday papers appear on Monday), so the window overlaps
+    earlier runs on purpose; items already handled are skipped later by id.
+    """
+    categories = list(cfg.get("categories", []))
+    if not categories:
+        return []
+    now = now or datetime.now(timezone.utc)
+    start = now - timedelta(hours=int(cfg.get("window_hours", 96)))
+    page_size = int(cfg.get("page_size", 500))
+    max_total = int(cfg.get("max_total", 3000))
+    query = urllib.parse.quote_plus(arxiv_query(categories, start, now), safe=":[]")
+
+    items, offset, pages, total, retried = {}, 0, 0, None, False
+    while offset < max_total and (total is None or offset < total):
+        if pages:
             time.sleep(ARXIV_DELAY_SECONDS)
-        url = (
-            f"{ARXIV_API}?search_query=cat:{cat}"
-            f"&sortBy=submittedDate&sortOrder=descending"
-            f"&max_results={int(cfg.get('max_per_category', 60))}"
-        )
-        feed = parse_feed(url, "arxiv " + cat)
+        url = (f"{ARXIV_API}?search_query={query}"
+               f"&sortBy=submittedDate&sortOrder=descending"
+               f"&start={offset}&max_results={min(page_size, max_total - offset)}")
+        feed = parse_feed(url, f"arxiv page {pages + 1}")
+        pages += 1
         if feed is None:
-            continue
+            break
+        if total is None:
+            try:
+                total = int(feed.feed.get("opensearch_totalresults", 0))
+            except (TypeError, ValueError):
+                total = 0
         if not feed.entries:
-            log(f"[arxiv] {cat}: no entries (bozo={feed.get('bozo')})")
-            continue
+            # arXiv sometimes returns an empty page by mistake; try once more.
+            if offset < (total or 0) and not retried:
+                retried = True
+                log(f"[arxiv] empty page at {offset} of {total}, retrying once")
+                continue
+            break
+        retried = False
         for e in feed.entries:
-            when = entry_time(e)
-            if when is None or when < cutoff:
-                continue
-            link = canonical_arxiv_url(e.get("id") or e.get("link", ""))
-            if not link or link in items:
-                continue
-            items[link] = {
-                "id": item_id(link),
-                "title": clean(e.get("title")),
-                "url": link,
-                "source": "arXiv " + cat,
-                "kind": "paper",
-                "published": when.isoformat(),
-                "text": clean(e.get("summary"))[:TEXT_LIMIT],
-                "bonus": 0,
-            }
-        log(f"[arxiv] {cat}: {len(feed.entries)} fetched")
+            it = arxiv_item(e, categories)
+            if it and it["url"] not in items and it["published"] >= cutoff.isoformat():
+                items[it["url"]] = it
+        offset += len(feed.entries)
+
+    counts = {}
+    for it in items.values():
+        counts[it["source"]] = counts.get(it["source"], 0) + 1
+    log(f"[arxiv] {len(items)} papers submitted in the last "
+        f"{int(cfg.get('window_hours', 96))}h ({total} listed, {pages} pages)")
+    for c in categories:
+        log(f"[arxiv] {c}: {counts.get('arXiv ' + c, 0)}")
+    if total and offset < total:
+        log(f"[arxiv] stopped at {offset} of {total}: raise max_total to fetch the rest")
     return list(items.values())
 
 
