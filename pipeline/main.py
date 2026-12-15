@@ -1,7 +1,7 @@
 """Entry point. Run with:  python -m pipeline.main
 
 Flow: fetch -> skip already-seen -> keyword shortlist -> model analysis ->
-filter by relevance -> merge into today's file -> update index.
+filter by relevance -> add carried-over papers -> save edition -> update index.
 
 Testing flags (no network or API key needed):
     --fixture FILE   read raw items from a JSON file instead of fetching
@@ -63,19 +63,22 @@ def main():
     log(f"{len(fresh)} not seen before")
 
     # 3. Cheap local shortlist
-    short = prefilter.shortlist(fresh, topics, sel["candidates_per_run"],
-                                sel.get("candidates_per_kind"))
-    log(f"{len(short)} shortlisted for analysis")
-    if not short:
-        store.rebuild_index(args.data_dir, labels)
-        return
-
+    per_kind = sel.get("candidates_per_kind")
+    if sel.get("candidates_papers") or sel.get("candidates_articles"):
+        per_kind = {"paper": sel.get("candidates_papers", per_kind or 0),
+                    "article": sel.get("candidates_articles", per_kind or 0)}
+    short = prefilter.shortlist(fresh, topics, sel["candidates_per_run"], per_kind)
+    n_papers = sum(1 for s in short if s["kind"] == "paper")
+    log(f"{len(short)} shortlisted for analysis ({n_papers} papers, {len(short) - n_papers} articles)")
     # 4. Model analysis
-    if args.fake_llm:
+    if not short:
+        analysis = {}                     # nothing new; carried papers may still publish
+    elif args.fake_llm:
         analysis = summarise.fake_analyse(short, labels)
     else:
         analysis = summarise.analyse(
-            short, labels, sel["batch_size"], summarise.make_client()
+            short, labels, sel["batch_size"], summarise.make_client(),
+            workers=sel.get("parallel_batches", 2),
         )
 
     # 5. Keep only items that clear the relevance bar
@@ -95,10 +98,25 @@ def main():
             })
     log(f"{len(keep)} cleared the relevance bar ({len(scored_ids)} scored)")
 
-    # 6. Save this run as one edition
-    picked = store.select_for_edition(keep, sel["max_items_per_run"],
+    # 6. Add strong papers that missed out on recent editions. They already
+    #    have a score and summary, so they cost nothing to consider again.
+    carry_hours = sel.get("carry_over_hours", 48)
+    new_ids = {k["id"] for k in keep}
+    carried = [c for c in store.load_carry(args.data_dir, now, carry_hours)
+               if c["id"] not in new_ids]
+    if carried:
+        log(f"{len(carried)} carried over from earlier runs")
+
+    # 7. Save this run as one edition
+    pool = keep + carried
+    picked = store.select_for_edition(pool, sel["max_items_per_run"],
                                       sel.get("max_papers_per_run"))
+    picked_ids = {p["id"] for p in picked}
+    n_carry = store.save_carry(args.data_dir, [p for p in pool if p["id"] not in picked_ids],
+                               now, sel.get("carry_over_min", 7), carry_hours)
+    picked = [{k: v for k, v in p.items() if k != "carried_at"} for p in picked]
     eid = store.write_edition(args.data_dir, now, picked)
+    log(f"{n_carry} strong papers held over for the next run")
     for i in scored_ids:
         seen[i] = today
     store.save_seen(args.data_dir, seen, today)

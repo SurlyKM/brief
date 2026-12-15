@@ -72,7 +72,8 @@ def shortlist(items, topics, limit, per_kind=None):
 
     With per_kind set, papers and articles each get their own quota, so one
     kind (for example a chatty blog with a source bonus) cannot crowd the
-    other out of the shortlist.
+    other out of the shortlist. per_kind is either one number for both, or
+    {"paper": n, "article": m}.
     """
     scored = []
     for it in items:
@@ -82,7 +83,9 @@ def shortlist(items, topics, limit, per_kind=None):
     scored.sort(key=lambda x: (x["prefilter"], x["published"]), reverse=True)
     if not per_kind:
         return scored[:limit]
+    if not isinstance(per_kind, dict):
+        per_kind = {"paper": per_kind, "article": per_kind}
     picked = []
     for kind in ("paper", "article"):
-        picked += [s for s in scored if s["kind"] == kind][:per_kind]
+        picked += [s for s in scored if s["kind"] == kind][:per_kind.get(kind, 0)]
     return picked

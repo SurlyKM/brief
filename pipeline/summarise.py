@@ -9,6 +9,7 @@ import json
 import os
 import re
 import sys
+import time
 
 # The secret and variable names are deliberately generic. The client is given
 # the key explicitly, so the SDK's default variable name is never needed.
@@ -213,18 +214,28 @@ def analyse_batch(client, model, effort, batch, labels, name):
         return out
 
 
-def analyse(items, labels, batch_size, client=None):
+def analyse(items, labels, batch_size, client=None, workers=2):
     """Return {id: analysis} for every item the model handled successfully.
 
-    A batch that still fails after splitting is logged and skipped. Its items
-    are not recorded as seen, so the next run simply tries them again.
+    Batches run `workers` at a time, so a large shortlist (100+ items) still
+    finishes well inside the job's time limit. A batch that still fails after
+    splitting is logged and skipped. Its items are not recorded as seen, so
+    the next run simply tries them again.
     """
+    from concurrent.futures import ThreadPoolExecutor
     model = os.environ.get(MODEL_VAR, DEFAULT_MODEL)
     effort = os.environ.get(EFFORT_VAR) or DEFAULT_EFFORT
+    batches = [items[i:i + batch_size] for i in range(0, len(items), batch_size)]
+    started = time.monotonic()
     out = {}
-    for i in range(0, len(items), batch_size):
-        batch = items[i:i + batch_size]
-        out.update(analyse_batch(client, model, effort, batch, labels, str(i // batch_size + 1)))
+    with ThreadPoolExecutor(max_workers=max(1, int(workers))) as pool:
+        futures = [pool.submit(analyse_batch, client, model, effort, b, labels, str(n + 1))
+                   for n, b in enumerate(batches)]
+        for f in futures:
+            out.update(f.result())
+    took = time.monotonic() - started
+    log(f"[model] {len(out)} of {len(items)} scored in {len(batches)} batches, "
+        f"{int(took // 60)}m{int(took % 60):02d}s")
     return out
 
 

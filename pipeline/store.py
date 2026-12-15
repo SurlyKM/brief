@@ -3,6 +3,7 @@
 Layout inside the data directory (served as-is by GitHub Pages):
 
     seen.json                     ids already processed, so nothing is paid for twice
+    carry.json                    strong papers that missed an edition, tried again next run
     index.json                    every edition, newest first, plus the topic list
     editions/2026-11-22T2007Z.json   one file per run: {"published": ..., "items": [...]}
 
@@ -49,20 +50,70 @@ def save_seen(data_dir, seen, today):
     write_json(Path(data_dir) / "seen.json", kept)
 
 
+# ---------- Carry-over ----------
+#
+# A strong paper that clears the bar but misses the edition's slots would
+# otherwise vanish, because it is already marked as seen. Instead it is kept
+# here with its score and summary, and competes in the next runs without
+# being scored again, until it is published or its time runs out.
+
+CARRY = "carry.json"
+
+
+def _age_hours(item, now):
+    try:
+        since = datetime.fromisoformat(item["carried_at"])
+    except (KeyError, TypeError, ValueError):
+        return float("inf")
+    return (now - since).total_seconds() / 3600
+
+
+def load_carry(data_dir, now, max_hours):
+    """Carried items that have not expired yet."""
+    items = read_json(Path(data_dir) / CARRY, [])
+    if not isinstance(items, list):
+        return []
+    return [i for i in items if isinstance(i, dict) and _age_hours(i, now) < max_hours]
+
+
+def save_carry(data_dir, leftovers, now, min_relevance, max_hours):
+    """Keep the papers scoring at least `min_relevance` that were not
+    published. An item keeps its first carried_at, so it expires
+    `max_hours` after it first missed out, however many runs it sits
+    through. Returns how many are carried."""
+    stamp = now.astimezone(timezone.utc).isoformat(timespec="seconds")
+    carried = []
+    for it in leftovers:
+        if it.get("kind") != "paper" or it.get("relevance", 0) < min_relevance:
+            continue
+        it = {**it, "carried_at": it.get("carried_at") or stamp}
+        if _age_hours(it, now) < max_hours:
+            carried.append(it)
+    write_json(Path(data_dir) / CARRY, carried)
+    return len(carried)
+
+
 # ---------- Editions ----------
 
 def select_for_edition(items, cap, max_papers=None):
-    """Best items first, up to `cap`, with at most `max_papers` papers so blog
-    posts always get room."""
-    picked, papers = [], 0
-    for it in sorted(items, key=lambda i: (i["relevance"], i["published"]), reverse=True):
+    """Best items first, up to `cap`. Papers are held to `max_papers` so blog
+    posts always get room, but any slots blog posts leave unused are then
+    filled with the next best papers, so a quiet blog day is not a short
+    edition."""
+    ranked = sorted(items, key=lambda i: (i["relevance"], i["published"]), reverse=True)
+    picked, held, papers = [], [], 0
+    for it in ranked:
         if len(picked) >= cap:
             break
         if it.get("kind") == "paper":
             if max_papers is not None and papers >= max_papers:
+                held.append(it)
                 continue
             papers += 1
         picked.append(it)
+    if len(picked) < cap:
+        picked += held[:cap - len(picked)]
+        picked.sort(key=lambda i: (i["relevance"], i["published"]), reverse=True)
     return picked
 
 
