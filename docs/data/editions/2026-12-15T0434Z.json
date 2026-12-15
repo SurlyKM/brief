@@ -1,0 +1,21 @@
+{
+ "published": "2026-12-15T04:34:21+00:00",
+ "items": [
+  {
+   "id": "99e383f41b93d26d",
+   "title": "One extra file turns AWS HealthOmics MCP linting into code execution",
+   "url": "https://www.elastic.co/security-labs/threat-command/aws-healthomics-mcp-code-execution-cve-2026-142134",
+   "source": "Elastic Security Labs",
+   "kind": "article",
+   "published": "2026-12-14T15:30:00+00:00",
+   "topics": [
+    "Vulnerability research",
+    "Exploits",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "Elastic Security Labs found that adding a single bundle-root WDL.py or cwltool.py file to a workflow bundle made the AWS HealthOmics MCP Server execute it as the server user during linting, with access to local files and AWS credentials. The flaw, CVE-2026-142134, affects versions 0.0.9 through 0.1.9 and was rated High (CVSS 3.1 7.8) by the CNA. Users should upgrade to 0.1.10.",
+   "takeaway": "When a tool loads validators or plugins by name from the working directory, a file the user or an agent controls can shadow the trusted code and run with the tool's privileges. Check how modules are resolved, and never let untrusted input place files on the import path."
+  }
+ ]
+}
