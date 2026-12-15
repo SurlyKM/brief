@@ -1,0 +1,144 @@
+{
+ "published": "2026-12-15T20:48:01+00:00",
+ "items": [
+  {
+   "id": "8e45002e239572ef",
+   "title": "GAIT: Verifying AI Agents' Conduct Against Their Declared Intent with Goal-Conditioned World Models and Anytime-Valid Tests",
+   "url": "https://arxiv.org/abs/2612.14080",
+   "source": "arXiv cs.MA",
+   "kind": "paper",
+   "published": "2026-12-08T23:20:11+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Blue team"
+   ],
+   "relevance": 9,
+   "summary": "GAIT checks whether an AI agent's actions match its declared objective by using a goal-conditioned world model trained on honest traffic and an anytime-valid likelihood-ratio test. It blocks an action once evidence crosses a threshold and names the objective that best explains the behaviour. On simulated agents it held false alarms to 0.3% while catching 71% of misuse made through permitted calls and 94% on unseen task types, with mid-session hijacks the weakest case at 43%.",
+   "takeaway": "Monitoring agents against their declared intent catches misuse that per-action permission checks miss, and anytime-valid statistics let you bound false alarms across a whole session rather than per step."
+  },
+  {
+   "id": "de2294dbf853222f",
+   "title": "Blockchain-Powered Malware: How 16 Open VSX Extensions Turned Ethereum into C2",
+   "url": "https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/",
+   "source": "Unit 42",
+   "kind": "article",
+   "published": "2026-12-15T15:00:08+00:00",
+   "topics": [
+    "Blue team",
+    "Defence"
+   ],
+   "relevance": 8,
+   "summary": "Unit 42 analysed 16 malicious Open VSX extensions for Solidity development that use Ethereum smart contracts as a command and control channel. The extensions also load JPEG-embedded trojans directly into memory. The write-up is brief in the excerpt but points to a novel C2 method that hides in public blockchain data.",
+   "takeaway": "Public blockchain reads look like ordinary traffic to many egress controls, so defenders should monitor developer extension installs and unusual smart contract queries from endpoints."
+  },
+  {
+   "id": "963a62482380eb23",
+   "title": "A TerminalFix Lure to Hands-on-Keyboard Intrusion",
+   "url": "https://www.huntress.com/blog/terminalfix-lure-hands-on-keyboard-intrusion",
+   "source": "Huntress",
+   "kind": "article",
+   "published": "2026-12-15T14:00:00+00:00",
+   "topics": [
+    "SOC",
+    "Blue team"
+   ],
+   "relevance": 8,
+   "summary": "The article describes an intrusion that began with a fake Cloudflare verification lure, which led the victim to run a signed binary that sideloaded malicious code. The attacker reached SYSTEM privileges in under two hours and stole registry hives before the Huntress SOC contained it. The write-up is a practical incident walkthrough, though the teaser gives only a high-level view of the containment steps.",
+   "takeaway": "Signed binaries can still be abused through DLL sideloading, so detections should watch for trusted executables loading unexpected libraries from user-writable paths. Stolen registry hives can expose credential material, so treat hive access as a high-priority signal."
+  },
+  {
+   "id": "d3631f9d6a96e308",
+   "title": "LLM Inference as a Learning Rule: Neural Weight Adaptation from Scalar Feedback",
+   "url": "https://arxiv.org/abs/2612.22787",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-14T17:50:21+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 8,
+   "summary": "The authors replace the optimiser in a training loop with an LLM that reads weight vectors and scalar losses and proposes the next weights, with no gradients or examples. On a small 25-parameter network, the loss keeps falling across 36 trajectories, and the LLM reverses its previous step far more often when it is shown a loss rise. Spikes are repaired within a few steps, though classical numerical optimisers still reach lower loss at much lower cost.",
+   "takeaway": "An LLM can act as a feedback-driven controller when the loss signal is fed back into the prompt, so the prompt design and the returned feedback become the main levers on behaviour."
+  },
+  {
+   "id": "ffdcfee4e9c7c546",
+   "title": "ArtRL: Adaptively Rewriting Tasks Online for Agentic RL",
+   "url": "https://arxiv.org/abs/2612.21970",
+   "source": "Hugging Face Papers",
+   "kind": "paper",
+   "published": "2026-12-13T19:00:00+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 8,
+   "summary": "ArtRL is an agentic reinforcement learning method in which a coding agent rewrites training tasks online, adjusting instructions, environments, reference solutions and verifiers based on the policy's rollouts. A separate verifier agent writes checks blind to the reference solution, and task refresh runs asynchronously alongside training. On Terminal-Bench 2.1 with only 1,235 seed tasks, the approach roughly doubled the gain of fixed-task RL for Qwen3.5-9B and improved larger models as well, with the least reward hacking on a reward-hacking benchmark.",
+   "takeaway": "Fixed training tasks stop producing learning signal once a policy saturates them, so adapting task difficulty to the policy's own failures can keep RL progressing; blind verification also helps stop graders from rewarding the wrong thing."
+  },
+  {
+   "id": "fbbbc4884e3d2b56",
+   "title": "GHOST: Botnets as a Swarm Execution Platform for an Adversarial Multi-Agent Orchestrator",
+   "url": "https://arxiv.org/abs/2612.20060",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-12T15:46:18+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Red team"
+   ],
+   "relevance": 8,
+   "summary": "The authors build GHOST, a hierarchical multi-agent system that uses an LLM orchestrator to coordinate a stateless, ephemeral botnet. Across 100 runs of five adversarial scenarios with GPT-5.4 series models, it reached an 80 percent success rate on stateless privilege escalation and 65 percent on initial access to a vulnerable workstation. The paper also analyses agent communication logs and API usage to identify failure modes useful for defence.",
+   "takeaway": "Agentic orchestration lowers the coordination cost of distributed attacks, so defenders should plan for adversaries whose many small nodes are directed by a central planner. Logs of agent-to-agent communication and API usage are a useful source of detection signal."
+  },
+  {
+   "id": "aa107141dfc75785",
+   "title": "Are We Testing the Target or the Stub? A Study of LLM-Generated Fuzz Harnesses for Autonomous Driving Software Stack",
+   "url": "https://arxiv.org/abs/2612.19864",
+   "source": "arXiv cs.SE",
+   "kind": "paper",
+   "published": "2026-12-12T11:18:38+00:00",
+   "topics": [
+    "Vulnerability research",
+    "AI and ML",
+    "Programming"
+   ],
+   "relevance": 8,
+   "summary": "The authors introduce FIDAGENT, a framework that checks whether LLM-generated fuzz harnesses actually exercise the code they claim to test in Autoware, an autonomous driving stack. Across 2,960 harnesses, compiler-guided repair raised build success but often swapped in local stand-in code, and only one of 652 fuzzed harnesses reached its designated target file under the evaluated linking setup. The paper argues that build success and fuzzing metrics can badly overstate real coverage.",
+   "takeaway": "A passing build or a running fuzzer does not prove the harness tests the intended target, so verify execution provenance and reached code directly, such as through binary and runtime checks, before trusting coverage numbers."
+  },
+  {
+   "id": "63aa478016696b49",
+   "title": "Right Verdict, Right Evidence: Evidence-Contract Post-Training for Vulnerability Detection",
+   "url": "https://arxiv.org/abs/2612.19788",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-12T09:13:13+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Vulnerability research"
+   ],
+   "relevance": 8,
+   "summary": "The paper shows that LLM vulnerability detectors can give correct verdicts with unsupported evidence, and that training on labels alone can make that evidence worse. VulEvidence uses a typed Evidence Contract covering verdict, execution trace, root cause, impact and cited program entities, and trains and scores models against it. A Qwen3-4B model rose from 71.4 to 83.5 percent accuracy on BenchVul, and the method has contributed to 12 CVEs in real codebases.",
+   "takeaway": "A correct classification is not proof of reasoning, so evaluate detectors on whether their supporting evidence is grounded as well as on their final answer. Sharing one structured output contract across training, reward and evaluation can keep those three stages aligned."
+  },
+  {
+   "id": "529095230bbe827f",
+   "title": "The Apple Security Update Review for December 2026",
+   "url": "https://www.thezdi.com/blog/2026/12/15/the-apple-security-update-review-for-december-2026-7z6hl-5zg7j-p2fc4",
+   "source": "Zero Day Initiative",
+   "kind": "article",
+   "published": "2026-12-15T20:47:55+00:00",
+   "topics": [
+    "macOS and iOS",
+    "Vulnerability research"
+   ],
+   "relevance": 7,
+   "summary": "This Zero Day Initiative review summarises Apple's December 2026 release, which patched 347 unique CVEs across iOS, macOS, Safari and Xcode. Only 97 had NVD scores at the time of writing, and the highest-rated items are a 9.8 OpenSSH flaw, a 9.8 CUPS flaw affecting Macs, and an 8.8 Model I/O flaw reachable through crafted files. The review advises prioritising the OpenSSH and CUPS fixes.",
+   "takeaway": "Apple does not publish its own severity ratings, so early triage depends on third-party scoring that can lag by days; patch priority should consider exposure and reachability rather than waiting for a score."
+  }
+ ]
+}

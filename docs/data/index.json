@@ -1,7 +1,8 @@
 {
- "updated": "2026-12-15T14:54:04+00:00",
+ "updated": "2026-12-15T20:49:31+00:00",
  "topics": [
   "AI and ML",
+  "AI research",
   "Programming",
   "Exploits",
   "macOS and iOS",
@@ -13,6 +14,11 @@
   "Blue team"
  ],
  "editions": [
+  {
+   "id": "2026-12-15T2048Z",
+   "published": "2026-12-15T20:48:01+00:00",
+   "count": 9
+  },
   {
    "id": "2026-12-15T1452Z",
    "published": "2026-12-15T14:52:56+00:00",
