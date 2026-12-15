@@ -24,7 +24,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30       # about 120 items scored per run
     steps:
       - uses: actions/checkout@v4
 

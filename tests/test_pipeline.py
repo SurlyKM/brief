@@ -295,3 +295,91 @@ def test_arxiv_fetch_stops_at_max_total(monkeypatch):
     cfg = {"categories": ARXIV_CATS, "page_size": 2, "max_total": 4}
     items = fetch.fetch_arxiv(cfg, now - timedelta(hours=168), now=now)
     assert len(calls) == 2 and len(items) == 4
+
+
+def test_papers_fill_slots_blogs_leave_unused():
+    def mk(i, rel, kind):
+        return {"id": str(i), "relevance": rel, "kind": kind,
+                "published": f"2026-10-30T0{i}:00:00+00:00"}
+    papers = [mk(i, 9 - (i % 3), "paper") for i in range(1, 9)]
+    # No blog posts at all: papers fill the whole edition.
+    assert len(store.select_for_edition(papers, cap=6, max_papers=2)) == 6
+    # One blog post: it keeps its place even though it ranks below every paper.
+    picked = store.select_for_edition(papers + [mk(9, 5, "article")], cap=4, max_papers=2)
+    assert "9" in [i["id"] for i in picked] and len(picked) == 4
+    # Enough blog posts: the paper cap still holds.
+    blogs = [mk(i, 6, "article") for i in range(10, 15)]
+    picked = store.select_for_edition(papers + blogs, cap=6, max_papers=2)
+    assert sum(1 for i in picked if i["kind"] == "paper") == 2
+
+
+# ---- bigger shortlist ----
+
+def test_hundred_papers_all_scored_in_parallel_batches(capsys):
+    client = FakeClient(cut_above=6)          # every 8-item batch gets cut off once
+    out = summarise.analyse(batch_items(120), LABELS, 8, client, workers=3)
+    assert len(out) == 120
+    assert "120 of 120 scored in 15 batches" in capsys.readouterr().err
+
+
+def test_shortlist_has_separate_paper_and_article_quotas():
+    papers = [{**item(f"LLM agent paper {i}", "jailbreak"), "id": f"p{i}", "kind": "paper"}
+              for i in range(150)]
+    blogs = [{**item(f"Exploit post {i}"), "id": f"b{i}", "kind": "article"} for i in range(30)]
+    short = prefilter.shortlist(papers + blogs, TOPICS, 40, {"paper": 100, "article": 20})
+    assert sum(1 for s in short if s["kind"] == "paper") == 100
+    assert sum(1 for s in short if s["kind"] == "article") == 20
+    # a single number still means the same quota for both
+    short = prefilter.shortlist(papers + blogs, TOPICS, 40, 12)
+    assert len(short) == 24
+
+
+# ---- carry-over of strong papers ----
+
+def test_carry_keeps_only_strong_unpublished_papers(tmp_path):
+    now = datetime(2026, 12, 15, 20, 0, tzinfo=timezone.utc)
+    leftovers = [
+        {"id": "a", "kind": "paper", "relevance": 8},
+        {"id": "b", "kind": "paper", "relevance": 6},       # below 7: dropped
+        {"id": "c", "kind": "article", "relevance": 9},     # blogs are not carried
+    ]
+    assert store.save_carry(tmp_path, leftovers, now, 7, 48) == 1
+    later = store.load_carry(tmp_path, now + timedelta(hours=12), 48)
+    assert [i["id"] for i in later] == ["a"]
+    assert later[0]["carried_at"] == "2026-12-15T20:00:00+00:00"
+
+
+def test_carry_expires_from_first_miss_not_last(tmp_path):
+    now = datetime(2026, 12, 15, 20, 0, tzinfo=timezone.utc)
+    store.save_carry(tmp_path, [{"id": "a", "kind": "paper", "relevance": 9}], now, 7, 48)
+    # Missed out again 36 hours later: keeps its original time.
+    t2 = now + timedelta(hours=36)
+    again = store.load_carry(tmp_path, t2, 48)
+    store.save_carry(tmp_path, again, t2, 7, 48)
+    assert store.load_carry(tmp_path, now + timedelta(hours=47), 48)
+    assert store.load_carry(tmp_path, now + timedelta(hours=49), 48) == []
+
+
+def test_carry_file_missing_or_broken_is_harmless(tmp_path):
+    now = datetime(2026, 12, 15, 20, 0, tzinfo=timezone.utc)
+    assert store.load_carry(tmp_path, now, 48) == []
+    (tmp_path / "carry.json").write_text("{not json")
+    assert store.load_carry(tmp_path, now, 48) == []
+
+
+def test_main_publishes_carried_papers_and_strips_marker(tmp_path, monkeypatch):
+    from pipeline import main as main_mod
+    now = datetime.now(timezone.utc)
+    carried = {"id": "old1", "title": "Carried paper", "url": "https://arxiv.org/abs/2612.00009",
+               "source": "arXiv cs.AI", "kind": "paper", "published": now.isoformat(),
+               "topics": [], "relevance": 10, "summary": "s", "takeaway": "t",
+               "carried_at": (now - timedelta(hours=10)).isoformat()}
+    (tmp_path / "carry.json").write_text(json.dumps([carried]))
+    monkeypatch.setattr(sys, "argv", ["main", "--fixture", str(ROOT / "tests" / "fixture_items.json"),
+                                      "--fake-llm", "--data-dir", str(tmp_path)])
+    main_mod.main()
+    eds = list((tmp_path / "editions").glob("*.json"))
+    items = json.loads(eds[0].read_text())["items"]
+    got = [i for i in items if i["id"] == "old1"]
+    assert got and "carried_at" not in got[0]
+    assert json.loads((tmp_path / "carry.json").read_text()) == []

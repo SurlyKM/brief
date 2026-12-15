@@ -6,12 +6,16 @@
 
 # Selection settings
 selection:
-  candidates_per_run: 40      # used only if candidates_per_kind is not set
-  candidates_per_kind: 20     # shortlist slots for papers and for articles each
+  candidates_per_run: 40      # used only if no per-kind counts are set
+  candidates_papers: 100      # papers the model scores per run (the more, the fewer good ones missed)
+  candidates_articles: 20     # blog posts the model scores per run
+  parallel_batches: 2         # model requests at once; set to 1 if the log shows RateLimitError
   batch_size: 8               # articles per model request
   min_relevance: 5            # model scores 0-10; below this is dropped
   max_items_per_run: 10       # stories per edition (two runs a day, so about 20 a day)
-  max_papers_per_run: 6       # leaves at least 4 slots for blog posts; quiet runs may publish fewer
+  max_papers_per_run: 6       # keeps at least 4 slots for blog posts; papers fill any the blogs leave unused
+  carry_over_min: 7           # papers scoring this or more that miss the slots try again next run
+  carry_over_hours: 48        # ...for up to this long after they first missed out
   timezone: Australia/Sydney  # only sets the Monday-to-Sunday week for the weekly issue
 
 topics:
