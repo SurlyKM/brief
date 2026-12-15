@@ -11,20 +11,38 @@ def compile_topics(topics):
     """Turn each topic's keyword list into one case-insensitive regex.
 
     The lookarounds make matches whole-word, so 'rop' does not fire on
-    'property' and 'vr' does not fire on 'every'.
+    'property' and 'vr' does not fire on 'every'. A plural 's' or 'es' is
+    also accepted, so 'llm' matches 'LLMs' and 'large language model'
+    matches 'large language models'. Each keyword is its own capture group,
+    so a singular and a plural of the same word count as one keyword.
     """
     compiled = []
     for t in topics:
+        keywords = [k.lower() for k in t["keywords"]]
         patterns = [
-            r"(?<![\w])" + re.escape(k.lower()) + r"(?![\w])"
-            for k in t["keywords"]
+            r"(?<![\w])(" + re.escape(k) + r")(?:s|es)?(?![\w])"
+            for k in keywords
         ]
         compiled.append({
             "label": t["label"],
             "weight": t.get("weight", 1),
+            "keywords": keywords,
             "regex": re.compile("|".join(patterns), re.IGNORECASE),
         })
     return compiled
+
+
+def matched_keywords(topic, text):
+    """The set of distinct keywords from one topic found in the text."""
+    found = set()
+    for groups in topic["regex"].findall(text):
+        if isinstance(groups, str):       # a topic with a single keyword
+            groups = (groups,)
+        for i, g in enumerate(groups):
+            if g:
+                found.add(topic["keywords"][i])
+                break
+    return found
 
 
 def score_item(item, topics):
@@ -38,8 +56,8 @@ def score_item(item, topics):
     body = item["text"].lower()
     total, labels = 0, []
     for t in topics:
-        in_title = set(m.lower() for m in t["regex"].findall(title))
-        in_body = set(m.lower() for m in t["regex"].findall(body))
+        in_title = matched_keywords(t, title)
+        in_body = matched_keywords(t, body)
         hits = len(in_title) * 2 + len(in_body - in_title)
         if hits:
             total += t["weight"] * min(hits, 3)

@@ -7,10 +7,12 @@ where an item came from:
 """
 import hashlib
 import html
+import json
 import re
 import socket
 import sys
 import time
+import urllib.request
 from datetime import datetime, timezone
 
 import feedparser
@@ -151,3 +153,104 @@ def fetch_feeds(feeds, cutoff):
             kept += 1
         log(f"[feed] {f['name']}: {kept} recent, {undated} undated skipped")
     return items
+
+
+ARXIV_ID = re.compile(r"^\d{4}\.\d{4,5}$")
+
+
+def parse_time(value):
+    """ISO 8601 text such as 2026-12-15T09:00:00.000Z -> aware UTC datetime."""
+    if not value:
+        return None
+    try:
+        when = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if when.tzinfo is None:
+        when = when.replace(tzinfo=timezone.utc)
+    return when.astimezone(timezone.utc)
+
+
+def parse_hf_papers(entries, cutoff, upvotes_per_bonus=10, max_bonus=3):
+    """Turn Hugging Face Daily Papers entries into our item dicts.
+
+    The URL is the canonical arXiv link, so the item id matches the one
+    fetch_arxiv would give the same paper. Anything without an arXiv id or a
+    usable date is skipped. Returns (items, skipped_count).
+    """
+    items, skipped = [], 0
+    for e in entries if isinstance(entries, list) else []:
+        if not isinstance(e, dict):
+            skipped += 1
+            continue
+        paper = e.get("paper") if isinstance(e.get("paper"), dict) else e
+        pid = str(paper.get("id", "")).strip()
+        pid = re.sub(r"v\d+$", "", pid)
+        title = clean(paper.get("title") or e.get("title"))
+        # When it was featured on Hugging Face, else when it was published.
+        when = parse_time(e.get("publishedAt")) or parse_time(paper.get("publishedAt"))
+        if not ARXIV_ID.match(pid) or not title or when is None:
+            skipped += 1
+            continue
+        if when < cutoff:
+            continue
+        try:
+            upvotes = int(paper.get("upvotes") or 0)
+        except (TypeError, ValueError):
+            upvotes = 0
+        step = max(1, int(upvotes_per_bonus))
+        link = f"https://arxiv.org/abs/{pid}"
+        items.append({
+            "id": item_id(link),
+            "title": title,
+            "url": link,
+            "source": "Hugging Face Papers",
+            "kind": "paper",
+            "published": when.isoformat(),
+            "text": clean(paper.get("summary") or e.get("summary"))[:TEXT_LIMIT],
+            "bonus": min(int(max_bonus), upvotes // step),
+        })
+    return items, skipped
+
+
+def fetch_hf_papers(cfg, cutoff):
+    """One request to the Hugging Face Daily Papers list. A failure or an
+    unexpected format is logged and skipped, never fatal."""
+    if not cfg or not cfg.get("enabled", True):
+        return []
+    url = cfg.get("url", "https://huggingface.co/api/daily_papers")
+    url += ("&" if "?" in url else "?") + f"limit={int(cfg.get('limit', 100))}"
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT,
+                                               "Accept": "application/json"})
+    data = None
+    for n in range(1, 3):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            break
+        except Exception as exc:          # timeouts, HTTP errors, bad JSON
+            log(f"[huggingface] attempt {n}/2 failed: {exc.__class__.__name__}: {exc}")
+            if n < 2:
+                time.sleep(10)
+    if data is None:
+        log("[huggingface] giving up for this run")
+        return []
+    if not isinstance(data, list):
+        log(f"[huggingface] unexpected reply format ({type(data).__name__}), skipped")
+        return []
+    items, skipped = parse_hf_papers(data, cutoff, cfg.get("upvotes_per_bonus", 10),
+                                     cfg.get("max_bonus", 3))
+    log(f"[huggingface] {len(data)} fetched, {len(items)} recent, {skipped} unreadable skipped")
+    return items
+
+
+def dedupe(items):
+    """Keep one copy of each item id. When the same paper comes from arXiv
+    and Hugging Face, the copy with the higher bonus (Hugging Face, if it has
+    upvotes) wins; on a tie the first one fetched stays."""
+    best = {}
+    for it in items:
+        cur = best.get(it["id"])
+        if cur is None or it.get("bonus", 0) > cur.get("bonus", 0):
+            best[it["id"]] = it
+    return list(best.values())

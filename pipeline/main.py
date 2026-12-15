@@ -53,6 +53,8 @@ def main():
     else:
         raw = fetch.fetch_arxiv(sources.get("arxiv", {}), cutoff)
         raw += fetch.fetch_feeds(sources.get("feeds", []), cutoff)
+        raw += fetch.fetch_hf_papers(sources.get("huggingface_papers"), cutoff)
+    raw = fetch.dedupe(raw)
     log(f"fetched {len(raw)} items")
 
     # 2. Drop anything already processed on an earlier run

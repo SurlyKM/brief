@@ -2,9 +2,11 @@ name: Update feed
 
 on:
   schedule:
-    # Twice a day. Times are UTC: 20:00 and 08:00 are about 7am and 7pm in Sydney (AEDT).
-    - cron: "0 20 * * *"
-    - cron: "0 8 * * *"
+    # Times are UTC. Off the hour (:07) because GitHub delays jobs bunched on :00.
+    # 20:07 UTC = 7:07am Sydney in summer (AEDT), 6:07am in winter (AEST).
+    # 14:07 UTC = 7:07am Denver in winter (MST), 8:07am in summer (MDT).
+    - cron: "7 20 * * *"
+    - cron: "7 14 * * *"
   workflow_dispatch:        # also lets you run it by hand from the Actions tab
     inputs:
       weekly_week:
@@ -61,5 +63,13 @@ jobs:
             echo "No changes to commit"
           else
             git commit -m "Update feed"
-            git push
+            # If you pushed code while this run was going, the plain push is
+            # rejected. Rebase our data commit on top of yours and try again.
+            for attempt in 1 2 3; do
+              if git push; then exit 0; fi
+              echo "Push rejected, rebasing (attempt $attempt)"
+              git pull --rebase
+              sleep 5
+            done
+            echo "Push failed after 3 attempts"; exit 1
           fi

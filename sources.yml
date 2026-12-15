@@ -7,13 +7,25 @@ lookback_hours: 168
 
 # arXiv categories. Full list: https://arxiv.org/category_taxonomy
 arxiv:
-  max_per_category: 60     # newest N per category per run
+  max_per_category: 150    # newest N per category per run (cs.AI, cs.LG and cs.CL get hundreds a day)
   categories:
     - cs.CR   # Cryptography and Security
     - cs.AI   # Artificial Intelligence
     - cs.LG   # Machine Learning
     - cs.PL   # Programming Languages
     - cs.SE   # Software Engineering
+    - cs.CL   # Computation and Language (where most LLM papers are filed)
+    - cs.MA   # Multiagent Systems
+
+# Hugging Face Daily Papers: arXiv papers picked and upvoted by the ML
+# community. They go through the same keyword pre-filter and model scoring.
+# A paper also fetched from arXiv appears once, under this source.
+huggingface_papers:
+  enabled: true
+  url: https://huggingface.co/api/daily_papers
+  limit: 100                # newest N entries per run
+  upvotes_per_bonus: 10     # +1 pre-filter bonus per this many upvotes
+  max_bonus: 3
 
 # Blog and news feeds. "bonus" nudges a source up the pre-filter ranking
 # (0 = neutral). Raise it for sources you almost always want to read.
