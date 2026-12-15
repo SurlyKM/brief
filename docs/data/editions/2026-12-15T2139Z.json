@@ -1,0 +1,96 @@
+{
+ "published": "2026-12-15T21:39:59+00:00",
+ "items": [
+  {
+   "id": "b55e0ecce82c39e8",
+   "title": "TanPPO: 4-Bit Reinforcement Learning for Diffusion Models",
+   "url": "https://arxiv.org/abs/2612.20643",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-13T10:57:06+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The authors show that standard policy optimisation fails when both rollouts and training use four-bit weights and activations for diffusion models. They trace this to rounding that makes small adapter updates cause jumpy prediction shifts, and to gradient weight piling onto late denoising steps. Their TanPPO method measures updates in continuous adapter space, adds a regulariser, and shifts weight to earlier steps, giving gains on PickScore alongside faster rollouts and inference.",
+   "takeaway": "Low-precision training with straight-through gradients can break policy gradients, so measure updates in a continuous space where the effect of small changes is smooth."
+  },
+  {
+   "id": "1ee437d60ed5c42d",
+   "title": "Consensus Without Verification: When Does Multi-Agent Debate Outperform Majority Voting?",
+   "url": "https://arxiv.org/abs/2612.20577",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-13T09:24:49+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The paper tests whether multi-agent debate really beats simple majority voting across six datasets and seven model families. Debate helps reasoning models but often hurts instruction-tuned models, and extra rounds mainly increase consensus rather than accuracy. The authors offer a belief-evolution model and selective-debate guidelines that keep most of the benefit while cutting inference tokens by about 66%.",
+   "takeaway": "Debate only adds value when agents can reliably verify answers; without verification, extra rounds mostly create agreement rather than correctness."
+  },
+  {
+   "id": "b0c6fbfa4926ddf6",
+   "title": "OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics",
+   "url": "https://arxiv.org/abs/2612.18501",
+   "source": "Hugging Face Papers",
+   "kind": "paper",
+   "published": "2026-12-10T19:00:00+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 8,
+   "summary": "OpenPhysics-Bench contains 50 physics research tasks, 41 of them open problems, each scored by a programmatic verifier. Across 1,200 autonomous runs of 20 model-harness configurations, agents went beyond established references on 30 of the 41 open problems and produced 35 new results that were independently checked. Agents did better at rigorous proofs and certified computations than at new constructions or optimisation.",
+   "takeaway": "When the optimal answer is unknown, a benchmark can still measure progress by scoring each attempt against a verifier and a literature reference."
+  },
+  {
+   "id": "beba240e7a7331e1",
+   "title": "KV-Cheese: Proactive Learned KV Eviction for Long-Horizon Agents",
+   "url": "https://arxiv.org/abs/2612.22802",
+   "source": "arXiv cs.CL",
+   "kind": "paper",
+   "published": "2026-12-14T17:55:25+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 7,
+   "summary": "KV-Cheese is a learned approach to evicting key-value cache entries for long-horizon tool-using agents, proactively removing about 60 per cent of the cache. On SWE-Bench Pro V2 it matches the full-cache pass rate while avoiding most of the extra turns and tool calls that training-free eviction heuristics cause. Its serving runtime also lifts peak throughput by around 40 per cent over a no-eviction baseline.",
+   "takeaway": "A memory-saving technique can look harmless on pass rate while quietly inflating the number of turns and tool calls, so measure end-to-end trajectory cost too."
+  },
+  {
+   "id": "6f2ca31ad1afdbe7",
+   "title": "Bayesian-RUA: Posterior-Guided Epistemic Control Across Robot-Use Agents",
+   "url": "https://arxiv.org/abs/2612.22791",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-14T17:51:16+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 7,
+   "summary": "The authors propose Bayesian-RUA, a model-agnostic control layer for robot-use agents that treats depth readings and execution feedback as uncertain rather than exact. A zero-training Bayesian controller adds depth calibration, failure tracking, active verification and GP-UCB grasp search, and an optional post-training stage adapts backbones with KL-anchored advantage-weighted regression. Across 1,992 simulated episodes, it raises success under degraded sensing substantially and lets a 4B model match a much larger one on clean tasks.",
+   "takeaway": "Agents that act on noisy sensor data should model uncertainty explicitly and use it to decide when to verify, rather than assuming point estimates are correct."
+  },
+  {
+   "id": "57e65147e18ccd90",
+   "title": "Do We Need Specialized Prompt Optimizers Anymore? A Prompt Harness for Turning Coding Agents into Prompt Scientists",
+   "url": "https://arxiv.org/abs/2612.22663",
+   "source": "arXiv cs.CL",
+   "kind": "paper",
+   "published": "2026-12-14T16:46:29+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Programming"
+   ],
+   "relevance": 7,
+   "summary": "PS-Harness wraps an off-the-shelf coding agent in a lightweight harness that enforces length limits, micro-batch screening and sequential validation racing. Under tight evaluation budgets it matches or beats specialised prompt optimisers, while staying within budget, producing compact prompts and avoiding memorisation of training examples. The unconstrained agent was shown to overfit and copy sensitive examples into prompts.",
+   "takeaway": "Rather than replacing a capable agent, constrain it with budgets and held-out validation so it cannot overfit or spend without limit."
+  }
+ ]
+}
