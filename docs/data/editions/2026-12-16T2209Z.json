@@ -1,0 +1,162 @@
+{
+ "published": "2026-12-16T22:09:12+00:00",
+ "items": [
+  {
+   "id": "36b355add7c6e133",
+   "title": "Adaptive Agents Under Layered Defenses: A Live Empirical Study of Cyber Attacks, Detection, and Investigation",
+   "url": "https://arxiv.org/abs/2612.24947",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-15T17:33:16+00:00",
+   "topics": [
+    "AI research",
+    "Red team",
+    "Blue team"
+   ],
+   "relevance": 9,
+   "summary": "A four-day live exercise with 36 teams attacking segmented networks under layered passive monitoring found that open-weight models did as well as closed frontier models, and that team organisation and human hints mattered more. Five simple host rules caught 94.5% of compromised environments but missed most individual attack steps. Adding two provenance detectors and cross-container links lifted step-level recall to 77.6%, and pruned provenance subgraphs let an LLM reconstruct multi-zone attack paths from production logs.",
+   "takeaway": "Environment-level detection can look strong while individual attacker steps go unseen, so measure detection at the step level. Pruning provenance graphs to the connecting processes makes them tractable for LLM-assisted investigation."
+  },
+  {
+   "id": "9fa87ed272561904",
+   "title": "PairLens: Uncloaking the Secret Representation Space of Linearly Obfuscated LLMs",
+   "url": "https://arxiv.org/abs/2612.24450",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-15T13:19:54+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Vulnerability research"
+   ],
+   "relevance": 9,
+   "summary": "The authors present PairLens, an attack that recovers the secret invertible linear transformation used to obfuscate hidden states in outsourced LLM inference. It needs only a handful of known token correspondences, which can be gathered by running identical inputs through both models, and an active probe called EchoProbe can expand them. Across seven dense and five MoE models, the attack recovered at least 63.2% and up to 97.2% of tokens.",
+   "takeaway": "A shared global linear transform across residual connections means that linear obfuscation leaks its structure from very few known pairs. Obfuscation that is linear in the model's internal space should not be treated as a meaningful privacy control."
+  },
+  {
+   "id": "bfd64c4d425c4cc2",
+   "title": "TraceGym: Failure-Driven Environment Synthesis for Training Terminal Agents",
+   "url": "https://arxiv.org/abs/2612.23755",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-15T05:21:44+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 9,
+   "summary": "TraceGym turns an agent's recurring terminal failures into executable training environments that place the agent back at the moment it chose wrongly. Each environment keeps the original task's objective and verifier, so the existing checker serves as the only reward. Training Qwen3.6-27B this way lifts Terminal-Bench 2.1 success from 48.8% to 56.2%, beating reinforcement learning on the same task pool, with gains that also transfer to an out-of-distribution benchmark and a smaller model.",
+   "takeaway": "Replaying an agent at the exact decision point where it failed, while keeping the verifier unchanged, gives a targeted learning signal that needs no new reward design."
+  },
+  {
+   "id": "3889cd42c7bd57ec",
+   "title": "Vetting What AI Coding Agents Install: Threats, Requirements and a Reference Implementation",
+   "url": "https://arxiv.org/abs/2612.23238",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-14T19:38:23+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Programming"
+   ],
+   "relevance": 9,
+   "summary": "The authors propose item 7.3.4 for the ECMA-434 NLIP standard, covering vetting of third-party components before a coding agent installs them. They build nlip-depsguard, a policy-based guard that checks the full dependency tree against registry and advisory data, with an adapter for Claude Code and LangChain. In 630 runs the guard blocked every risky install a model issued, versus 9 to 12.5% recall for Claude Code auto mode, with 78.5% precision and about 1.3 seconds per uncached check.",
+   "takeaway": "Agent package installs should be gated at the tool boundary by a deterministic policy that checks the whole transitive dependency tree, since model judgement alone misses most risky installs."
+  },
+  {
+   "id": "ed8ed28ed1fc8872",
+   "title": "Understanding External Input Surfaces in Agentic Systems: A Taint-Guided Study of OpenClaw",
+   "url": "https://arxiv.org/abs/2612.23098",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-14T12:12:59+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Vulnerability research"
+   ],
+   "relevance": 9,
+   "summary": "The authors use taint analysis on OpenClaw, a real agentic system, to trace how untrusted external inputs reach semantic sinks that shape model context, runtime state and execution control. They find the system exposes a broader set of external input surfaces than a prompt-centric view suggests, and that these surfaces contribute unevenly during real runs. Protection coverage is also unevenly distributed across risk-relevant paths.",
+   "takeaway": "Agent security should be assessed by tracing concrete source-to-sink data flows in the implementation, since prompt-level reasoning misses many of the paths untrusted input actually takes."
+  },
+  {
+   "id": "a3e0bbdd0ad48e91",
+   "title": "LABScon26 Replay | Cybermaxxing Models: Why Flexing Offensive Muscles Teaches Us How To Defend In The Age Of AI",
+   "url": "https://www.sentinelone.com/labs/labscon26-replay-cybermaxxing-models-why-flexing-offensive-muscles-teaches-us-how-to-defend-in-the-age-of-ai/",
+   "source": "SentinelOne Labs",
+   "kind": "article",
+   "published": "2026-12-16T14:00:00+00:00",
+   "topics": [
+    "Red team",
+    "Blue team",
+    "Defence"
+   ],
+   "relevance": 8,
+   "summary": "A Dreadnode researcher argues that defenders should model realistic AI threats, which are more likely to be cheap, least-capable open-weights models than frontier systems. The team used open-weights models to drive agentic attackers against a simulated Windows Active Directory network and examined what the attacks looked like from the defender side. The talk also covers attacker retraining with reinforcement learning, and pitting attacking and defending agents against each other to generate blue team training data, with the environment released as DreadGOAD.",
+   "takeaway": "Base threat models on the capability of widely available open-weights tools that are good enough to succeed, not on the peak performance shown in vendor benchmarks. Adversarial simulations in which attacker and defender agents score each other can produce scarce detection training data."
+  },
+  {
+   "id": "39cbf1f1454c3e31",
+   "title": "Pickle attacks: how threat actors use AI models and PyInstaller for stealthy code execution",
+   "url": "https://securelist.com/python-pickle-exploitation/122317/",
+   "source": "Securelist",
+   "kind": "article",
+   "published": "2026-12-16T08:00:30+00:00",
+   "topics": [
+    "AI and ML",
+    "Exploits",
+    "Defence"
+   ],
+   "relevance": 8,
+   "summary": "Securelist documents malicious pickle files hidden in AI models on Hugging Face, which run a script as soon as the model is loaded. The payloads open reverse shells that can turn a victim machine into a botnet node or a data-harvesting tool. The article also covers how pickle's stack machine design makes loading untrusted files equivalent to running arbitrary code.",
+   "takeaway": "Loading a pickle file is code execution, so treat model files from untrusted sources as untrusted programs. Prefer data-only formats such as safetensors and scan or sandbox model artefacts before they reach production."
+  },
+  {
+   "id": "984d27a772bdf83b",
+   "title": "AnchorOpt: Structured Runtime Optimization in Agent Harnesses",
+   "url": "https://arxiv.org/abs/2612.25069",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-15T18:36:47+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 8,
+   "summary": "The authors present AnchorOpt, which splits the coupled problem of optimising agent harness runtime controls into local decisions. It locates consequential failures, searches for local controllers under the signals available, and installs accepted controllers sequentially against the evolving incumbent. Experiments on BFCL Agent Memory and AppWorld show gains across several host models and environments, and the method complements prompt optimisation with GEPA.",
+   "takeaway": "Treat agent harness controls such as tool gating and error recovery as explicit, sequentially installed runtime policies scored by downstream task value, rather than tuning them in isolation."
+  },
+  {
+   "id": "fcfd4fc150c747ad",
+   "title": "The Apple Security Update Review for December 2026",
+   "url": "https://www.thezdi.com/blog/2026/12/15/the-apple-security-update-review-for-december-2026",
+   "source": "Zero Day Initiative",
+   "kind": "article",
+   "published": "2026-12-16T17:43:38+00:00",
+   "topics": [
+    "macOS and iOS",
+    "Vulnerability research"
+   ],
+   "relevance": 7,
+   "summary": "The Zero Day Initiative reviews Apple's December 2026 security release, which patched 347 CVEs across iOS, macOS, Safari, Xcode and other products. Only 97 had published scores two days after release. Highlighted issues include a critical OpenSSH flaw scored 9.8 that affects only macOS Golden Gate, a critical CUPS flaw, and a high-severity Model I/O bug where crafted files can lead to code execution across six platforms.",
+   "takeaway": "When a vendor ships without severity scores, prioritise patches by exposure. Network-facing services and file parsers that handle untrusted input deserve the fastest deployment, and scores should be rechecked as NVD catches up."
+  },
+  {
+   "id": "8d286c5d2a39445b",
+   "title": "AI Attack Tools are Making Margin Calls on Tech Debt",
+   "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+   "source": "Krebs on Security",
+   "kind": "article",
+   "published": "2026-12-16T03:00:29+00:00",
+   "topics": [
+    "Red team",
+    "Defence",
+    "Blue team"
+   ],
+   "relevance": 7,
+   "summary": "Krebs reports that ARTEX, an AI-based autonomous penetration testing tool released on GitHub in July 2026, was pulled in October after it was linked to intrusions. Its code was forked into several dozen copycat variants that are now used by attackers. These tools chain together misconfigurations, weak credentials and exposed secrets rather than novel zero-days, and they need little skill to operate, often using LLM providers with weaker guardrails.",
+   "takeaway": "AI-driven intrusions mostly succeed through basic hygiene gaps such as misconfigurations, password reuse and exposed secrets. Reducing those gaps usually does more to blunt automated attacks than chasing exotic vulnerabilities."
+  }
+ ]
+}
