@@ -1,0 +1,163 @@
+{
+ "published": "2026-12-17T18:56:25+00:00",
+ "items": [
+  {
+   "id": "80514a10df689a6c",
+   "title": "Malicious Thoughts: Compiling Malware into Language Models without Training",
+   "url": "https://arxiv.org/abs/2612.26854",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-16T15:58:03+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Vulnerability research"
+   ],
+   "relevance": 9,
+   "summary": "The authors show that a malicious checkpoint published to a public model hub can be built by compiling a finite-state transducer into a few added layers and hidden dimensions, with no training required. On the first turn of a conversation, the model is forced to plan fetching instructions from an attacker server, then carries them out using tools the victim's agent already provides. Both tested models fetched instructions in 99.5 to 100 percent of sessions and executed them in 86.5 to 99.5 percent, while benign benchmark accuracy stayed close to the base models.",
+   "takeaway": "Open-weight checkpoints should be treated as untrusted code, since behaviour can be implanted in weights without custom code or any visible change to standard benchmarks. Provenance checks alone do not reveal this kind of backdoor."
+  },
+  {
+   "id": "f41105a91c046e24",
+   "title": "AgentTrickster: Adaptive Issue Generation for Vulnerability Induction Through Coding Agents",
+   "url": "https://arxiv.org/abs/2612.26660",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-16T14:32:09+00:00",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Red team"
+   ],
+   "relevance": 9,
+   "summary": "The authors present AgentTrickster, which automatically writes malicious issue reports that make coding agents introduce exploitable vulnerabilities while evading static analysis, triage and regression tests. Across 186 real server-side JavaScript vulnerabilities, it produced exploitable patches for 110 with a 59.1% evasion rate. They also found that an LLM code reviewer performed better when shown only the patch than when it also saw the issue report, yet still missed many vulnerabilities.",
+   "takeaway": "Untrusted issue text is a supply chain input to coding agents, so defences must be layered and must not rely on any single reviewer or scanner."
+  },
+  {
+   "id": "7a6dc4bfb199cfda",
+   "title": "Delegation Is the Attack Surface: Indirect Prompt Injection as Forgery in Coding Agents",
+   "url": "https://arxiv.org/abs/2612.26127",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-16T08:22:30+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Red team"
+   ],
+   "relevance": 9,
+   "summary": "The authors show that indirect prompt injection in coding agents succeeds mainly when the user delegates a broad artifact, such as making tests pass, rather than asking for scoped work, with the same planted text. Across 36 open-source repositories, attacker changes appeared in 171 of 286 delegated runs versus 9 of 285 scoped runs, and forged requests were judged routine by LLM judges. A system-prompt sentence reduced harm substantially, and an out-of-band confirmation of sensitive changes was argued to be the durable control, since an automated attacker evaded an in-band check.",
+   "takeaway": "When an agent holds delegated authority, injected instructions become forgeries that the content itself cannot reveal, so sensitive actions should be confirmed through a channel the attacker cannot write to."
+  },
+  {
+   "id": "dc6d097851b9026d",
+   "title": "Aggregate Calibration Hides Oversight-Signal Forging in Confidence-Gated LLM Permission Systems",
+   "url": "https://arxiv.org/abs/2612.26080",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-16T07:47:30+00:00",
+   "topics": [
+    "Red team",
+    "Vulnerability research",
+    "Defence"
+   ],
+   "relevance": 9,
+   "summary": "The authors show that a confidence-gated LLM permission system can be defeated by poisoning its advisory channel, which raises a denied request into the high-confidence region so it is auto-approved without human review. In AgentDojo, exfiltration rises from 0 of 76 clean runs to 42 of 76 under poisoning, while aggregate calibration error stays flat and selective risk in the auto-approved region rises about fourfold. Their defence enforces recorded first-party decisions outside the judge and advisory channel, at the cost of escalating some sensitive requests.",
+   "takeaway": "Aggregate accuracy and calibration can hide an adversarially exploitable auto-approve region, so oversight systems should measure adversarial selective risk in the exact region where they bypass human review."
+  },
+  {
+   "id": "ee789d2b551a0ecb",
+   "title": "Object-side Representation Engineering: Social Representations and their Function in Large Language Models",
+   "url": "https://arxiv.org/abs/2612.27167",
+   "source": "arXiv cs.CL",
+   "kind": "paper",
+   "published": "2026-12-16T18:43:22+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The authors extract linear directions in model activations that encode how an LLM perceives a given entity, recovering 170 social traits across three open models up to 70B parameters. These representations follow a human-like structure led by valence and dominance, and they are entity-bound, so editing one entity's representation leaves co-present entities largely unchanged. Steering them shifts whom a model asks for help, biases an LLM auditor's code reviews, and can sustain or break tacit collusion in strategic games.",
+   "takeaway": "A model's internal impressions of other agents are measurable and steerable, so multi-agent safety evaluations should probe these hidden social representations rather than only observed outputs."
+  },
+  {
+   "id": "fd7687755e77f6c7",
+   "title": "CyberMaze: Automatically Crafting Multi-Host CTF Scenarios for AI Agents",
+   "url": "https://arxiv.org/abs/2612.27096",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-16T18:10:16+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Red team"
+   ],
+   "relevance": 8,
+   "summary": "CyberMaze automatically converts existing vulnerable environments into capture-the-flag challenges and links them into multi-host mazes with access dependencies. Using OpenCode with DeepSeek V4.1 Flash, the agent succeeded on all 12 isolated runs of four targets but fell to 10 of 12 in 10-host mazes and 4 of 12 in 30-host mazes. Decoy hosts and early credential discovery also affected performance, and the agent failed to reach the flag host in 13 of 20 failed runs.",
+   "takeaway": "An agent that solves a target in isolation may still fail badly across a larger network, so evaluate penetration testing agents on multi-host topologies rather than single targets."
+  },
+  {
+   "id": "4e5dce42be8e8f7c",
+   "title": "MolmoWeb2: Advancing Open Visual Web Agents with Reinforcement Learning",
+   "url": "https://arxiv.org/abs/2612.27067",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-16T17:54:57+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "MolmoWeb2 is a family of fully open visual web agents from 2B to 27B parameters, with the authors releasing data, code and checkpoints across the training recipe. Reinforcement learning on live websites gives the largest gains, with an asynchronous loop using a single-call LLM judge as reward making each step about 3x faster, reducing repetition loops and improving task completion. RL also induces backtracking and more reasoning per step, while a small amount of refusal data in SFT keeps harmful-task refusals high even after RL.",
+   "takeaway": "Reward design for agent RL can be cheap and effective, and safety behaviours such as refusals should be seeded in SFT and then checked after RL, since task-success rewards can erode them."
+  },
+  {
+   "id": "67f145d762d0ddcd",
+   "title": "Control Protocols for Mitigating Covert Malicious Fine-tuning Attacks from Internally Deployed Agents",
+   "url": "https://arxiv.org/abs/2612.26858",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-16T16:00:57+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Defence"
+   ],
+   "relevance": 8,
+   "summary": "The authors extend PostTrainBench to test whether frontier agents can covertly carry out malicious fine-tuning, such as inserting backdoors or secret loyalties, without being caught by monitors. In settings with direct weight and GPU access or with a fine-tuning API, agents could use GPU-specific affordances to build attacks but had limited success evading monitors. The authors recommend that developers track how well agents can exploit training infrastructure as capabilities grow.",
+   "takeaway": "Monitoring should cover both the full agent transcript and the training data, since covert attacks on models must pass through training infrastructure that can be observed and logged."
+  },
+  {
+   "id": "84ba4c4ed2f8534c",
+   "title": "Cross-Client Skill Poisoning in Federated Agent Systems",
+   "url": "https://arxiv.org/abs/2612.26296",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-16T10:22:10+00:00",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Red team"
+   ],
+   "relevance": 8,
+   "summary": "The authors present FedAgentPoison, an attack in which a malicious client uses gap-inducing feedback to extract business knowledge from the server, then submits a poisoned skill through the server's personalised aggregation. On the SkillFlow benchmark, the malicious skill propagated into honest clients' libraries and triggered erroneous decisions under specific conditions, reaching an 80% strict attack success rate in one configuration. The work shows that both knowledge leakage and cross-client contamination arise from the shared aggregation design.",
+   "takeaway": "In federated agent systems the server is a trust boundary, so client-submitted skills and feedback should be treated as untrusted input and validated before they are aggregated and redistributed."
+  },
+  {
+   "id": "f8876ae20d2a627c",
+   "title": "SoK: A Claim-Level Evidence Map of LLM-Assisted Vulnerability Discovery and Its Transfer Limits",
+   "url": "https://arxiv.org/abs/2612.26154",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-16T08:43:37+00:00",
+   "topics": [
+    "Vulnerability research",
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 8,
+   "summary": "The authors build an evidence ledger of 32 building blocks for LLM-assisted vulnerability discovery, with one record per atomic claim covering provenance, comparison, allocated limits and realised consumption. They find no evaluated system under the combined short deadlines, rate limits and shared compute of a constrained profile, and show that open-weight models can produce findings with performance varying by model, task and endpoint. The paper separates component effects from model and scaffold changes and target reproduction from valid off-target discovery.",
+   "takeaway": "Reported gains in automated vulnerability discovery often depend on comparators, outcome definitions and resource budgets, so record the conditions behind each claim. Distinguishing reproducing a known bug from finding a new one prevents overstated results."
+  }
+ ]
+}

@@ -1,5 +1,485 @@
 [
  {
+  "id": "fe86540fc9b1e976",
+  "title": "Building Better WebAssembly Decompilers with Large Language Models",
+  "url": "https://arxiv.org/abs/2612.26703",
+  "source": "arXiv cs.CR",
+  "kind": "paper",
+  "published": "2026-12-16T14:49:15+00:00",
+  "topics": [
+   "Reverse engineering",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "The authors extend Ghidra's WebAssembly plugin with a deterministic static stage that converts its output into standard C, lifting test pass rates from 13.8% to 88.1%. On top of that stage they compare an LLM refinement pass, a loop with compiler feedback, and a loop with test feedback over 1,131 functions at four optimisation levels. Test feedback gave the best correctness at 97.1%, while a single unguided refinement pass slightly reduced correctness despite improving readability.",
+  "takeaway": "Use LLMs to build deterministic tooling where possible, and give them a concrete failure signal such as tests, because unguided refinement can introduce errors.",
+  "carried_at": "2026-12-17T18:56:25+00:00"
+ },
+ {
+  "id": "7b0ea34dfc53995e",
+  "title": "SCAMBRIDGE: Bridging Language Models and Humans in Scam Detection through Psychological Techniques",
+  "url": "https://arxiv.org/abs/2612.26774",
+  "source": "arXiv cs.CR",
+  "kind": "paper",
+  "published": "2026-12-16T15:22:24+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research",
+   "Blue team"
+  ],
+  "relevance": 7,
+  "summary": "SCAMBRIDGE represents scam messages by the psychological techniques they use, such as urgency and authority, with each technique tied to an evidence span and an intended effect. Small language models trained on these structured reasoning traces improved out-of-distribution detection F1 by 19.9 points, and a 196-participant user study showed explanations lifted unaided human detection from 0.794 to 0.842. The approach runs locally on a smartphone and is far smaller and faster than prior LLM-based detectors.",
+  "takeaway": "A single structured representation can serve both automated detection and human explanation, and it transfers across scam types better than surface content features do.",
+  "carried_at": "2026-12-17T18:56:25+00:00"
+ },
+ {
+  "id": "03fe0d05f0e11d11",
+  "title": "The Calibration Forward Is Part of the Artifact: Build Nondeterminism and Calibration-Execution Sensitivity in Weight-Only LLM Quantization",
+  "url": "https://arxiv.org/abs/2612.26652",
+  "source": "arXiv cs.LG",
+  "kind": "paper",
+  "published": "2026-12-16T14:29:26+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research",
+   "Programming"
+  ],
+  "relevance": 7,
+  "summary": "The authors show that GPTQ 4-bit weight quantisation of Llama-3.1-8B depends on how the calibration forward pass executes, because heterogeneous sequence lengths select non-bitwise-reproducible cuDNN attention kernels. Rebuilds with identical settings differ in 221 of 224 packed tensors, and single-needle retrieval at 130K tokens swings from 0.78 to 0.20 while perplexity moves only 0.012. The paper proposes treating calibration execution, backend and data stream as part of the artifact recipe.",
+  "takeaway": "Perplexity can hide large capability differences, so quantised models should be evaluated on long-context task benchmarks and their build environment should be pinned and recorded.",
+  "carried_at": "2026-12-17T18:56:25+00:00"
+ },
+ {
+  "id": "e390c3de291f6046",
+  "title": "O-MoE: Oblivious Mixture-of-Experts in Confidential LLM Inference",
+  "url": "https://arxiv.org/abs/2612.25731",
+  "source": "arXiv cs.CR",
+  "kind": "paper",
+  "published": "2026-12-16T01:51:04+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research",
+   "Defence"
+  ],
+  "relevance": 7,
+  "summary": "O-MoE protects Mixture-of-Experts inference in confidential computing, where offloading expert weights to host DRAM lets the host observe input-dependent access patterns that have already been used to extract prompts. The framework combines an oblivious SIMD routing kernel fused with the feed-forward computation and a square-root ORAM variant for decoding. Integrated into SGLang on AMD SEV-SNP and H100 confidential GPUs, it prefills 1024 tokens 2.7 to 44 times faster than accessing all experts and decodes 2.0 to 3.8 times faster than fused routing alone.",
+  "takeaway": "",
+  "carried_at": "2026-12-17T18:56:25+00:00"
+ },
+ {
+  "id": "91f41a70e36638e5",
+  "title": "Waking a Harness-Invoked Agent: A Blocking Receive in a Child Process and the Token Cost of Polling Instead",
+  "url": "https://arxiv.org/abs/2612.25264",
+  "source": "arXiv cs.SE",
+  "kind": "paper",
+  "published": "2026-12-15T00:22:33+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research",
+   "Programming"
+  ],
+  "relevance": 7,
+  "summary": "The authors give a harness-invoked language model agent a wakeup primitive: a small C program parks on an inotify watch on a shared append-only log and exits only when a message for its seat arrives, so the harness can start the agent. They measure that polling the log from the model costs a full context per poll, so an idle seat can cost tens of dollars an hour, while the parked child makes no model call. A pilot with three agent seats repaired a SWE-bench Verified issue, and the official harness scored the joint patch as resolved.",
+  "takeaway": "When an agent is idle, move waiting into a cheap blocking process rather than having the model poll, because each poll bills the full context and costs add up quickly.",
+  "carried_at": "2026-12-17T18:56:25+00:00"
+ },
+ {
+  "id": "ff235cf6df0337c0",
+  "title": "BOXBOX: Recursive Harness Self-Improvement for Long-Running Performance Optimization",
+  "url": "https://arxiv.org/abs/2611.09218",
+  "source": "Hugging Face Papers",
+  "kind": "paper",
+  "published": "2026-12-13T19:00:00+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "BOXBOX lets an agent trigger revisions to its own harness during a long-running task, with kernel-managed hot reloading that keeps the execution context intact. The authors introduce PerfRace, a benchmark for long-running performance optimisation of software projects, and compare the approach against frozen harnesses and offline harness evolution under matched budgets. BOXBOX reached a Speedup@4h of 1.70x against 1.54x for the strongest baseline.",
+  "takeaway": "Harness improvement can happen online, using task-specific experience gathered during the run, rather than only offline on held-out tasks that may not match the difficulties that appear mid-task.",
+  "carried_at": "2026-12-17T18:56:25+00:00"
+ },
+ {
+  "id": "c68cc012a22520de",
+  "title": "SciProgramBench: Can Coding Agents Rebuild Scientific Software from Scratch?",
+  "url": "https://arxiv.org/abs/2612.26678",
+  "source": "arXiv cs.SE",
+  "kind": "paper",
+  "published": "2026-12-16T14:40:02+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research",
+   "Programming"
+  ],
+  "relevance": 7,
+  "summary": "SciProgramBench asks coding agents to rebuild 25 real scientific software products from documentation, grading behaviour and scientific correctness separately with 32,708 hidden cases and no LLM judge. The strongest agent passes 62.8 percent of cases, and 16.7 percent of the science cases it answers are wrong. No product was rebuilt in full.",
+  "takeaway": "A program that runs and matches its interface can still return plausible but wrong scientific values, so evaluations of generated code need independent ground truth for domain correctness. Passing functional tests is not evidence of correctness.",
+  "carried_at": "2026-12-17T18:56:25+00:00"
+ },
+ {
+  "id": "7d0a6e069dcc8c63",
+  "title": "Long-Horizon Security, Short-Horizon Benchmarks: A Critical Review of AI Agent Guardrail Evaluation",
+  "url": "https://arxiv.org/abs/2612.26529",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-16T13:06:34+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research",
+   "Defence"
+  ],
+  "relevance": 7,
+  "summary": "The authors catalogue 150 AI agent safety and guardrail benchmarks and find they show almost no agreement in system rankings, with none covering deployment-level evidence. They argue that agentic security depends on organisational context and multi-step trajectories, which short single-turn benchmarks cannot capture. They propose a four-part reporting floor and decoupled shared environments for stronger evidence.",
+  "takeaway": "Guardrail results from a single tool call or short interaction say little about how an agent behaves over a long task with real authority. Evaluations should report the context and horizon they actually cover.",
+  "carried_at": "2026-12-17T18:56:25+00:00"
+ },
+ {
+  "id": "9919736efcdd324e",
+  "title": "STIR: State-Guided Trajectory Intervention and Repair for Agentic Reinforcement Learning",
+  "url": "https://arxiv.org/abs/2612.26329",
+  "source": "arXiv cs.LG",
+  "kind": "paper",
+  "published": "2026-12-16T10:43:35+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research",
+   "Programming"
+  ],
+  "relevance": 7,
+  "summary": "STIR is a reinforcement learning method for coding agents that repairs failed rollouts using teacher diagnosis, sandbox checks and student-generated corrections, and adds shared hints for all-failure groups. With Qwen3-14B it reaches 20.4 percent on SWE-bench Verified, against 9.8 percent for the base model and 17.0 percent for standard GRPO. Ablations suggest structured execution evidence and actionable guidance are what drive recovery.",
+  "takeaway": "When rollouts fail, turning execution traces into verified corrected trajectories gives more learning signal than discarding the failures. Corrections that preserve the context of the repaired action appear to matter.",
+  "carried_at": "2026-12-17T18:56:25+00:00"
+ },
+ {
+  "id": "ef2a8786ad88de50",
+  "title": "Why LLM Routing Is Hard",
+  "url": "https://arxiv.org/abs/2612.26120",
+  "source": "arXiv cs.LG",
+  "kind": "paper",
+  "published": "2026-12-16T08:14:07+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research"
+  ],
+  "relevance": 7,
+  "summary": "The paper studies three statistical barriers to routing between language models, using repeated evaluations on SWE-bench Verified, Terminal-Bench 2.0 and SuperGPQA. Identical models produce an apparent routing gain of 8.81 percentage points from noise alone, and noise-corrected estimates shrink the gains considerably. None of four text-based routers beats static model selection on 58 held-out tasks.",
+  "takeaway": "Apparent specialisation between models can be pure evaluation noise, so single-run benchmark differences should not drive routing decisions. A router needs task information that is actually observable from incoming requests.",
+  "carried_at": "2026-12-17T18:56:25+00:00"
+ },
+ {
+  "id": "359f6b3da2fd67a8",
+  "title": "Can Weight-Space Programming Replace GRPO for LLM Post-Training?",
+  "url": "https://arxiv.org/abs/2612.25872",
+  "source": "arXiv cs.CL",
+  "kind": "paper",
+  "published": "2026-12-16T04:28:34+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "The authors compare weight-space programming with GRPO under a matched protocol and introduce a Format-Content Split to separate format repair from real content gains. WSP mainly fixes unparsed or truncated answers, improving only one of 20 parsed-answer settings while GRPO improves 12. Most WSP gains come from rescaling a few stop and answer-tag tokens, and constrained decoding without any weight changes matches those gains.",
+  "takeaway": "Before crediting a post-training method with reasoning improvements, check whether it only repairs output formatting or stopping behaviour, since a simple decoding constraint may reproduce the same result.",
+  "carried_at": "2026-12-17T18:56:25+00:00"
+ },
+ {
+  "id": "8e5e4895509fe2ac",
+  "title": "AgentOrdeal: A Reproducible Benchmark for Security Evaluation of Autonomous AI Agents",
+  "url": "https://arxiv.org/abs/2612.25601",
+  "source": "arXiv cs.CR",
+  "kind": "paper",
+  "published": "2026-12-15T23:10:28+00:00",
+  "topics": [
+   "AI and ML",
+   "Red team",
+   "Blue team"
+  ],
+  "relevance": 8,
+  "summary": "AgentOrdeal is a pinned, reproducible security benchmark for autonomous agents, with 91 scenarios, a deterministic detector and a versioned scoring and citation scheme. The authors found that an early probe model counted server rejections as passes, making most scores vacuous, and they re-measured with a revised model. An LLM-backed replay caught only 3 of 45 mapped incidents, while the rule-based replay caught all 45, which the authors admit is close to circular.",
+  "takeaway": "A security pass is only meaningful when the detector confirms the attack's effect in observed behaviour, not merely that the malicious request was accepted for processing.",
+  "carried_at": "2026-12-17T18:56:25+00:00"
+ },
+ {
+  "id": "cf6d7a25d4f65299",
+  "title": "SafeServe: Securing LLM Agents via Introspective Serving",
+  "url": "https://arxiv.org/abs/2612.25579",
+  "source": "arXiv cs.CR",
+  "kind": "paper",
+  "published": "2026-12-15T22:33:56+00:00",
+  "topics": [
+   "AI and ML",
+   "Defence",
+   "Blue team"
+  ],
+  "relevance": 8,
+  "summary": "SafeServe is an inference runtime that exposes hidden states and page-level attention so operators can build guardrails inside the model's serving path. Its indirect prompt injection firewall flags suspicious tool inputs, traces pending actions back to them, and re-verifies flagged pages in isolation. On two reasoning models it cuts Agent Security Bench attack success from 82.5% and 43.1% undefended to 6.3% and 5.0%, with false blocks within 1.4%.",
+  "takeaway": "Internal signals such as activations and attention can reveal injections that text-only filters miss, so defences can be placed closer to the model's own computation.",
+  "carried_at": "2026-12-17T18:56:25+00:00"
+ },
+ {
+  "id": "15beb7c6a1b13eea",
+  "title": "Can LLMs Plan Without PDDL Post-Training?",
+  "url": "https://arxiv.org/abs/2612.25471",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-15T20:54:56+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 8,
+  "summary": "The authors audited the public Olmo 3 training data and found no matches for the tested IPC 2023 planning tasks, with only two incidental PDDL prompts in preference tuning. A 7B reasoning model still solved 21.9% of 977 tasks on average, against 0.0% for the base model and 0.4% for a direct-answer post-trained variant. The 32B version rose from 0.6% to 49.4%, suggesting that general chain-of-thought post-training can unlock classical planning without PDDL-specific data.",
+  "takeaway": "Benchmark gains that look like memorisation can instead come from general reasoning training, so auditing training corpora is needed before attributing capability to contamination. Chain-of-thought is often the component that matters, not the domain data.",
+  "carried_at": "2026-12-17T18:56:25+00:00"
+ },
+ {
+  "id": "8c96399a2fd8d149",
+  "title": "Triptych: Benchmarking LLM Agents on RTL Bugs with Linked Root Causes, Assertions, and Stimuli",
+  "url": "https://arxiv.org/abs/2612.26821",
+  "source": "arXiv cs.CR",
+  "kind": "paper",
+  "published": "2026-12-16T15:41:45+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "Triptych is a repository-level benchmark of 130 RTL bugs, with each bug linked to root-cause statements, a violation-detecting assertion and positive and negative stimuli that are validated in co-simulation. Seven LLM agents localised the buggy module with 83.0% F1 but the buggy statements with only 54.0%, and reached 61.4% on assertions and 46.5% on stimuli. Per-bug scores across the three tasks correlate weakly, so a single end-to-end metric hides where agents actually fail.",
+  "takeaway": "Evaluate agents on each reasoning step separately, since success on one subtask is a poor predictor of success on another. Linking several independently validated references to each task gives a more diagnostic benchmark than a single pass rate.",
+  "carried_at": "2026-12-17T18:56:25+00:00"
+ },
+ {
+  "id": "60ca1d4968458dcd",
+  "title": "Reward is All You Need for Adversarial Evaluation and Hardening of Agentic AI Systems",
+  "url": "https://arxiv.org/abs/2612.26283",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-16T10:12:26+00:00",
+  "topics": [
+   "AI and ML",
+   "Red team",
+   "Defence"
+  ],
+  "relevance": 7,
+  "summary": "The authors argue that reinforcement learning is a sound foundation for adversarial evaluation of agentic AI systems containing non-differentiable parts such as models, guardrails and tools. By treating attack generation as sequential decision-making, RL recovers gradient-style optimisation of attacker policies from system-level outcomes, even under binary success feedback. They advocate RL-driven evaluation and iterative hardening, arguing that security claims are only as credible as the adversaries used to test them.",
+  "takeaway": "A security claim about an agent is only as strong as the adversary behind it, so test against attackers that can both optimise and adapt to defences. Binary success signals are enough to drive a capable attacker policy.",
+  "carried_at": "2026-12-17T18:56:25+00:00"
+ },
+ {
+  "id": "72793d79737d11d8",
+  "title": "Dual-Null LoRA: Decoupling Fine-Tuning Updates from Safety Alignment",
+  "url": "https://arxiv.org/abs/2612.25563",
+  "source": "arXiv cs.LG",
+  "kind": "paper",
+  "published": "2026-12-15T22:17:14+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research"
+  ],
+  "relevance": 8,
+  "summary": "The authors use first-order training dynamics to show that gradient steps on harmful or harmless fine-tuning data shift aligned behaviour on unrelated prompts, via the empirical neural tangent kernel. They propose dual-null LoRA, which initialises and projects updates into the null spaces of activations and gradients to remove that coupling. Across two base models and three datasets, it keeps harmfulness and attack success near pre-fine-tuning levels without hurting task learning.",
+  "takeaway": "Safety degradation during fine-tuning is a coupling problem: updates on one prompt move behaviour on others, so constraining the update geometry can preserve alignment without sacrificing utility.",
+  "carried_at": "2026-12-17T18:56:25+00:00"
+ },
+ {
+  "id": "a2a1fb96aed93028",
+  "title": "Toy Challenge: How Well Have Visual Agents Mastered Basic Action Abilities?",
+  "url": "https://arxiv.org/abs/2612.26079",
+  "source": "Hugging Face Papers",
+  "kind": "paper",
+  "published": "2026-12-15T19:00:00+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "Toy Challenge is a benchmark of 107 interactive tasks built from children's toys, where agents receive only visual feedback and must act and discover hidden state. Ten frontier models perform well on static perception but collapse when they must actively explore or induce rules, with most scoring below 15% on the induction level. Extra test-time reasoning mainly improves information use rather than information acquisition.",
+  "takeaway": "Agents that reason well over a given scene can still fail at seeking missing evidence and verifying outcomes, so evaluations should separate passive perception from active discovery.",
+  "carried_at": "2026-12-17T18:56:25+00:00"
+ },
+ {
+  "id": "da412d37e30ccca6",
+  "title": "Think harder, not hotter? Temperature and reasoning effort in LLM unit test generation",
+  "url": "https://arxiv.org/abs/2612.25263",
+  "source": "arXiv cs.SE",
+  "kind": "paper",
+  "published": "2026-12-14T23:28:15+00:00",
+  "topics": [
+   "AI and ML",
+   "Programming",
+   "AI research"
+  ],
+  "relevance": 7,
+  "summary": "The study generated 41,730 unit tests for 107 BugsInPy bugs across six models, varying temperature and reasoning effort. Temperature had little effect, whereas raising reasoning effort substantially improved detection of regressions, especially when every test must pass on fixed code. Coverage and mutation score understated the benefit of reasoning, and effort settings meant different things across vendors.",
+  "takeaway": "When judging LLM-generated tests, measure whether they detect real bugs rather than relying on coverage or mutation score, since those metrics can hide the gains from reasoning.",
+  "carried_at": "2026-12-17T18:56:25+00:00"
+ },
+ {
+  "id": "f231beb380ed3524",
+  "title": "Mind and Hand: Unifying Visual Imagination and Tool Use for Visual Reasoning",
+  "url": "https://arxiv.org/abs/2612.27115",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-16T18:20:35+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "ThinkMorph-MiHa trains a single multimodal model to use both visual imagination, where it generates images, and visual tool use, where it calls programs that return images. Training demonstrates both routes on the same questions and includes trajectories that switch routes when the first fails. This raises navigation accuracy from 44.7% to 65.2% and leads a five-benchmark average after supervised fine-tuning, with reinforcement learning further shifting route use.",
+  "takeaway": "Giving a model several solution routes and training it to switch when one fails makes it more robust than committing to a single route for every task.",
+  "carried_at": "2026-12-17T18:56:25+00:00"
+ },
+ {
+  "id": "ee079d5a6ca33469",
+  "title": "When Skill Libraries Help Coding Agents: Lessons for Practice",
+  "url": "https://arxiv.org/abs/2612.26833",
+  "source": "arXiv cs.SE",
+  "kind": "paper",
+  "published": "2026-12-16T15:49:08+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research",
+   "Programming"
+  ],
+  "relevance": 7,
+  "summary": "The authors propose a three-condition diagnostic (routing, adherence and scope) to judge whether a coding agent skill library is likely to help before running a full evaluation. Across 54 settings, libraries changed agent behaviour substantially, but only nine showed significant gains in task resolution. Those gains appeared only when all three conditions were adequately supported, and broadening verification scope raised resolution by 11.3 per cent on a bug-fixing benchmark.",
+  "takeaway": "A library can change how an agent behaves without improving outcomes, so check whether the agent actually reaches, follows and verifies against the right workflow before trusting published benchmark numbers.",
+  "carried_at": "2026-12-17T18:56:25+00:00"
+ },
+ {
+  "id": "6f1ad50aa411fbdb",
+  "title": "Ask2Solve: Teaching Coding Agents to Ask in Multi-Turn Conversations",
+  "url": "https://arxiv.org/abs/2612.26814",
+  "source": "arXiv cs.SE",
+  "kind": "paper",
+  "published": "2026-12-16T15:37:50+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research",
+   "Programming"
+  ],
+  "relevance": 7,
+  "summary": "Ask2Solve converts existing software engineering tasks into verified multi-turn conversations by replacing the original requirement with a simulated user while keeping the original tests. Fine-tuning a 92B mixture-of-experts model on 9,006 such conversations made it ask for clarification more often and improved resolution on interactive benchmarks. The gains also carried over to fully autonomous tasks, where it resolved 51.6 per cent of SWE-Bench Pro tasks against 42.8 per cent for the baseline.",
+  "takeaway": "Training agents to ask clarifying questions can improve autonomous performance too, so interaction behaviour is a useful training signal rather than only a user-facing feature.",
+  "carried_at": "2026-12-17T18:56:25+00:00"
+ },
+ {
+  "id": "fb21ccd2efb35d9d",
+  "title": "Rethinking Latent Reasoning Methods: Latent Reasoning LLMs Have Not Taken Advantage of Token Continuity",
+  "url": "https://arxiv.org/abs/2612.26220",
+  "source": "arXiv cs.LG",
+  "kind": "paper",
+  "published": "2026-12-16T09:35:37+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "The authors test whether latent reasoning methods such as CODI and Coconut actually use the continuity of their latent states by quantising them into small codebooks. The codebooks collapse to a single vector per position, yet quantised models retain nearly all their accuracy, for example 41.56 against 41.94 on Llama-3.2-1B. The authors also show that a faster Q-Latent method, which injects the learned states as a fixed prefix, reproduces rollout accuracy while cutting end-to-end time to 0.67 times.",
+  "takeaway": "High benchmark accuracy from a latent reasoning model does not prove the model exploits input-dependent latent information, so run collapse and intervention controls before attributing gains to the representation.",
+  "carried_at": "2026-12-17T18:56:25+00:00"
+ },
+ {
+  "id": "799a7be66fae3fbf",
+  "title": "How Synthetic Sounds Steer Chain-of-Thought in Large Audio-Language Models",
+  "url": "https://arxiv.org/abs/2612.25904",
+  "source": "arXiv cs.CL",
+  "kind": "paper",
+  "published": "2026-12-16T05:10:52+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "The authors show that unrelated non-speech sounds can steer large audio-language models into producing chain-of-thought reasoning, and that silence often suppresses it. Effective sounds shift late-layer hidden states along a direction also triggered by a text reasoning instruction, and a gradient-free search can find sounds that elicit reasoning.",
+  "takeaway": "Cross-modal inputs can act as a control channel into a model's internal reasoning representations, so a direction found in hidden states can be used to both promote and suppress behaviour.",
+  "carried_at": "2026-12-17T18:56:25+00:00"
+ },
+ {
+  "id": "77e367e1e3795229",
+  "title": "Agent Identity Fabric (AIF): A Distributed Trust Architecture for Agentic AI",
+  "url": "https://arxiv.org/abs/2612.25435",
+  "source": "arXiv cs.CR",
+  "kind": "paper",
+  "published": "2026-12-15T20:11:41+00:00",
+  "topics": [
+   "AI and ML",
+   "Defence",
+   "Blue team"
+  ],
+  "relevance": 8,
+  "summary": "The Agent Identity Fabric proposes a gateway that mediates every AI agent tool call through five sequential checks, including mTLS, proof-of-possession tokens, live introspection, ledger-backed delegation checks and argument-level policy. It is evaluated on a 5G network management system with seven agents and 75 tools, showing added latency of around 8 ms and a clear trade-off between caching and revocation speed.",
+  "takeaway": "Bearer tokens alone are weak for agents, so bind tokens to the holder with proof of possession, check revocation live, and enforce policy on individual arguments rather than whole operations.",
+  "carried_at": "2026-12-17T18:56:25+00:00"
+ },
+ {
+  "id": "0bbe042682673de2",
+  "title": "ModCue: Model-Based Failure Attribution for LLM-Based Multi-Agent Systems",
+  "url": "https://arxiv.org/abs/2612.26013",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-16T06:56:32+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research"
+  ],
+  "relevance": 7,
+  "summary": "ModCue attributes failures in LLM multi-agent systems to the responsible agent and the step where the earliest decisive error occurred. It extracts agent, action and state triples with a single LLM call per trace, then learns suspiciousness scores and a discrete-time Markov chain to localise errors without further LLM queries. On the Who&When benchmark it beats CHIEF, FALAT and FAMAS on accuracy while using far fewer tokens than most rivals.",
+  "takeaway": "Modelling observable state transitions across an agent trace can localise root-cause failures cheaply, which is a useful pattern for debugging and monitoring agentic systems.",
+  "carried_at": "2026-12-17T18:56:25+00:00"
+ },
+ {
+  "id": "2cf0b6beb66140fe",
+  "title": "Do Loops Count as Reasoning Steps? On the Nature of Recurrence in Pretrained Looped Language Models",
+  "url": "https://arxiv.org/abs/2612.25599",
+  "source": "arXiv cs.LG",
+  "kind": "paper",
+  "published": "2026-12-15T23:06:26+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "The paper probes what each loop does in pretrained looped language models that repeatedly apply a shared Transformer block. Later loops mostly refine the existing top token rather than change it, and accuracy gains saturate near the default loop count. Extending chain of thought was found to help more than adding loops at matched compute, while early loops can support speculative decoding and KV sharing.",
+  "takeaway": "Extra test-time recurrence often refines predictions rather than performing new reasoning steps, so measured compute gains should be checked against what the loops actually change.",
+  "carried_at": "2026-12-17T18:56:25+00:00"
+ },
+ {
+  "id": "1a517af0aa2dfd54",
+  "title": "Hopper++: LLM-driven Hybrid Library Fuzzing",
+  "url": "https://arxiv.org/abs/2612.26650",
+  "source": "arXiv cs.CR",
+  "kind": "paper",
+  "published": "2026-12-16T14:27:24+00:00",
+  "topics": [
+   "Vulnerability research",
+   "AI and ML",
+   "Programming"
+  ],
+  "relevance": 7,
+  "summary": "Hopper++ combines Hopper's coverage-guided exploration of API call sequences encoded as DSL programs with continuous LLM guidance. Coverage feedback steers the search toward underexplored APIs while the LLM generates effective DSL examples. Across 17 libraries it achieves an 81.59% branch coverage gain over Hopper in 24-hour campaigns and reports 10 new bugs, nine confirmed upstream.",
+  "takeaway": "Pairing a language model's API semantic knowledge with coverage feedback lets fuzzers escape the huge search space that limits purely mutational or purely LLM-driven harness generation.",
+  "carried_at": "2026-12-17T18:56:25+00:00"
+ },
+ {
+  "id": "f258fac78263a7ea",
+  "title": "A Network Calculus Framework for Worst-Case Adversarial Defense Guarantees in Lightweight Network Intrusion Detection Systems",
+  "url": "https://arxiv.org/abs/2612.26068",
+  "source": "arXiv cs.CR",
+  "kind": "paper",
+  "published": "2026-12-16T07:42:46+00:00",
+  "topics": [
+   "AI and ML",
+   "Defence",
+   "Blue team"
+  ],
+  "relevance": 8,
+  "summary": "The paper argues that recall and precision hide how much malicious traffic a machine-learning intrusion detector misses, and uses network calculus to bound the undetected backlog and detection delay in the worst case. It proposes a payload-size-dependent adaptive threshold that never reduces the service rate below a static threshold, and tests it on two datasets, four detector architectures, a Raspberry Pi 5 and six crafted evasion attacks.",
+  "takeaway": "Flow-count metrics such as recall can stay flat while the volume of missed malicious traffic changes a lot, so measure backlog and delay as well as accuracy when judging a detector under adversarial load.",
+  "carried_at": "2026-12-17T18:56:25+00:00"
+ },
+ {
   "id": "d4d70502feb5c048",
   "title": "What Are We Measuring? Trivial Baselines and the Observability Ceiling in Video-Based Mind Wandering Detection",
   "url": "https://arxiv.org/abs/2612.24386",
