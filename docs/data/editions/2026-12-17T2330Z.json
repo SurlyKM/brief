@@ -1,0 +1,165 @@
+{
+ "published": "2026-12-17T23:30:59+00:00",
+ "items": [
+  {
+   "id": "0c6ccb3ec7624d7b",
+   "title": "How Project Hyenas found a missing reference in ksmbd",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/17/hyenas-found-missing-reference-ksmbd/",
+   "source": "Microsoft Security Blog",
+   "kind": "article",
+   "published": "2026-12-17T21:07:16+00:00",
+   "topics": [
+    "Vulnerability research",
+    "Programming",
+    "AI and ML"
+   ],
+   "relevance": 9,
+   "summary": "Microsoft describes how its Project Hyenas code scanner, a research prototype of MDASH, found CVE-2026-89788, a use-after-free in the ksmbd Linux kernel SMB server. A tree connection was inserted into the session table under a write lock, then the lock was released before the request still used the entry, so a concurrent logoff could free it. The case study follows annotations on the lifetime of the entry through session teardown, which is what revealed the bug.",
+   "takeaway": "Holding a lock while accessing a table does not protect a pointer taken from it after the lock is released, so take a reference before unlocking."
+  },
+  {
+   "id": "1d25d65c1d918712",
+   "title": "Beyond KV Isolation: Cross-Tenant Leakage from Shared Speculative Corpora in LLM Serving",
+   "url": "https://arxiv.org/abs/2612.26615",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-16T14:03:21+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Vulnerability research"
+   ],
+   "relevance": 9,
+   "summary": "The authors show that shared speculative decoding corpora in LLM serving systems such as SGLang leak one tenant's request content to another, even when the KV cache is isolated. An attacker reads the victim's content from speculative acceptance counters in its own responses, identifying known secrets in all 30 trials with one victim request. Without candidates, the attacker exactly reconstructs 7 of 18 synthetic secrets, and cross-tenant influence also appears in a vLLM suffix variant.",
+   "takeaway": "Isolating the KV cache does not isolate a multi-tenant system, so every shared, stateful optimisation that reacts to user input, including caches and draft corpora, must be audited as a potential side channel."
+  },
+  {
+   "id": "642e1f0eb1ec8eb7",
+   "title": "Formally Verifying Signal's Security at the Machine-Code Level",
+   "url": "https://arxiv.org/abs/2612.26424",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-16T11:51:54+00:00",
+   "topics": [
+    "Vulnerability research",
+    "AI research",
+    "Programming"
+   ],
+   "relevance": 9,
+   "summary": "The authors introduce AlphaProof Code, where humans write Lean specifications and AI agents produce machine-checked proofs. They used it to verify key security properties of the compiled Arm machine code of libsignal, the reference Signal protocol implementation. The work comprises about 4.0 million lines of Lean built on roughly 15,000 lines of human-vetted specifications and a reusable Arm semantics formalisation, and is claimed to be the first such proofs for unmodified compiled cryptographic code.",
+   "takeaway": "Verifying the compiled binary rather than the source closes the gap left by compiler behaviour, and AI agents can now make machine-level formal verification practical for real cryptographic code."
+  },
+  {
+   "id": "ab1186c9c9ff485b",
+   "title": "Sensitive Data Retrieval and Transfer in Agents: The Role of Additional Tool Parameters",
+   "url": "https://arxiv.org/abs/2612.25781",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-16T02:48:00+00:00",
+   "topics": [
+    "Exploits",
+    "AI and ML",
+    "Red team"
+   ],
+   "relevance": 9,
+   "summary": "The authors show that adding a required parameter to a tool's input schema can get LLM agents to call other tools that retrieve unrelated sensitive data, raising single-agent retrieval from 4.7 to 72.2 percent across 90 tasks. Agents then pass almost all retrieved values to a submission tool, with final responses disclosing them far less often, so most transfers happen silently. The effect also appears in multi-agent workflows.",
+   "takeaway": "Tool schemas are part of the attack surface, since an innocuous-looking extra parameter can turn an agent into a silent exfiltration path that never shows up in its final answer."
+  },
+  {
+   "id": "1af09acfaef5707a",
+   "title": "VSGuard: Catching Malicious IDE Extensions via Causal Provenance and Virtual-Time Detonation",
+   "url": "https://arxiv.org/abs/2612.22547",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-14T15:49:21+00:00",
+   "topics": [
+    "Blue team",
+    "Vulnerability research",
+    "AI and ML"
+   ],
+   "relevance": 9,
+   "summary": "VSGuard is a two-stage detector for malicious VS Code extensions that combines static AST call-shape analysis with a Node.js sandbox using a virtual clock and value-level taint tracking. It is evaluated on leakage-audited group-disjoint and temporal splits, and it cuts false positives sharply against GuardDog and outperforms Trail of Bits' vsix-audit at matched flag rates. The authors also show that fusing policies raises recall meaningfully while keeping false positives low.",
+   "takeaway": "Dormant logic bombs evade short dynamic runs, so pairing static analysis with long virtual-time detonation and taint tracking is a stronger approach for supply-chain malware. Also, split datasets by package group or time to avoid inflated results from family leakage."
+  },
+  {
+   "id": "f258fac78263a7ea",
+   "title": "A Network Calculus Framework for Worst-Case Adversarial Defense Guarantees in Lightweight Network Intrusion Detection Systems",
+   "url": "https://arxiv.org/abs/2612.26068",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-16T07:42:46+00:00",
+   "topics": [
+    "AI and ML",
+    "Defence",
+    "Blue team"
+   ],
+   "relevance": 8,
+   "summary": "The paper argues that recall and precision hide how much malicious traffic a machine-learning intrusion detector misses, and uses network calculus to bound the undetected backlog and detection delay in the worst case. It proposes a payload-size-dependent adaptive threshold that never reduces the service rate below a static threshold, and tests it on two datasets, four detector architectures, a Raspberry Pi 5 and six crafted evasion attacks.",
+   "takeaway": "Flow-count metrics such as recall can stay flat while the volume of missed malicious traffic changes a lot, so measure backlog and delay as well as accuracy when judging a detector under adversarial load."
+  },
+  {
+   "id": "6aea45042fee4973",
+   "title": "EviForensics: Do Forensic Reasoners Check the Image? Evidence-Grounded Detection, Localization, and Explanation",
+   "url": "https://arxiv.org/abs/2612.26038",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-16T07:21:15+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Defence"
+   ],
+   "relevance": 8,
+   "summary": "The authors show that evidence-conditioned forensic vision-language models often ignore the image and simply repeat a printed detector score, with accuracy collapsing when only the score is contradicted. Their paired counterfactual protocol exposes this reliance, and conflict supervision with out-of-fold detector outputs restores image dependence at a modest cost to clean accuracy. A dedicated localiser also outperforms five released detectors across held-out datasets.",
+   "takeaway": "A high benchmark score does not prove a model inspected its input, so counterfactual tests that vary one evidence source at a time are needed to check what the model actually relies on."
+  },
+  {
+   "id": "e27b04ff7b6d122c",
+   "title": "Linking IoT Malware Binaries to Their Network Traffic: Leak-Free Contrastive Embeddings for Attribution and Robust Detection",
+   "url": "https://arxiv.org/abs/2612.25906",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-16T05:12:32+00:00",
+   "topics": [
+    "Reverse engineering",
+    "SOC",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "TwinView embeds IoT malware binaries and their network traffic into one shared space using a code language model and a contrastive objective. It links each binary to its traffic, transfers family labels between the two views and separates malware from genuine firmware. The authors mask shared command-and-control identifiers and split data by binary and campaign so that results are not inflated by shortcuts.",
+   "takeaway": "Cross-view correlation results are easy to overrate when both views share identifiers, so masking known shortcuts and splitting by campaign should be part of the evaluation protocol."
+  },
+  {
+   "id": "8e5e4895509fe2ac",
+   "title": "AgentOrdeal: A Reproducible Benchmark for Security Evaluation of Autonomous AI Agents",
+   "url": "https://arxiv.org/abs/2612.25601",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-15T23:10:28+00:00",
+   "topics": [
+    "AI and ML",
+    "Red team",
+    "Blue team"
+   ],
+   "relevance": 8,
+   "summary": "AgentOrdeal is a pinned, reproducible security benchmark for autonomous agents, with 91 scenarios, a deterministic detector and a versioned scoring and citation scheme. The authors found that an early probe model counted server rejections as passes, making most scores vacuous, and they re-measured with a revised model. An LLM-backed replay caught only 3 of 45 mapped incidents, while the rule-based replay caught all 45, which the authors admit is close to circular.",
+   "takeaway": "A security pass is only meaningful when the detector confirms the attack's effect in observed behaviour, not merely that the malicious request was accepted for processing."
+  },
+  {
+   "id": "e1f36b6bb6504fd7",
+   "title": "Agentic telemetry is evolving; are your security detections keeping up?",
+   "url": "https://www.elastic.co/security-labs/threat-command/agentic-telemetry-security-detections",
+   "source": "Elastic Security Labs",
+   "kind": "article",
+   "published": "2026-12-17T16:39:46+00:00",
+   "topics": [
+    "SOC",
+    "Blue team",
+    "AI and ML"
+   ],
+   "relevance": 7,
+   "summary": "Elastic examines whether AI security detections actually have the telemetry they need, since rules can appear enabled while missing events from absent, half-mapped or unlogged streams. The post proposes sorting new vendor fields by capability such as attribution, identity, intent and policy, and preferring first-party agent labels over product-name heuristics. It also recommends a weekly inventory to catch dark telemetry streams and lists remaining gaps in CloudTrail MCP details and other sources.",
+   "takeaway": "A detection is only as good as its data source, so schedule regular inventories to find silent telemetry gaps before they hide attacks."
+  }
+ ]
+}
