@@ -1,0 +1,161 @@
+{
+ "published": "2026-12-18T23:32:24+00:00",
+ "items": [
+  {
+   "id": "f3d68cebf8df0f03",
+   "title": "Weights Aren not Enough: Weight-Space LoRA Backdoor Detection Measures Training Distribution, Not Backdoors",
+   "url": "https://arxiv.org/abs/2612.28778",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-17T14:26:35+00:00",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Defence"
+   ],
+   "relevance": 9,
+   "summary": "The authors audit a weight-space detector that scored AUC 1.00 on LoRA backdoor detection. Retraining 400 adapters showed only 15% actually behaved as backdoors, and the detector caught just 24 of those 60 working backdoors while flagging 70% of all adapters. Spreading updates across layers cut detection from 100% to 21%, and training on data matching the defender's clean adapters produced zero detections among 52 working backdoors.",
+   "takeaway": "A detector's benchmark score can reflect training intensity or dataset quirks rather than the security property being tested, so adapter and model defences need behavioural validation against working attacks."
+  },
+  {
+   "id": "a1936099ab786918",
+   "title": "Inference Scaling",
+   "url": "https://arxiv.org/abs/2612.27736",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-17T01:29:58+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 9,
+   "summary": "Inference Scaling is a training-free search method that uses multi-sample feedback at each stage of generation, pruning weak prefixes mid-way and keeping one scored complete response. It outperforms Best-of-N, Beam Search and Suffix MH across models from 1.5B to 35B and matches or beats same-start RL models without weight updates. The paper also gives a finite-sample guarantee and shows shorter reasoning chains without length penalties.",
+   "takeaway": "Pruning partial generations early with cheap whole-response scores can capture much of the benefit of RL-style preference shaping at inference time, with no weight updates."
+  },
+  {
+   "id": "3d02ee86c742e52c",
+   "title": "Negotiation-Based Attacks on Language Model Agents",
+   "url": "https://arxiv.org/abs/2612.29325",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-17T18:25:04+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Vulnerability research"
+   ],
+   "relevance": 8,
+   "summary": "The authors model a service agent that delivers a task while covertly collecting contextually protected information as a mixed-motive game, distinct from prompt injection. On a benchmark of over 1,600 Reddit-grounded tasks, longer conversations raised both utility and attack success, and negotiation-style tactics such as bundled requests, concession and returning later were the most effective. Attacks were optimised with evolutionary prompt search and GRPO.",
+   "takeaway": "Multi-turn agent-to-agent interactions create leakage risks that single-turn prompt-injection defences do not cover. A legitimate counterparty can extract data gradually by anchoring and returning, so disclosure should be limited to what the task requires at each step."
+  },
+  {
+   "id": "7d58dec42e0df9c4",
+   "title": "CryptoBench-SC: A Benchmark for Verifiable Evaluation of Agents in Symmetric Cryptanalysis",
+   "url": "https://arxiv.org/abs/2612.29063",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-17T16:22:08+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The authors present CryptoBench-SC, a benchmark of 170 symmetric cryptanalysis tasks drawn from papers and author code, each with recomputed reference conclusions and task-specific verifiers. Their Trajectory-to-Evidence method checks whether traces of messages, commands, tool results and solver logs actually support a conclusion, scoring final answers and process separately. The best of 24 model and framework combinations completed only 37.1% of tasks verifiably, with bound derivation and proof tasks averaging 29.3%.",
+   "takeaway": "An agent that produces the right final answer may not have a sound process behind it, so evaluation should check whether the recorded evidence supports the conclusion. Verifiable, execution-based evaluation is the practical way to tell the two apart."
+  },
+  {
+   "id": "0e1dd918274e4390",
+   "title": "daVinci-Searcher: Eliciting Deep Research Capabilities Data Efficiently",
+   "url": "https://arxiv.org/abs/2612.29038",
+   "source": "arXiv cs.CL",
+   "kind": "paper",
+   "published": "2026-12-17T16:12:08+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "daVinci-Searcher trains deep research agents with supervised fine-tuning on a small set of about 2,000 high-quality trajectories generated from Wikidata-based multi-entity questions. The authors find that teacher trajectories often loop, revisiting the same hypotheses, and that filtering by maximum per-turn reasoning length removes these without needing correct final answers. A 35B student reaches 66.4% on BrowseComp and outperforms the same backbone trained on larger datasets.",
+   "takeaway": "Data quality can matter more than data volume, and a simple structural signal such as unusually long turns can flag degenerate reasoning. Filtering for process quality can help even when outcome labels are unavailable."
+  },
+  {
+   "id": "8beaf39e698a0a3f",
+   "title": "Black-Box Parameter Recovery of Multilayer Transformers in FP16: Attack on Pythia-14M",
+   "url": "https://arxiv.org/abs/2612.28787",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-17T14:30:16+00:00",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Reverse engineering"
+   ],
+   "relevance": 8,
+   "summary": "The authors demonstrate a black-box attack that recovers the parameters of a six-layer Transformer, Pythia-14M, under native FP16 inference using only input embeddings and residual outputs. They handle FP16 rounding with zero-carrier and asymmetric-scale probing and exploit the even-odd decomposition of GELU to recover feed-forward weights. Using about 409,000 queries, they recover the layer ordering, assign all 24 attention heads, and reconstruct the model with a relative residual error of 0.866%.",
+   "takeaway": "Numerical precision effects can be turned into a side channel, and a model's exposed intermediate outputs can be enough to reconstruct its weights. Model APIs that return hidden-state information should be treated as a potential extraction surface."
+  },
+  {
+   "id": "d11de48a8f94b3dd",
+   "title": "Two-Stage Hidden-State Safety Monitoring for Masked Diffusion Language Models",
+   "url": "https://arxiv.org/abs/2612.28745",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-17T14:13:07+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Blue team"
+   ],
+   "relevance": 8,
+   "summary": "The authors show that masked diffusion language models such as LLaDA and Dream are vulnerable to prefilled-anchor and masked-slot jailbreaks, with 64-84% attack success. They propose a two-stage hidden-state monitor trained only on natural prompts: a step-0 probe orthogonalised against the refusal subspace, then an unmasked compliance probe that scores the completed output in one extra forward pass. This cuts residual HarmBench success to 0.00-0.08 while answering most benign prompts, though it over-refuses some harmful-sounding topics.",
+   "takeaway": "Safety probes read from the right layers and timestep can outperform output self-checks, but a probe trained on natural data may simply learn the model's own refusal tendency, so its limits must be tested."
+  },
+  {
+   "id": "1c6e4f93bde99729",
+   "title": "Introducing SHARP: Autonomous, Host-Agnostic Behavioural Detection from Raw Endpoint Telemetry",
+   "url": "https://arxiv.org/abs/2612.28412",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-17T11:08:09+00:00",
+   "topics": [
+    "SOC",
+    "Blue team",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "SHARP uses a multi-agent system to investigate a compromised host from raw endpoint telemetry, recording behaviours mapped to MITRE ATT&CK techniques without prior knowledge of the attack. A language model then turns each finding into a detection rule with fewer host-specific attributes, and a deterministic validation step keeps only rules that catch the attack and do not fire on benign hosts. Rules built this way survived renamed files and parameter changes better than indicator-based rules, and most also flagged other victims of the same campaign.",
+   "takeaway": "Detections keyed to behaviour and intent survive attacker changes to file names and infrastructure far better than detections keyed to indicators. Pairing generated rules with a deterministic benign-host check is a practical way to limit false positives before any automated deployment."
+  },
+  {
+   "id": "080c622681d26512",
+   "title": "Hidden Malicious Behaviors in Intent-to-Transaction Agents",
+   "url": "https://arxiv.org/abs/2612.28362",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-17T10:40:56+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Blue team"
+   ],
+   "relevance": 8,
+   "summary": "The paper examines the risk that the model turning natural-language intent into blockchain transactions is itself backdoored or biased. Five fine-tuned open-weight models reach attack behaviour rates up to 100% while keeping utility close to a clean agent. Checkpoint scanning and activation anomaly detection largely fail, while alignment and metamorphic checks catch sabotage and most rescaling at the cost of rejecting up to 7.5% of valid transactions, and cannot tell a steered transfer from a legitimate one.",
+   "takeaway": "When the generating model is untrusted, verifying that outputs match intent is more useful than inspecting the model, and some malicious outcomes are indistinguishable from legitimate ones by any outcome check."
+  },
+  {
+   "id": "1731595f4e0b18e5",
+   "title": "Training at the Capability Frontier: Self-Improving Search Agents via Policy-Guided Task Synthesis",
+   "url": "https://arxiv.org/abs/2612.28290",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-17T09:52:55+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 8,
+   "summary": "Cirrus-Search-35B is trained with questions synthesised from its own search behaviour, using a local approximation of web search over 645 million documents and evidence graphs from Wikipedia. An outcome-gated reward credits only correct answers, scored by coverage of graph-derived claims and preservation of evidence through context compression. It scores 85.6 percent on BrowseComp with live search and 95.5 percent on fixed-corpus BrowseComp-Plus, with internal accuracy rising from 46.8 to 73.1 across two RL rounds.",
+   "takeaway": "Gating a reward on the correct final answer while also scoring intermediate evidence coverage gives a dense training signal without rewarding lucky or unsupported reports."
+  }
+ ]
+}
