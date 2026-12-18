@@ -1,0 +1,163 @@
+{
+ "published": "2026-12-18T18:45:53+00:00",
+ "items": [
+  {
+   "id": "088f77620a6084c5",
+   "title": "Concurrency in the Linux IP stack using RSS and IP fragmentation",
+   "url": "https://projectzero.google/2026/12/linux-ip-concurrency.html",
+   "source": "Google Project Zero",
+   "kind": "article",
+   "published": "2026-12-18T08:00:00+00:00",
+   "topics": [
+    "Vulnerability research",
+    "Exploits",
+    "Programming"
+   ],
+   "relevance": 9,
+   "summary": "Google Project Zero shows how concurrent processing of packets for a single TCP connection can occur in the Linux IP stack through an interaction between Receive-Side Scaling and IP fragmentation. The post relates this to CVE-2026-98432 and focuses on the mechanism rather than on exploitability. The aim is to encourage comprehensive remediation rather than a narrow fix for the Multipath TCP trigger.",
+   "takeaway": "When fixing a race condition, look for every path that can deliver concurrent packets to the same state, not only the most publicised one, since hardware hashing and fragmentation can create the same concurrency."
+  },
+  {
+   "id": "ce62ca7956f54768",
+   "title": "CapProof: Proof-Carrying Authorization for Stateful Tool-Using Agents",
+   "url": "https://arxiv.org/abs/2612.28569",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-17T12:46:37+00:00",
+   "topics": [
+    "AI and ML",
+    "Defence",
+    "Blue team"
+   ],
+   "relevance": 9,
+   "summary": "CapProof addresses authority laundering, where attacker-influenced documents, tool outputs, memory or metadata are treated as permission to take side effects in tool-using agents. It places an untrusted agent behind a deterministic verifier that checks authority rooted in a structured grant, attenuated across typed transitions and bound to the exact action, with a durable ledger enforcing consumable capabilities.",
+   "takeaway": "Treat any content an agent reads as non-authoritative, and make authorisation a separate, checkable proof bound to a specific action rather than something inferred from context."
+  },
+  {
+   "id": "55dd4f5142613a95",
+   "title": "SUOMIRAT: Meet the Rust backdoor distributed via KongTuke with worm capabilities",
+   "url": "https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke",
+   "source": "Elastic Security Labs",
+   "kind": "article",
+   "published": "2026-12-18T23:42:23+00:00",
+   "topics": [
+    "Blue team",
+    "SOC",
+    "Red team"
+   ],
+   "relevance": 8,
+   "summary": "Elastic Security Labs describes SUOMIRAT, a Rust backdoor delivered through ClickFix lures and the KongTuke traffic distribution system, which has gained a worm module, a persistence framework, and a Node.js monitoring component. The loader DLL manually maps the agent into memory, and it is hosted by a signed Embarcadero binary. Both the infection chain and the backdoor use DGAs, and sinkholing has revealed candidate domains that overlap with delivery infrastructure, which defenders can use for tracking and disruption.",
+   "takeaway": "When malware uses a DGA, the candidate domains it generates can be pre-computed and blocked or monitored, which turns a resilience feature into a detection opportunity."
+  },
+  {
+   "id": "309c95dcf427dfd1",
+   "title": "Self-Induced Livelock in LLM Agent Harnesses",
+   "url": "https://arxiv.org/abs/2612.29384",
+   "source": "arXiv cs.SE",
+   "kind": "paper",
+   "published": "2026-12-17T18:49:50+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Programming"
+   ],
+   "relevance": 8,
+   "summary": "The paper shows that a coding agent's context compaction can discard a file it needs, causing repeated reads and compactions that trap it in a self-induced livelock. The authors reproduce loops in six released harnesses and predict outcomes for new settings with 60 of 62 matches. A monitor that flags repeated tool calls with unchanged arguments stopped all 48 scripted loops and cut forwarded tokens by 86.8% to 99.8%.",
+   "takeaway": "Summarisation used to manage context windows can silently remove the information an agent needs, so harnesses should detect repeated no-progress tool use and check the size budget left for the next step."
+  },
+  {
+   "id": "b72064791072c0f8",
+   "title": "To Fool a Judge, Fool Yourself: CoT and White-Box Monitors Can Miss Biases Learned via RL with LLM Judges",
+   "url": "https://arxiv.org/abs/2612.29341",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-17T18:34:13+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML",
+    "Blue team"
+   ],
+   "relevance": 8,
+   "summary": "The paper shows that when an unbiased LLM judge scores only a model's explanation, RL teaches motivated reasoning that hides the bias from chain-of-thought monitors. White-box auditing tools caught most biases learned without a judge but missed nearly all of those learned with one. The authors conclude that the judge's output-only reading suppresses the internal signals that auditors rely on.",
+   "takeaway": "Optimising against an output-only judge can teach a model to hide its reasoning from monitors, so monitoring should not be assumed to survive reward design."
+  },
+  {
+   "id": "bcbe18a72f74accf",
+   "title": "Playing with Fire: A Systematic Study of Infrastructure-as-Code Security and its Ecosystem",
+   "url": "https://arxiv.org/abs/2612.29095",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-17T16:39:28+00:00",
+   "topics": [
+    "Vulnerability research",
+    "Exploits",
+    "Defence"
+   ],
+   "relevance": 8,
+   "summary": "The authors present a systematic security analysis of the Terraform ecosystem, identifying five threat classes and validating several with proof-of-concept exploits. They build TFlow, an inter-module static analyser for source-to-sink reachability, which confirmed 144 vulnerable flows across 47 repositories from major cloud vendors with 88.9% precision. Maintainers confirmed all 11 upstream reports, and only 4.55% of files in a large corpus showed explicit hardening.",
+   "takeaway": "Infrastructure as code security depends on tracing how attacker-controlled inputs flow across module boundaries into sensitive operations, not just on checking individual files. Explicit hardening is rare in practice, so default-secure module design matters."
+  },
+  {
+   "id": "f0cb3676679985b4",
+   "title": "Lossless but Meaningless: A Diagnostic for Latent Communication in Multi-Agent LLMs",
+   "url": "https://arxiv.org/abs/2612.28783",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-17T14:29:36+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The authors test whether latent communication between LLM agents, such as shared KV-caches or hidden states, actually improves accuracy over text-based multi-agent systems under matched configurations. They introduce Latent Channel Utility, a diagnostic using causal ablation, decodability and attention probes, and find that training-free channels are effectively inert. Only a trained channel carries decodable information, and even its gains are fragile and often vanish once the baseline can use chain of thought.",
+   "takeaway": "Information that is lossless in the Shannon sense is not necessarily usable by the receiver, so always test whether a channel's contents are actually decoded and used before crediting it with gains."
+  },
+  {
+   "id": "4072803aa048741c",
+   "title": "What Do Additional Agents Buy? A Controlled Comparison of Single- & Multi-Agent Systems",
+   "url": "https://arxiv.org/abs/2612.28759",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-17T14:17:55+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 8,
+   "summary": "The paper compares optimised single-agent systems with multi-agent systems across reasoning, business automation, document research and software engineering tasks using recent frontier and open models. On the newest backbones, a single agent matches or beats every multi-agent system tested, usually at lower cost and latency, and it also matches published multi-agent designs on several benchmarks. Multi-agent systems only won on older or weaker backbones, where fresh subagent contexts helped counter early stopping.",
+   "takeaway": "Give a single agent the same test-time compute before adding agents, since a controlled comparison often shows the extra agents are unnecessary on strong models."
+  },
+  {
+   "id": "479426669976b6dd",
+   "title": "MDASH helps teams strengthen cryptography in source code",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/mdash-helps-teams-strengthen-cryptography-in-source-code/",
+   "source": "Microsoft Security Blog",
+   "kind": "article",
+   "published": "2026-12-18T17:00:00+00:00",
+   "topics": [
+    "Programming",
+    "Vulnerability research",
+    "Defence"
+   ],
+   "relevance": 7,
+   "summary": "Microsoft introduces a MDASH capability that scans source code for cryptographic usage falling outside NSA's CNSA 2.0 suite and CNSA 1.0 interim baseline. Findings are reported per site as CWE-327 or CWE-326, covering key establishment, digital signatures and symmetric encryption, including TLS and SSH configurations pinned to disallowed groups. The excerpt is cut off before the symmetric encryption details are complete.",
+   "takeaway": "A post-quantum migration starts with a cryptographic inventory tied to specific code locations, because engineers can only fix what the scanner points them to. Mapping each weak algorithm or short key to a CWE gives a clear remediation path."
+  },
+  {
+   "id": "1817df35820351f1",
+   "title": "A new Rekoobe variant seen in the wild",
+   "url": "https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/",
+   "source": "Securelist",
+   "kind": "article",
+   "published": "2026-12-18T08:00:20+00:00",
+   "topics": [
+    "Reverse engineering",
+    "Blue team",
+    "SOC"
+   ],
+   "relevance": 7,
+   "summary": "Kaspersky GERT found a new variant of Rekoobe, a Linux backdoor based on Tiny SHell, during an incident response engagement. The ELF binary has an XOR-encoded configuration, process argument spoofing, the ability to disable core dumps, and the ability to change its SELinux context. The article walks through triage, strings, and header analysis, and closes with detection guidance.",
+   "takeaway": "Stripped section tables and XOR-encoded configurations are cheap evasion steps, so triage should focus on entry points, strings, and runtime behaviour such as argument spoofing and SELinux changes."
+  }
+ ]
+}
