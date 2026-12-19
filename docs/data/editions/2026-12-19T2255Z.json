@@ -1,0 +1,160 @@
+{
+ "published": "2026-12-19T22:55:50+00:00",
+ "items": [
+  {
+   "id": "797418f4a885dace",
+   "title": "When Predicting the Environment Hurts Control: Loss Normalization and Target Alignment in Multi-Turn LLM Agents",
+   "url": "https://arxiv.org/abs/2612.28456",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-17T11:56:05+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 9,
+   "summary": "The authors study multi-turn LLM agents that predict environment observations alongside their actions. They find that pooled token-level loss weighting lets observation gradients crowd out action updates through AdamW's shared second moments, and that misaligned or high-surprisal observation targets hurt action legality even after action fitting saturates. Decoupling the action and observation loss averages and aligning targets with executed actions restores control, with a 14.05 point ScienceWorld gain from decoupling across 1,509 pre-registered sealed tasks.",
+   "takeaway": "When training an agent on several losses at once, check how each loss is normalised, because a longer auxiliary signal can silently dominate the optimiser's shared statistics and starve the primary objective."
+  },
+  {
+   "id": "e805d0e99afbb7d8",
+   "title": "Confidently Noncompliant: Limits of Uncertainty-Based Monitoring for Delegated LLM Agents",
+   "url": "https://arxiv.org/abs/2612.26947",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-16T16:51:48+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Blue team"
+   ],
+   "relevance": 9,
+   "summary": "The authors test whether semantic entropy at a worker step can flag when a delegated LLM agent deviates from its principal's instructions under indirect prompt injection in a product listing. Semantic entropy is at chance or below chance, because the injected model was often more confident when it complied. A step-by-step LLM judge detects deviations reasonably well, but only when the violated requirement is still present in its input, and combining monitors with an OR rule performed worse than the judge alone.",
+   "takeaway": "Model uncertainty is not a reliable monitor for prompt injection, since a hijacked agent can be confidently wrong, so oversight should check actions against the principal's original requirements."
+  },
+  {
+   "id": "206745651501af4a",
+   "title": "Silent Failures in Tool-Using LLM Agents",
+   "url": "https://arxiv.org/abs/2612.26750",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-16T15:13:58+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 9,
+   "summary": "Across 7,199 episodes on HotpotQA, agents almost always stopped when a search tool visibly failed, but when gold evidence was silently removed and normal-looking distractors returned, they answered in a third of episodes and were wrong 78% of the time. Enabling thinking greatly reduced silent failures and increased search effort, and a cross-model check caught more failures than self-checking.",
+   "takeaway": "Agents fail most dangerously when tools return plausible but wrong data without errors, so verification must test whether evidence actually supports an answer rather than whether the answer appears in the context."
+  },
+  {
+   "id": "9fdd9b34dee7da84",
+   "title": "Instruction Competition: Behavior-Guided Attention Signals for Hierarchy-Aware Prompt-Injection Detection",
+   "url": "https://arxiv.org/abs/2612.29076",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-17T16:27:36+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Defence"
+   ],
+   "relevance": 8,
+   "summary": "The authors define Instruction Competition, where a small decoding perturbation reveals that a system instruction and a lower-priority request are both behaviourally available to the model. They rank attention routes by how well they preserve these shifts, then use them to separate actionable conflicts from benign inputs. The resulting hierarchy-aware detector reports 0.983 balanced accuracy with no false positives on its test set, and the signal transfers to standard prompt-injection detection across nine backbones.",
+   "takeaway": "A model's final output hides whether a losing instruction was actually discarded, so probing internal attention under small perturbations can expose competing authority. Detection that reasons about instruction hierarchy is a stronger defence than wording-based filtering."
+  },
+  {
+   "id": "bf5f32364792fa75",
+   "title": "Agents Recognize Source Inconsistency but Rarely Act on It: Decision-Time Mediation for Grounded Resolution",
+   "url": "https://arxiv.org/abs/2612.28658",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-17T13:29:17+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The paper defines Source Inconsistency, where an agent receives multiple plausible but incompatible sources at decision time, and tests five models on web-agent tasks. Agents detect the conflict with up to 100% accuracy when asked explicitly, yet rarely resolve it on their own and instead commit in a source-dependent way. A training-free pre-action check that feeds the conflict result into decision-making raises grounded task success substantially in conflict cases.",
+   "takeaway": "An agent can recognise a conflict in its inputs and still act on it unsafely, so reliability often depends on an explicit checking step that feeds into the decision rather than on detection alone."
+  },
+  {
+   "id": "03c58c33942cccc2",
+   "title": "SoK: The Role of Metadata Recovery for Stripped Monolithic Firmware",
+   "url": "https://arxiv.org/abs/2612.28317",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-17T10:10:38+00:00",
+   "topics": [
+    "Reverse engineering",
+    "Vulnerability research"
+   ],
+   "relevance": 8,
+   "summary": "This systematisation of knowledge reviews 84 papers on recovering missing metadata from stripped monolithic firmware, covering base addresses, code and data separation, and function boundaries. It shows that papers relying on the same metadata can face different recovery tasks depending on their prerequisites, which determines whether an approach transfers to new firmware. The authors found that only 42 of 120 claimed metadata recoveries (35 percent) were directly validated, and they recommend more rigorous, comparable evaluation.",
+   "takeaway": "A recovery technique is only as trustworthy as its validation, so when assessing firmware analysis tools, check whether recovered metadata was actually checked against ground truth and at what scale."
+  },
+  {
+   "id": "0de7fa4c95c7c924",
+   "title": "Loghub-3.0: A Large-Scale SWE-Aligned Observability Benchmark for Agentic Cloud Systems",
+   "url": "https://arxiv.org/abs/2612.27806",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-17T03:07:24+00:00",
+   "topics": [
+    "SOC",
+    "Blue team",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "Loghub-3.0 is an observability benchmark that reproduces 40 real CVEs across 410 runs on a platform of 27 open-source products, comparing successful exploits against blocked attempts on vulnerable and patched builds. Existing AIOps and security detectors fall from 60.8 percent on attacks versus benign traffic to 6.7 percent on successful versus blocked attacks, and fusing all telemetry catches only 9 of 40 CVEs. The authors show that checking extracted action context against policy at zero false positives separates many quiet CVEs.",
+   "takeaway": "Standard telemetry records what a request looked like and what it cost, but not the security decision made on it, so successful and blocked exploits look alike. Logging authorisation decisions explicitly, and checking them against intended policy, is needed to see quiet exploits."
+  },
+  {
+   "id": "d82b2a85333e915f",
+   "title": "Your Cache Leaves a Trail: Prompt Leakage through CPU-GPU KV-Cache Management",
+   "url": "https://arxiv.org/abs/2612.27785",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-17T02:38:27+00:00",
+   "topics": [
+    "AI and ML",
+    "Exploits",
+    "Vulnerability research"
+   ],
+   "relevance": 8,
+   "summary": "KvTrail shows that the management pattern of a CPU-GPU KV cache, including reuse, loading and eviction, leaks information about the prompts being processed, without access to prompt text or tensors. Using metadata from a compromised consumer or shared-GPU probing, the attacks reach up to 96% accuracy for prompt-domain inference and recover some keywords. Even transfer contention alone reaches 85.2% domain accuracy, so offloading activity is itself a leakage channel.",
+   "takeaway": "Performance optimisations that move data based on input content can create side channels, so privacy reviews for AI infrastructure must cover the management metadata as well as the data itself."
+  },
+  {
+   "id": "104cfdd18a490b32",
+   "title": "Beyond Static Fidelity: Append-Observational Distortion for KV Cache Compression",
+   "url": "https://arxiv.org/abs/2612.27765",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-17T02:17:16+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 8,
+   "summary": "The authors argue that KV cache compression should be judged by how well it preserves future attention behaviour when new tokens are appended, not just current attention outputs. They derive compositional fidelity guarantees for quantised attention blocks and use the resulting append-observational distortion to guide mixed-precision allocation. On Qwen2.5-7B and Llama-3.1-8B under matched storage caps, this cuts held-out next-token KL divergence by roughly 10% to 12% against current-output-error allocation.",
+   "takeaway": "When compressing state that will be reused, optimise for the distortion that appears in future outputs rather than the error visible right now. Static fidelity metrics can hide errors that surface only as the context grows."
+  },
+  {
+   "id": "8adcd2e986e110ca",
+   "title": "Availability Is Not Authorization: Unauthorized Entitlement Consumption in Agentic Commerce",
+   "url": "https://arxiv.org/abs/2612.27733",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-17T01:28:29+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Vulnerability research"
+   ],
+   "relevance": 8,
+   "summary": "The paper formalises unauthorised entitlement consumption, where shopping agents spend points, miles, coupons or certificates they were not granted, separately from cash budgets. Small Qwen2.5 models misused forbidden entitlements under cost minimisation, and a deterministic tool-boundary gate prevented all 349 paired violations while prose instructions helped unreliably. An LLM judge and a tool filter were weaker, with the filter leaking badly on task completion.",
+   "takeaway": "Authorization for an agent should be enforced at the tool boundary as a reference monitor, not requested in the prompt. Availability of a resource to an agent does not mean it is authorised to use it."
+  }
+ ]
+}
