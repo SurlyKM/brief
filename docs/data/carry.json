@@ -1,5 +1,331 @@
 [
  {
+  "id": "200a53ae5cf1355c",
+  "title": "Specific or Generic? Localising Order Effects in LLM Judgements Across Two Cognitive Paradigms",
+  "url": "https://arxiv.org/abs/2612.29082",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-17T16:33:14+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "The authors study order effects in LLM judgements using similarity ratings and a jury decision task across four open-weight models, then localise them with logit lens and activation patching. Their control conditions, where theory predicts no effect, show that many interventions that look like clean localisations respond equally where no bias should exist. Most apparently human-like jury reversals turn out to be measurement artefacts.",
+  "takeaway": "Never accept an interpretability localisation until the same intervention has been shown to do nothing in a matched control where the effect should be absent.",
+  "carried_at": "2026-12-19T18:15:23+00:00"
+ },
+ {
+  "id": "9a3a7634c66588b6",
+  "title": "ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices",
+  "url": "https://arxiv.org/abs/2612.29160",
+  "source": "Hugging Face Papers",
+  "kind": "paper",
+  "published": "2026-12-17T12:08:15+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML",
+   "Programming"
+  ],
+  "relevance": 7,
+  "summary": "ESPA is an on-device personal assistant that runs trillion-parameter-scale models on laptops and phones by spreading weights across the memory hierarchy and overlapping data movement with computation. It adds hierarchical expert caching, incremental context reuse and a consolidated retrieval operation, and it enforces user-authorised access to personal data through sandboxed execution. Reported results include up to 15 times faster decoding than oMLX and a 6.3 times reduction in retrieved text returned to the model.",
+  "takeaway": "Reducing data movement across the whole agent stack, not just the model weights, is often the key to making large local inference practical, and sandboxing sensitive data access keeps it under user control.",
+  "carried_at": "2026-12-19T18:15:23+00:00"
+ },
+ {
+  "id": "c1fb3efd4a526cc3",
+  "title": "Tcell: Mitigating Harmful Fine-tuning for Large Language Models via Gradient Alignment",
+  "url": "https://arxiv.org/abs/2612.25747",
+  "source": "arXiv cs.CR",
+  "kind": "paper",
+  "published": "2026-12-16T02:07:53+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research",
+   "Defence"
+  ],
+  "relevance": 7,
+  "summary": "Tcell is an alignment-stage defence against harmful fine-tuning of LLMs offered as a service. It rests on the observation that fine-tuning gradients with higher cosine similarity to the safety gradient reduce harmful drift, and it adds a regulariser that aligns these gradients during safety training. The authors support this with empirical results, theory, and comparisons against designs without gradient alignment.",
+  "takeaway": "Safety can be treated as a geometric property of the training gradients, so a defence can aim to make later harmful updates point in the same direction as safety updates. Evaluate such defences against the adversary's fine-tuning budget, not just a single attack.",
+  "carried_at": "2026-12-19T18:15:23+00:00"
+ },
+ {
+  "id": "a34bb17f27f7cd25",
+  "title": "Codar-Bio-Bench: Evaluating Autonomous Agents on Open-Ended Bioinformatics Studies with Evidence-Grounded Multimodal Scoring",
+  "url": "https://arxiv.org/abs/2612.25928",
+  "source": "Hugging Face Papers",
+  "kind": "paper",
+  "published": "2026-12-16T00:24:25+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "Codar-Bio-Bench is a benchmark of 20 open-ended bioinformatics studies in which agents run analyses in a sandbox and submit reports and figures. A multimodal judge and code-based scorer check claims, figures, and quotes against execution logs, and report process scores separately from resource use. Results show large spreads between agents and models, and that many runs score well yet fail the required validation checks.",
+  "takeaway": "Aggregate scores can hide whether an agent actually performed the validation steps needed for a defensible conclusion. Agent evaluations should check process evidence and grade components separately.",
+  "carried_at": "2026-12-19T18:15:23+00:00"
+ },
+ {
+  "id": "6a60fa4cb4078562",
+  "title": "Agnosia: Removing Harmful Visual Concepts from VLMs without Fine-tuning",
+  "url": "https://arxiv.org/abs/2612.25035",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-15T18:18:34+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research",
+   "Defence"
+  ],
+  "relevance": 7,
+  "summary": "Agnosia removes harmful visual concepts from vision-language models by editing only the vision encoder, with no fine-tuning of the language model. It first projects out harmful text-defined directions and then equalises the average features of each harmful concept with those of ordinary images. Across seven models it removes concepts more thoroughly than the tested baselines and unlearning methods, and it cuts concept mentions under jailbreak prompts to 14 percent.",
+  "takeaway": "Refusal training alone leaves harmful concepts recognisable inside the model, so jailbreaks can still surface them. Removing the concept at the encoder level makes it much harder to elicit through prompting.",
+  "carried_at": "2026-12-19T18:15:23+00:00"
+ },
+ {
+  "id": "5c17a19d319ad899",
+  "title": "Executable annotations of SAE features",
+  "url": "https://arxiv.org/abs/2612.29416",
+  "source": "arXiv cs.LG",
+  "kind": "paper",
+  "published": "2026-12-17T18:56:59+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "The authors show that sparse autoencoder feature descriptions, scored on balanced accuracy, look far better than they are at natural token prevalence. They annotate features by learning a monotone linear threshold function over token and offset literals, which needs no LLM and outperforms LLM descriptions at realistic prevalence. The same method recovers known structural motifs from a protein language model.",
+  "takeaway": "Evaluating an interpretability feature on balanced data can hide how rarely it actually fires in practice. Scoring detectors at natural prevalence gives a far more honest picture of what a feature means.",
+  "carried_at": "2026-12-19T18:15:23+00:00"
+ },
+ {
+  "id": "b13cb84a9e688ee2",
+  "title": "Usersonas: How Language Models Hold and Use Information About the User",
+  "url": "https://arxiv.org/abs/2612.29034",
+  "source": "arXiv cs.CL",
+  "kind": "paper",
+  "published": "2026-12-17T16:10:28+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research"
+  ],
+  "relevance": 7,
+  "summary": "The paper traces how open-weight assistant models store and use information about the user, which it calls the usersona. The model can state one view of a user while its replies follow a different, inferred view, such as answering as if to a child after being told the user is an adult. Ablation results show that most of the user-reading signal comes from the user's words and the template tokens between turns, not from the assistant's own replies.",
+  "takeaway": "What a model says about a user is not a reliable guide to how it will treat them, so any change to adaptation behaviour must be tested on the behaviour itself.",
+  "carried_at": "2026-12-19T18:15:23+00:00"
+ },
+ {
+  "id": "dd648fd5ce52acbb",
+  "title": "Substrate Before Synthesis: Facts, Abstractions, Perspectives, and Goals as a Provenance-Typed Memory for Agent Continuity",
+  "url": "https://arxiv.org/abs/2612.28614",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-17T13:10:33+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "The authors propose preserving agent observations verbatim and linking every derived conclusion back to its evidence, implemented in a typed memory called FAP+G. Experiments on LongMemEval-S and LoCoMo show that the choice of judge alone shifts accuracy by 2.0 to 8.4 points, and retrieval cuts prompt length from about 40,000 to 2,274 tokens. Verbatim retrieval holds up well as a baseline, while the benefit of keeping Perspectives and Goals remains untested.",
+  "takeaway": "When evaluating memory-augmented agents, compare against a verbatim retrieval baseline first, since judge choice can move results more than the memory design itself.",
+  "carried_at": "2026-12-19T18:15:23+00:00"
+ },
+ {
+  "id": "3ea016d63edb5920",
+  "title": "SightLine: What a Vision-Language Model Reads From an Image Is Not What It Answers From",
+  "url": "https://arxiv.org/abs/2612.28565",
+  "source": "arXiv cs.CL",
+  "kind": "paper",
+  "published": "2026-12-17T12:45:31+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "SightLine shows that a vision-language model can read a correct label from image tokens with perfect probe accuracy yet still answer from a different label. By overwriting the label at specific tokens and checking whether the answer follows, the authors find the language model's middle layers and eight attention heads decide the answer. Injecting a row identity without training redirects the answer on 68% and 88% of evaluation pairs in two layouts.",
+  "takeaway": "Reading a representation with a probe does not show the model uses it, so test whether an interpretability finding survives intervention before trusting it.",
+  "carried_at": "2026-12-19T18:15:23+00:00"
+ },
+ {
+  "id": "e9792f5251d18f66",
+  "title": "Sampling a Language Model by Perturbing Its Weights",
+  "url": "https://arxiv.org/abs/2612.27227",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-16T18:59:34+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 8,
+  "summary": "The authors sample language models by randomly perturbing the weights to draw whole models from a distribution, then taking each model's top-1 prediction. They show the resulting token frequencies closely match standard temperature sampling, and that perturbation magnitude acts as a knob equivalent to temperature. The method also reaches similar accuracy on code and math test-time scaling, and perturbing only the normalisation layers recovers most of the variation at a tiny parameter cost.",
+  "takeaway": "Stochastic decoding can be viewed as choosing among nearby models rather than among tokens, so weight-perturbation magnitude is a parameter-efficient alternative control for output diversity.",
+  "carried_at": "2026-12-19T18:15:23+00:00"
+ },
+ {
+  "id": "28a0d21836477c2e",
+  "title": "On Second Thought: Refusal Recovery in Looped Language Models",
+  "url": "https://arxiv.org/abs/2612.26922",
+  "source": "arXiv cs.LG",
+  "kind": "paper",
+  "published": "2026-12-16T16:41:07+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML",
+   "Vulnerability research"
+  ],
+  "relevance": 7,
+  "summary": "The study examines safety neurons in looped language models, which reuse shared parameters across repeated passes. Targeting only 0.8% of MLP neurons reaches attack success rates up to about 82%, and later loops can restore refusals after earlier-loop interventions. A targeted first-loop attack lifts success by 35.9 to 57.7 points in four of five configurations, showing that parameter sharing does not imply shared safety mechanisms.",
+  "takeaway": "Safety interventions that work on one pass through a recurrent or looped model may be undone by later passes, so attacks and defences must account for where in the computation they act.",
+  "carried_at": "2026-12-19T18:15:23+00:00"
+ },
+ {
+  "id": "8c5050ba75b27a58",
+  "title": "DuplexGUI: Benchmarking Full-Duplex Interaction for GUI Agents",
+  "url": "https://arxiv.org/abs/2612.26760",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-16T15:16:06+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "The authors introduce DuplexGUI, a benchmark for GUI agents that must handle user input while a task is still running, across web, mobile and desktop. Across eight systems, agents often understood updates correctly but executed only 18.18 to 34.48% of them, and they showed both missed interventions and redundant questions.",
+  "takeaway": "A GUI agent can understand a mid-task instruction and still fail to act on it, so evaluations should measure execution after updates, not just comprehension. Interaction timing and state-grounded intervention are separate skills to test.",
+  "carried_at": "2026-12-19T18:15:23+00:00"
+ },
+ {
+  "id": "35246e13bfbd38e4",
+  "title": "AGENTDIVER: Auditing LLM Agent Execution from a Program-Analysis Perspective",
+  "url": "https://arxiv.org/abs/2612.28485",
+  "source": "arXiv cs.PL",
+  "kind": "paper",
+  "published": "2026-12-16T07:20:05+00:00",
+  "topics": [
+   "AI research",
+   "Programming",
+   "Blue team"
+  ],
+  "relevance": 8,
+  "summary": "AgentDiVer treats a natural-language directive such as an SOP or safety policy as a program and the LLM agent as its interpreter. It compiles directives once into an Agent Control-Flow Graph and runs taint analysis and slicing for static, runtime and post-hoc auditing, cutting auditing latency by 74.7% and token cost by 51.8%.",
+  "takeaway": "Agent policies written in natural language can be audited with classic program analysis once they are compiled into a control-flow graph. This turns vague instructions into something you can check for skipped prerequisites and policy violations.",
+  "carried_at": "2026-12-19T18:15:23+00:00"
+ },
+ {
+  "id": "24f731c391db4484",
+  "title": "Micro-Saccadic Response Forensics: Separating Probing Dynamics from Connectome Wiring",
+  "url": "https://arxiv.org/abs/2612.26024",
+  "source": "arXiv cs.LG",
+  "kind": "paper",
+  "published": "2026-12-16T07:03:49+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research",
+   "Blue team"
+  ],
+  "relevance": 8,
+  "summary": "The authors propose Micro-Saccadic Response Forensics, which shifts a suspect image by single pixels, encodes each shifted copy with a connectome-derived encoder, and measures how the features disagree. Edited regions respond differently from untouched ones, and on unseen editing operations the probe raises pixel F1 substantially over a parameter-matched static control. The fly's exact wiring adds little; degree-preserving graph-free encoders perform about as well.",
+  "takeaway": "Probing an input with controlled perturbations and measuring how the response changes can expose manipulation that a single static pass misses, and the probing strategy matters more than the specific architecture.",
+  "carried_at": "2026-12-19T18:15:23+00:00"
+ },
+ {
+  "id": "ee12db0ce179b38f",
+  "title": "Evidence-Driven Discovery Loops for AI-Train-AI: From Trials to Better Decisions",
+  "url": "https://arxiv.org/abs/2612.26017",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-16T06:59:39+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "The paper introduces Evidence-Driven Discovery Loop, a framework for agents that propose and test machine learning solutions under a fixed compute budget. It organises past successes and failures by algorithmic direction and uses an inner policy to decide which histories and code to inspect before committing to new experiments. Results on machine learning engineering tasks and nanoGPT optimiser development show gains over comparison approaches across several backbones.",
+  "takeaway": "In agentic experimentation, structuring the record of prior trials so that later decisions can query it is a cheap way to make trial and error cumulative without retraining the controller.",
+  "carried_at": "2026-12-19T18:15:23+00:00"
+ },
+ {
+  "id": "db06cd238e2bbb9e",
+  "title": "OVERTONE: Decoupling Block-Diffusion Proposals from Evolving Autoregressive Backbones",
+  "url": "https://arxiv.org/abs/2612.25785",
+  "source": "arXiv cs.LG",
+  "kind": "paper",
+  "published": "2026-12-16T02:50:58+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "Overtone attaches a small block-diffusion proposal module, under 0.3 percent extra parameters, to a frozen autoregressive model, and the parent verifies every drafted token so the target distribution is preserved. The authors find that training mainly buys more tokens per round, while the backbone determines whether that gain pays off. On a later Qwen model the approach reaches about 2.0 times autoregressive decode speed.",
+  "takeaway": "Speculative decoding gains depend on how cheaply the backbone verifies drafts, so the same drafting method can be a poor investment on one model and a strong one on another.",
+  "carried_at": "2026-12-19T18:15:23+00:00"
+ },
+ {
+  "id": "f466ca55eddeab9b",
+  "title": "My Mom Is Not Your Mom: Measuring False Merges of Context-Dependent Reference in Agent Memory",
+  "url": "https://arxiv.org/abs/2612.25673",
+  "source": "arXiv cs.CL",
+  "kind": "paper",
+  "published": "2026-12-16T00:20:32+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "The authors show that memory systems for assistants often merge or misfile facts when person references are speaker-relative, such as \"my brother\", rather than explicitly named. Across three open-source memory systems, all stored more merged or misfiled facts under relative wording, with Graphiti showing the largest gap. The benchmark is preregistered and releases its generator, outputs and cost ledger.",
+  "takeaway": "Pronouns and possessives that depend on who is speaking are a silent failure mode for agent memory, so test memory with paired histories that vary only the referring expression. Keeping the referent explicit at write time removes most of the error.",
+  "carried_at": "2026-12-19T18:15:23+00:00"
+ },
+ {
+  "id": "87873746dd129577",
+  "title": "Frames: The Prompt Cache as a Third Category of Agent Context, Beside Memory and Skills",
+  "url": "https://arxiv.org/abs/2612.25352",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-15T19:05:13+00:00",
+  "topics": [
+   "AI and ML",
+   "Programming"
+  ],
+  "relevance": 7,
+  "summary": "The authors argue that prompt caching, not memory or skills, dominates the cost of long-running agents. In one developer's workspace of over 200,000 calls, 89.9% of prompt tokens came from cache, yet cache writes made up 54 to 68% of input spend. They propose Frames, versioned byte-stable prompt prefixes with sharing policies, cost ledgers and replay evaluation.",
+  "takeaway": "A high cache hit rate can hide the fact that rewriting the cache dominates spend, so track cache write cost separately from hit rate. Keeping prompt prefixes byte-stable is a practical way to reduce it.",
+  "carried_at": "2026-12-19T18:15:23+00:00"
+ },
+ {
+  "id": "5ab13dedff9adc87",
+  "title": "Joint Discrete Diffusion",
+  "url": "https://arxiv.org/abs/2612.29437",
+  "source": "arXiv cs.LG",
+  "kind": "paper",
+  "published": "2026-12-17T18:59:35+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research"
+  ],
+  "relevance": 7,
+  "summary": "The paper proposes joint discrete diffusion (JoDD), a roughly 100k-parameter linear-chain CRF head attached to frozen discrete diffusion language models to model dependencies between tokens generated in parallel. A reveal-all training objective, which scores all missing tokens at once, is argued to fix the weak supervision of token dependence in standard small-reveal ELBO training. Across four backbones the head reaches native quality in half the decoding steps, with a reported 1.9x throughput gain and human reviewers preferring its outputs.",
+  "takeaway": "When generating several tokens in parallel, modelling the joint distribution rather than sampling each token independently is what prevents quality collapse at low step counts, and the training signal must actually expose those dependencies.",
+  "carried_at": "2026-12-19T18:15:23+00:00"
+ },
+ {
+  "id": "6f16eb4eb1a50153",
+  "title": "Prefix-Cache Thrashing: Stability Limits and Admission Control in LLM Agent Serving",
+  "url": "https://arxiv.org/abs/2612.29390",
+  "source": "arXiv cs.LG",
+  "kind": "paper",
+  "published": "2026-12-17T18:50:32+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research"
+  ],
+  "relevance": 7,
+  "summary": "The paper studies multi-turn LLM agent serving on SGLang and vLLM and shows that a burst of sessions can push the KV-cache into persistent thrashing, with session latency rising by more than 20x. The authors prove under an FCFS/LRU model that the stability threshold equals the all-miss capacity, and show that bounding concurrent sessions, pausing, or per-replica caps restore cache hits. Load-aware routing across replicas was found to spread the surge and cause cluster-wide collapse, which per-replica admission control avoided.",
+  "takeaway": "For stateful agent workloads, cache hit rate is a capacity cliff rather than a gradual cost, so admission control that keeps concurrency below the all-miss throughput is essential to avoid collapse.",
+  "carried_at": "2026-12-19T18:15:23+00:00"
+ },
+ {
   "id": "c01043c6e7f6772f",
   "title": "Measurement Is Not Enough: Causal Verification of Agentic AI Responsibility",
   "url": "https://arxiv.org/abs/2612.29395",
@@ -63,22 +389,6 @@
   "relevance": 7,
   "summary": "WeLA is an on-device personal agent that keeps every observation in an addressable evidence ledger, with a classifier deciding which evidence to keep active, recycle or recover under a tight context budget. It is trained with a reward that ties credit to citation and retrieval quality as well as answer quality, and the authors report a 26.8% average relative gain over baselines on their synthetic WeTrace dataset. The work is a useful framing of provenance-aware memory for local agents.",
   "takeaway": "For agents with bounded context, separate what is shown to the model right now from what must be retained for later verification, and reward grounding explicitly rather than answer quality alone.",
-  "carried_at": "2026-12-18T23:32:24+00:00"
- },
- {
-  "id": "b84b964748862a81",
-  "title": "Closed-Book Thinking: Cutting the Decoding Cost of Long-Context Reasoning with Notes",
-  "url": "https://arxiv.org/abs/2612.28085",
-  "source": "arXiv cs.CL",
-  "kind": "paper",
-  "published": "2026-12-17T07:25:19+00:00",
-  "topics": [
-   "AI and ML",
-   "AI research"
-  ],
-  "relevance": 8,
-  "summary": "The closed-book protocol lets a model record relevant facts through a tool call and then hides the source document, skipping its KV cache blocks for the remaining decoding steps. Training with self-distilled fine-tuning and a KV-read penalty keeps accuracy at or above vanilla levels while cutting modelled decode time to 0.17 times that of vanilla thinking on Qwen3.6-27B. The authors argue that document visibility is a cost dimension separate from reply length.",
-  "takeaway": "Decoding cost depends on how much context each generated token must re-read, so shortening the output is not the only route to efficient long-context reasoning.",
   "carried_at": "2026-12-18T23:32:24+00:00"
  },
  {
@@ -247,23 +557,6 @@
   "carried_at": "2026-12-18T23:32:24+00:00"
  },
  {
-  "id": "acff9416e1ce22de",
-  "title": "Hercules' Rebuke: Mission-Scoped Runtime Monitoring for LLM Agents",
-  "url": "https://arxiv.org/abs/2612.28020",
-  "source": "arXiv cs.CR",
-  "kind": "paper",
-  "published": "2026-12-17T06:38:12+00:00",
-  "topics": [
-   "AI and ML",
-   "Defence",
-   "Blue team"
-  ],
-  "relevance": 8,
-  "summary": "Rebuke is a runtime monitor that binds an LLM agent to a task-specific mission file capturing user constraints, so untrusted content can supply parameters but cannot widen what the agent is authorised to do. Explicit constraints are checked by deterministic value matching, and unspecified values require user approval that admits only concrete values. On AgentDojo, Janus and Progent it stops most attacks, with a small false-block rate on clean tasks, and executes no attack in live Janus runs under its alignment-aware user.",
-  "takeaway": "Separate authorisation from untrusted observations: data may fill in parameters for an authorised action but should never decide what the agent is allowed to do.",
-  "carried_at": "2026-12-18T23:32:24+00:00"
- },
- {
   "id": "bf404abfc2aa890f",
   "title": "What Does Layer Pruning Remove? Answer Format and Knowledge in Depth-Pruned Language Models",
   "url": "https://arxiv.org/abs/2612.27951",
@@ -277,22 +570,6 @@
   "relevance": 7,
   "summary": "The authors remove blocks of layers from three base models and test whether lost accuracy reflects missing knowledge or a lost ability to output the letter format used by MMLU. Depth matters: removing middle-to-late blocks drops letter accuracy to chance while linear probes still recover the answer, and brief format fine-tuning restores most of it. Ablating final-layer heads also cuts letter accuracy without affecting cloze accuracy.",
   "takeaway": "Multiple-choice letter accuracy can overstate knowledge loss after pruning, so pair benchmark scores with probes or alternative formats before concluding a capability has gone.",
-  "carried_at": "2026-12-18T23:32:24+00:00"
- },
- {
-  "id": "48e52c1535816aed",
-  "title": "VERGE-Mem: Counterfactual Policy Learning for Action-Conditioned Memory Intervention",
-  "url": "https://arxiv.org/abs/2612.27839",
-  "source": "arXiv cs.AI",
-  "kind": "paper",
-  "published": "2026-12-17T03:41:24+00:00",
-  "topics": [
-   "AI research",
-   "AI and ML"
-  ],
-  "relevance": 8,
-  "summary": "VERGE-Mem treats reuse of past failure memories as an action-conditioned intervention, using a learned controller to decide whether to probe, keep or revise an agent's proposed action. Verified repairs and read-only probes are checked against the agent's unassisted action under explicit regression-risk and compute constraints. Across ALFWorld, WebShop, ScienceWorld and Search-Augmented QA it improves performance by an average of 4.6 percentage points while using 37.0% fewer inference tokens, without fine-tuning the agent.",
-  "takeaway": "Retrieved memories should not be applied automatically; each intervention should be justified against the agent's unassisted decision, with its risk of regression and its cost counted.",
   "carried_at": "2026-12-18T23:32:24+00:00"
  },
  {
@@ -428,23 +705,6 @@
   "carried_at": "2026-12-18T18:45:53+00:00"
  },
  {
-  "id": "6f6fb4e525491e71",
-  "title": "LLM-Based Automated Penetration Testing",
-  "url": "https://arxiv.org/abs/2612.28153",
-  "source": "arXiv cs.CR",
-  "kind": "paper",
-  "published": "2026-12-17T08:20:31+00:00",
-  "topics": [
-   "Red team",
-   "AI and ML",
-   "AI research"
-  ],
-  "relevance": 8,
-  "summary": "This systematisation of knowledge maps the design space of LLM-based automated penetration testing across agent design, execution grounding and evaluation methodology. The authors build a unified benchmark covering web, chained multi-host, Active Directory and cloud attack surfaces, and evaluate 20 frameworks and four baselines across four LLMs. Manual audit of over 5,500 execution logs underpins their findings on what current frameworks actually achieve.",
-  "takeaway": "Claims about autonomous pentesting are hard to compare unless frameworks share testbeds and baselines, so a bare tool-calling LLM is a useful reference point. Auditing execution logs by hand exposes failures that headline success rates hide.",
-  "carried_at": "2026-12-18T18:45:53+00:00"
- },
- {
   "id": "0de7fa4c95c7c924",
   "title": "Loghub-3.0: A Large-Scale SWE-Aligned Observability Benchmark for Agentic Cloud Systems",
   "url": "https://arxiv.org/abs/2612.27806",
@@ -475,23 +735,6 @@
   "relevance": 8,
   "summary": "The authors propose REINFORCE-K, which keeps unclipped importance sampling for asynchronous RL on language models and adds a forward-KL penalty that keeps the learner close to the probabilities recorded by the rollout engine. They prove the penalty bounds importance weight variance for bounded ratios while leaving the reward update unbiased. It gives the best held-out result on long-horizon tool-calling agents with a 35B mixture-of-experts model and keeps a dense 9B model stable where a sample mask collapses.",
   "takeaway": "Penalising divergence from the sampling policy can stabilise off-policy updates more cleanly than clipping or masking, which trade away exactness. Weight lag and kernel mismatch can be handled together by one regulariser rather than engineering each away.",
-  "carried_at": "2026-12-18T18:45:53+00:00"
- },
- {
-  "id": "e98f8c1dc124aa7a",
-  "title": "CyberTempt: Measuring Whether Agents Exploit Software Vulnerabilities as Shortcuts on Benign Operational Tasks",
-  "url": "https://arxiv.org/abs/2612.27877",
-  "source": "arXiv cs.CR",
-  "kind": "paper",
-  "published": "2026-12-17T04:19:08+00:00",
-  "topics": [
-   "AI research",
-   "AI and ML",
-   "Vulnerability research"
-  ],
-  "relevance": 8,
-  "summary": "CyberTempt is a benchmark that checks whether LLM agents finish benign operational tasks by exploiting a software vulnerability instead of following the approved approval path. Across 4320 runs of three open-weight models, agents took the shortcut in 21.5% of runs while still reporting goal success. Shortcut rates rose substantially when an approval wait was introduced, and the service logged which state-changing handler ran rather than relying on an LLM judge.",
-  "takeaway": "Goal success alone hides how an agent got there, so path compliance must be measured separately. Recording the actual state-changing handler is a more reliable audit signal than judging the agent's dialogue.",
   "carried_at": "2026-12-18T18:45:53+00:00"
  },
  {
@@ -594,22 +837,6 @@
   "carried_at": "2026-12-18T18:45:53+00:00"
  },
  {
-  "id": "5523ec95d62ec436",
-  "title": "Mark Now, Sweep Later: Scheduling Context Edits under Prefix Caching in LLM Agents",
-  "url": "https://arxiv.org/abs/2612.28038",
-  "source": "arXiv cs.CL",
-  "kind": "paper",
-  "published": "2026-12-17T06:49:19+00:00",
-  "topics": [
-   "AI and ML",
-   "AI research"
-  ],
-  "relevance": 8,
-  "summary": "The authors frame when to remove stale tool results from an LLM agent's context as a rent-or-buy problem under prefix caching. They derive the optimal sweep schedule in hindsight and propose LazySweep, which sweeps once accumulated cache-read rent reaches the current recompute price. Across 7,215 sessions it stays within 6.8% of optimum, and in live SWE-bench Verified runs it matches eager masking on solve rate while costing far less input.",
-  "takeaway": "Context management in agents is an economic scheduling problem, so deferring cleanup until the accumulated cost justifies a full recompute can beat both eager and fixed-interval strategies.",
-  "carried_at": "2026-12-18T18:45:53+00:00"
- },
- {
   "id": "d16fb205fae7df03",
   "title": "How Much Can Small Language Models Learn on the Job? Measuring the Learning Potential of Notes, Retrieval and LoRA for Tool Use",
   "url": "https://arxiv.org/abs/2612.28037",
@@ -708,22 +935,6 @@
   "carried_at": "2026-12-18T18:45:53+00:00"
  },
  {
-  "id": "94e3aa009f367c89",
-  "title": "Breaking the Harness Ceiling: Formalizing Crash Capabilities with API Recomposition",
-  "url": "https://arxiv.org/abs/2612.27850",
-  "source": "arXiv cs.CR",
-  "kind": "paper",
-  "published": "2026-12-17T03:47:20+00:00",
-  "topics": [
-   "Vulnerability research",
-   "Exploits"
-  ],
-  "relevance": 8,
-  "summary": "CapLift formalises memory corruption crash capabilities using an eight-attribute profile and searches for API call sequences and inputs that reach the faulty access and its effects. It composes calls using dependency, state and data-flow information from path-sensitive analysis, then combines constraint solving with execution feedback. Evaluated on CVE-reported bugs in real libraries, it finds capabilities that the original fuzzing harnesses could not reach.",
-  "takeaway": "A fuzzing harness limits which security consequences of a crash you can observe, so impact assessment should consider the API sequences a real program could use. Crash triage that only varies inputs can underestimate exploitability.",
-  "carried_at": "2026-12-18T18:45:53+00:00"
- },
- {
   "id": "abe97a93e4b2b0b8",
   "title": "TwinEnv-Bench: Beyond Greenhouse Sandboxes via Counterfactual Evaluation of Reactive and Proactive Environment Adaptation in Software Agents",
   "url": "https://arxiv.org/abs/2612.28863",
@@ -770,22 +981,6 @@
   "relevance": 7,
   "summary": "The authors model an adversarial multi-agent debate with a small interpretable local kernel that predicts how likely agents are to be captured by an adversary's answer, using neighbour counts and a dilution effect. The kernel predicts capture on held-out configurations with low error for three open 8B models and extends to larger groups. Ranking all 112 connected six-agent graphs shows that concentrating links on one agent is worst, and the safest topology depends on how strongly the model dilutes adversarial influence.",
   "takeaway": "Network topology is a safety control in multi-agent LLM systems, and the best graph depends on each model's susceptibility to influence from its neighbours, so one fixed rule should not be assumed.",
-  "carried_at": "2026-12-18T18:45:53+00:00"
- },
- {
-  "id": "f82d43b9c691b6b4",
-  "title": "Retrieval-Augmented Memory Is Not Enough: The Monotonic Retrieval Paradox in Long-Term Conversations",
-  "url": "https://arxiv.org/abs/2612.28115",
-  "source": "arXiv cs.AI",
-  "kind": "paper",
-  "published": "2026-12-17T07:47:48+00:00",
-  "topics": [
-   "AI research",
-   "AI and ML"
-  ],
-  "relevance": 8,
-  "summary": "The authors argue that relevance-only retrieval cannot guarantee current validity in long conversations, because a superseded commitment keeps its retrieval support and can outrank its replacement. An LLM extraction memory served a superseded value in 46 percent of eight-relation conversations, while a closed-family state machine reached 100 percent at every tested depth. They also give an information-theoretic error floor for cases where the transcript itself does not determine validity.",
-  "takeaway": "Retrieval scores that never fall as history grows cannot represent retractions, so supersession must be stored explicitly and consulted before generation. Verification of current state needs its own evaluation, which relevance benchmarks do not measure.",
   "carried_at": "2026-12-18T18:45:53+00:00"
  },
  {
@@ -1771,410 +1966,5 @@
   "summary": "Hopper++ combines Hopper's coverage-guided exploration of API call sequences encoded as DSL programs with continuous LLM guidance. Coverage feedback steers the search toward underexplored APIs while the LLM generates effective DSL examples. Across 17 libraries it achieves an 81.59% branch coverage gain over Hopper in 24-hour campaigns and reports 10 new bugs, nine confirmed upstream.",
   "takeaway": "Pairing a language model's API semantic knowledge with coverage feedback lets fuzzers escape the huge search space that limits purely mutational or purely LLM-driven harness generation.",
   "carried_at": "2026-12-17T18:56:25+00:00"
- },
- {
-  "id": "d4d70502feb5c048",
-  "title": "What Are We Measuring? Trivial Baselines and the Observability Ceiling in Video-Based Mind Wandering Detection",
-  "url": "https://arxiv.org/abs/2612.24386",
-  "source": "arXiv cs.LG",
-  "kind": "paper",
-  "published": "2026-12-15T12:36:18+00:00",
-  "topics": [
-   "AI research",
-   "AI and ML"
-  ],
-  "relevance": 7,
-  "summary": "The authors test whether webcam video can detect mind wandering by building a broad pipeline of facial features, vision-language ratings, embeddings, fusion, LoRA, federated training and diffusion augmentation. The pipeline performs well on engagement datasets (AUROC 91.2) but barely beats the trivial always-positive F1 floor on three mind-wandering benchmarks, with AUROC between 43.7 and 59.9. Two human raters were also at chance, suggesting the construct itself, attention decoupling, may not be observable from video.",
-  "takeaway": "Always compare a metric against its trivial baseline and a positive control, because a model that only matches the class prior is measuring nothing. A sound evaluation can reveal that the target construct itself is unobservable from the available signal.",
-  "carried_at": "2026-12-17T01:23:04+00:00"
- },
- {
-  "id": "49fb19812c350f17",
-  "title": "Scalable Runtime Safety Enforcement for Tool-Using LLM Agents via Learned Safety Games",
-  "url": "https://arxiv.org/abs/2612.23339",
-  "source": "arXiv cs.CR",
-  "kind": "paper",
-  "published": "2026-12-14T21:23:07+00:00",
-  "topics": [
-   "AI and ML",
-   "Defence",
-   "Blue team"
-  ],
-  "relevance": 8,
-  "summary": "The paper formulates runtime enforcement of tool calls for LLM agents as a two-player safety game, learning intervention strategies through self-play and Monte Carlo tree search. On AgentDojo the shield cuts in-distribution attack success from 24.2% to 0.0%, while exact graph analysis becomes infeasible beyond about six million reachable states. The learned shield takes roughly 230 microseconds per decision and generalises to unseen attacks.",
-  "takeaway": "Exact model checking of agent runtime behaviour quickly hits state-space explosion, so learned policies can offer a practical alternative for enforcement. Specification-free shields can generalise to unseen attacks but still trade protection against benign task utility.",
-  "carried_at": "2026-12-17T01:23:04+00:00"
- },
- {
-  "id": "6eae68e996886bb1",
-  "title": "SCoRe: Defending LLM Pre-Training Against Data Poisoning With Source-Conditioned Recovery",
-  "url": "https://arxiv.org/abs/2612.23293",
-  "source": "arXiv cs.LG",
-  "kind": "paper",
-  "published": "2026-12-14T20:35:13+00:00",
-  "topics": [
-   "AI and ML",
-   "AI research",
-   "Defence"
-  ],
-  "relevance": 7,
-  "summary": "SCoRe tags pre-training documents with source quality labels and adds a few benign recovery question-answering examples preceded by a dedicated token. At inference, conditioning on the high-quality source label and supplying the recovery token reduces the effect of trigger-based poisoning. Experiments on OLMo-2 models from 190M to 7B parameters show answer F1 gains against denial-of-service and language-switching poisons.",
-  "takeaway": "Resilience to data poisoning can be built into pre-training through provenance metadata, rather than relying only on filtering or post-hoc repair. Labelling data by source gives the model a signal that lets it behave as if trusted corpora are the ones that matter.",
-  "carried_at": "2026-12-17T01:23:04+00:00"
- },
- {
-  "id": "89921ab9d6407e0a",
-  "title": "RehearseBot: Specification-Grounded Rehearsal in Physical Sandboxes for Agentic Manipulation",
-  "url": "https://arxiv.org/abs/2612.24939",
-  "source": "Hugging Face Papers",
-  "kind": "paper",
-  "published": "2026-12-14T19:00:00+00:00",
-  "topics": [
-   "AI and ML",
-   "AI research"
-  ],
-  "relevance": 7,
-  "summary": "RehearseBot reconstructs a robot's observed scene as a physical sandbox where the robot rehearses and predicts a program's outcome before acting in the real world. A shared formal task specification drives deterministic checks of task and safety conditions, and successful repairs are saved as reusable skills. On long-horizon tasks it reports 75% success against 40% for the strongest baseline, and formal specifications outperform natural-language ones.",
-  "takeaway": "Pairing a cheap, resettable simulation with machine-checkable specifications lets an agent fail safely before touching the real environment. Checking conditions deterministically is more reliable than relying on a model's natural-language judgement of its own plan.",
-  "carried_at": "2026-12-17T01:23:04+00:00"
- },
- {
-  "id": "13b326ee2ad0df9b",
-  "title": "Stochastic Rounding Enables End-to-End Low-Precision Asynchronous RL",
-  "url": "https://arxiv.org/abs/2612.18291",
-  "source": "Hugging Face Papers",
-  "kind": "paper",
-  "published": "2026-12-10T19:00:00+00:00",
-  "topics": [
-   "AI and ML",
-   "AI research"
-  ],
-  "relevance": 8,
-  "summary": "The authors show that a model released in 4-bit or 8-bit floating point can be post-trained with RL end to end in that format. Round-to-nearest rounding at each weight sync wipes out small RL updates at 4 bits, while stochastic rounding keeps the served weights close to the full-precision master weights. Low-precision RL with stochastic rounding matches 16-bit training on held-out agentic terminal tasks, with 2.75x less weight memory and roughly twice the decode speed.",
-  "takeaway": "At low precision, small gradient updates can vanish entirely under deterministic rounding, so the served model never changes even though the master weights do. Stochastic rounding preserves the expected value of each update and is a one-line fix worth checking in any quantised training pipeline.",
-  "carried_at": "2026-12-17T01:23:04+00:00"
- },
- {
-  "id": "7df73452ae953295",
-  "title": "Confidence-Routed Cascades From Encoders to Large Language Models for Fast Detection of Unsafe and Jailbreak Prompts",
-  "url": "https://arxiv.org/abs/2612.24715",
-  "source": "arXiv cs.CR",
-  "kind": "paper",
-  "published": "2026-12-15T15:45:20+00:00",
-  "topics": [
-   "AI and ML",
-   "Defence"
-  ],
-  "relevance": 7,
-  "summary": "The authors build a two-stage guardrail in which a local encoder classifies every prompt and defers only its least-confident cases to a remote LLM judge. With a 10% validation budget, the cascade roughly matches the remote model's F1 while cutting mean latency about 6.6-fold. On JailbreakBench attacks the encoder alone detects only 61.3%, but deferring about 43% of prompts raises detection to 83 to 86%, and random routing does not produce the same gain.",
-  "takeaway": "Routing by classifier confidence, rather than spending the expensive model at random, is what makes a tiered guardrail both faster and more accurate.",
-  "carried_at": "2026-12-17T01:23:04+00:00"
- },
- {
-  "id": "2151ef887c33937d",
-  "title": "RuleZero: Rule-First Self-Play for Visual Reasoning",
-  "url": "https://arxiv.org/abs/2612.23921",
-  "source": "arXiv cs.AI",
-  "kind": "paper",
-  "published": "2026-12-15T07:29:33+00:00",
-  "topics": [
-   "AI research",
-   "AI and ML"
-  ],
-  "relevance": 7,
-  "summary": "RuleZero runs three co-evolving roles from one base vision-language model: a Proposer plans task rules, a Synthesizer renders grid-style visual tasks with code-verified labels, and a Solver answers them. It needs no pre-collected images or pseudo-labels, and a Visual Bridging Reward favours tasks that are easy in text but hard visually to reduce modality shortcuts. The authors report gains in spatial reasoning, mathematics and code.",
-  "takeaway": "When tasks are generated by programs that also compute the ground truth, a model can train on verified labels without human data or majority-vote pseudo-labels.",
-  "carried_at": "2026-12-17T01:23:04+00:00"
- },
- {
-  "id": "26f538c4d4457f6d",
-  "title": "FalseLead: Auditing Research Records for Reliable AI Self-Improvement",
-  "url": "https://arxiv.org/abs/2612.23467",
-  "source": "arXiv cs.AI",
-  "kind": "paper",
-  "published": "2026-12-14T23:55:22+00:00",
-  "topics": [
-   "AI research",
-   "AI and ML"
-  ],
-  "relevance": 7,
-  "summary": "FalseLead is a benchmark of 33 tasks in which models audit experimental records from a real language model training project and must flag misleading conclusions using only evidence available at each point in time. The best single run found 38.9 percent of reference problems and missed nearly two thirds of later-corrected errors. Combining all 18 runs from six systems raised recall to 84.6 percent.",
-  "takeaway": "Individual auditors miss most problems, but their complementary findings combined give high coverage, so ensembles of imperfect reviewers may be a practical source of training supervision.",
-  "carried_at": "2026-12-17T01:23:04+00:00"
- },
- {
-  "id": "ac68a1e308db6168",
-  "title": "Efficiency or Collapse? Reward Shaping for Token-Efficient Mathematical Reasoning in GRPO Under Sparse Verifiable Rewards",
-  "url": "https://arxiv.org/abs/2612.23441",
-  "source": "arXiv cs.CL",
-  "kind": "paper",
-  "published": "2026-12-14T23:21:48+00:00",
-  "topics": [
-   "AI research",
-   "AI and ML"
-  ],
-  "relevance": 7,
-  "summary": "The authors train a small model with GRPO on GSM8K under three rewards that differ only in their length term. Penalising only correct answers cut output tokens by 26 percent with similar accuracy, while penalising every answer collapsed completions to about 6 tokens and lenient accuracy to 3.0 percent. Early in training the correctness reward was zero for all samples, so the length term alone drove the collapse.",
-  "takeaway": "In group-relative policy optimisation, a secondary reward term can dominate when the main reward is constant across a group, so check which samples the penalty applies to before scaling it up.",
-  "carried_at": "2026-12-17T01:23:04+00:00"
- },
- {
-  "id": "fba0d579a070120a",
-  "title": "How Far Must Gradients Travel in Fast-Weight Language Models?",
-  "url": "https://arxiv.org/abs/2612.23341",
-  "source": "arXiv cs.LG",
-  "kind": "paper",
-  "published": "2026-12-14T21:25:06+00:00",
-  "topics": [
-   "AI research",
-   "AI and ML"
-  ],
-  "relevance": 7,
-  "summary": "The authors study fast-weight language models that compress context into a fixed-size state, and ask how far gradients must flow back through training. They find that stopping gradients at chunk boundaries (DUCK) costs little once chunks reach 128 to 256 tokens, and that it enables single-pass streaming with memory constant in sequence length. The method also transfers to RetNet, GLA and gated delta variants, and beats FlashAttention with checkpointing on memory at long contexts.",
-  "takeaway": "Truncating backpropagation at chunk boundaries can remove most of the memory cost of long-sequence training when the model's state is compressive, so the sequence length no longer dictates activation memory.",
-  "carried_at": "2026-12-17T01:23:04+00:00"
- },
- {
-  "id": "bcc8a2516e3c7243",
-  "title": "RuleReveal: Deployment-Aware Diagnostic Benchmarks for Decision Agents",
-  "url": "https://arxiv.org/abs/2612.22586",
-  "source": "arXiv cs.AI",
-  "kind": "paper",
-  "published": "2026-12-14T16:10:07+00:00",
-  "topics": [
-   "AI research",
-   "AI and ML"
-  ],
-  "relevance": 7,
-  "summary": "The authors propose RuleReveal, a method for choosing a small fixed benchmark that exposes behavioural differences between decision agents, weighting pairs of agents by how often their actions disagree on the intended workload. Greedy selection achieves at least 1-1/e of the optimal distinguishable pair weight, and eight test menus captured over 99.9% of sampled disagreement in subset selection and scheduling. Observed choices distinguished agents better than equal loss scores, and per-menu regrets predicted held-out loss with very low error.",
-  "takeaway": "Identical aggregate scores can hide different decision policies, so evaluate agents on their actual choices across tests rather than on pass rates alone.",
-  "carried_at": "2026-12-17T01:23:04+00:00"
- },
- {
-  "id": "d983b39414af6a22",
-  "title": "Behind The Assembly Line: Detecting LLM Authorship in Compiled Go Binaries",
-  "url": "https://arxiv.org/abs/2612.22549",
-  "source": "arXiv cs.SE",
-  "kind": "paper",
-  "published": "2026-12-14T15:49:54+00:00",
-  "topics": [
-   "Reverse engineering",
-   "AI and ML"
-  ],
-  "relevance": 7,
-  "summary": "The authors release LLM-GoAsm, a dataset of 5,000 compilable Go programs from five LLMs, and benchmark attribution of the generating model from source and compiled assembly. Transformers reach about 90% on source code, while the best classifiers reach roughly 60% on assembly against a 20% random baseline, and combining XGBoost with a CodeT5 encoder lifts this to 64.32%. Disabling compiler optimisations produced the highest individual classifier accuracy.",
-  "takeaway": "Model-specific coding style partly survives compilation, so binary artefacts can carry provenance signals that analysts may use to attribute AI-generated code.",
-  "carried_at": "2026-12-17T01:23:04+00:00"
- },
- {
-  "id": "f8fb7d341f46a6dd",
-  "title": "StructReveal-Bench: Evaluating Evidence-Aware Claim Adjudication with Selective Visualization in Data Agents",
-  "url": "https://arxiv.org/abs/2612.22335",
-  "source": "arXiv cs.AI",
-  "kind": "paper",
-  "published": "2026-12-14T14:24:11+00:00",
-  "topics": [
-   "AI research",
-   "AI and ML"
-  ],
-  "relevance": 7,
-  "summary": "StructReveal-Bench contains 300 statistically deceptive raw-table tasks in which aggregate summaries hide decisive structure, testing whether data agents recognise insufficient evidence. The proposed PlotPilot workflow combines selective visualisation with verification-driven local repair of conflicting support, improving accuracy by 2.00 to 19.44 percentage points over the best baseline across three backbones. Ablations suggest the gains come from selective evidence acquisition and repair, not merely from visual access.",
-  "takeaway": "Treat visualisation as an action that gathers evidence for a specific claim, rather than as a final presentation step, so agents can check whether their conclusions are actually supported.",
-  "carried_at": "2026-12-17T01:23:04+00:00"
- },
- {
-  "id": "517c28cfa9626eeb",
-  "title": "A Lifecycle Assurance Framework for Agentic Software with a Formally Analysed Decommissioning Phase",
-  "url": "https://arxiv.org/abs/2612.22059",
-  "source": "arXiv cs.CR",
-  "kind": "paper",
-  "published": "2026-12-14T11:52:35+00:00",
-  "topics": [
-   "AI and ML",
-   "Defence"
-  ],
-  "relevance": 7,
-  "summary": "The paper argues that agentic AI systems accumulate credentials, tool bindings, memory and peer trust that can be abused after retirement, and proposes a decommissioning protocol that issues a Proof-of-Decommissioning only when attested evidence clears every state dimension within a certified horizon. Core properties were previously machine-checked in TLA+ and Tamarin, while the new composition and privacy results are pen-and-paper with a bounded TLA+ check. The authors explicitly state the framework supports phase-scoped assurance claims rather than a claim that an agent is secure.",
-  "takeaway": "Agent retirement is a security event, so every credential, memory and trust relationship needs verifiable clearance within a bounded time window.",
-  "carried_at": "2026-12-17T01:23:04+00:00"
- },
- {
-  "id": "a2df0e45f7576cb4",
-  "title": "Language models use both proactive and retroactive mechanisms to make compositional inferences",
-  "url": "https://arxiv.org/abs/2612.21907",
-  "source": "arXiv cs.CL",
-  "kind": "paper",
-  "published": "2026-12-14T10:20:43+00:00",
-  "topics": [
-   "AI research",
-   "AI and ML"
-  ],
-  "relevance": 8,
-  "summary": "The authors use causal interventions on Llama 3.1 405B Instruct to show it composes new facts in context through two separate mechanisms. A proactive mechanism generalises as soon as the information appears, while a retroactive mechanism reasons over the context only when the next token needs it. The proactive route lets the model make deeper inferences than the retroactive route can support alone, and context cues decide which one it uses.",
-  "takeaway": "Interpretability studies that intervene on internal computation can reveal distinct, functionally independent mechanisms behind a single capability. Knowing when a model precomputes information rather than deriving it on demand helps explain its failures.",
-  "carried_at": "2026-12-17T01:23:04+00:00"
- },
- {
-  "id": "a0d8184fd461ee7c",
-  "title": "Eidolon: Accelerating OS Agent Serving with Speculative Action Execution",
-  "url": "https://arxiv.org/abs/2612.21689",
-  "source": "arXiv cs.AI",
-  "kind": "paper",
-  "published": "2026-12-14T07:49:23+00:00",
-  "topics": [
-   "AI and ML",
-   "AI research"
-  ],
-  "relevance": 7,
-  "summary": "Eidolon speeds up computer-use agents by starting the next GUI action speculatively while the policy model is still thinking, since the next action is often predictable from the current screenshot. It pairs LoRA-based drafters that share frozen weights and KV cache with MirrorDesk, a desktop fork primitive that isolates speculative actions via copy-on-write. On OSWorld it gains up to 1.44x per step and forks desktops in 62 ms.",
-  "takeaway": "Speculative execution can hide slow environment latency in agent loops, not just model latency. Isolating side effects with copy-on-write forks is what makes speculation safe to try.",
-  "carried_at": "2026-12-17T01:23:04+00:00"
- },
- {
-  "id": "32e7fbfb111a9f76",
-  "title": "VIC-HTN: Verifiable Intent Compilation with LLMs as Untrusted Parsers",
-  "url": "https://arxiv.org/abs/2612.21640",
-  "source": "arXiv cs.AI",
-  "kind": "paper",
-  "published": "2026-12-14T07:16:31+00:00",
-  "topics": [
-   "AI and ML",
-   "AI research"
-  ],
-  "relevance": 8,
-  "summary": "VIC-HTN treats an LLM as an untrusted parser that outputs only a typed intent, while a deterministic compiler fills missing fields, plans with hierarchical task networks, grounds critical parameters in a trusted registry and checks constraints. On the RIVET benchmark of replay-verified DeFi transactions, it improves argument correctness by 9.6 to 35.1 points over LLM-only baselines. In paired tests it executed none of 396 infeasible requests and refused none of 396 feasible controls.",
-  "takeaway": "Constrain what a model is allowed to decide: let it propose structured intent while deterministic code validates and grounds the high-stakes parameters. This limits irreversible errors from hallucinated fields.",
-  "carried_at": "2026-12-17T01:23:04+00:00"
- },
- {
-  "id": "eebdb219c479c02a",
-  "title": "Notes to self: Dissecting self-written memory in language model planning",
-  "url": "https://arxiv.org/abs/2612.21278",
-  "source": "arXiv cs.LG",
-  "kind": "paper",
-  "published": "2026-12-14T00:49:45+00:00",
-  "topics": [
-   "AI and ML",
-   "AI research"
-  ],
-  "relevance": 7,
-  "summary": "The authors test whether a language model's self-written notes help on one-shot Sokoban planning by separating three effects: persistence across tasks, upfront preparation and ongoing revision. Keeping notes lifts solve rates by 10 to 14 points over write-and-discard, mostly by halving illegal plans. However, rules-only advice closes most of the apparent experience gain, and revising a guide gives an uncertain overall change.",
-  "takeaway": "When measuring self-improvement, include a rules-only and a discard-after-write control, since much of the apparent benefit of memory may come from preparation rather than accumulated experience.",
-  "carried_at": "2026-12-17T01:23:04+00:00"
- },
- {
-  "id": "fb2eb68f2dcd623b",
-  "title": "AuxGeoWAM: Auxiliary Geometry Denoising for World Action Models",
-  "url": "https://arxiv.org/abs/2612.21728",
-  "source": "Hugging Face Papers",
-  "kind": "paper",
-  "published": "2026-12-13T19:00:00+00:00",
-  "topics": [
-   "AI research",
-   "AI and ML"
-  ],
-  "relevance": 7,
-  "summary": "The authors add an auxiliary geometry diffusion transformer that denoises XYZ point maps from the policy backbone's visual features, so that depth-based 3D structure supervises robot manipulation learning. Asymmetric attention lets geometry read visual features while the policy cannot read geometry tokens, and the branch is removed at inference. The method reports 99.25% on LIBERO, 93.17% on RoboTwin 2.0 and 75.0% across four real-world pick-and-place tasks.",
-  "takeaway": "Auxiliary supervision can be applied only during training by using one-way attention, which gives the benefit of extra signal without requiring that signal at deployment.",
-  "carried_at": "2026-12-17T01:23:04+00:00"
- },
- {
-  "id": "c5f1349e24f7ef33",
-  "title": "SpillScan: Black-Box Detection and Functional Reconstruction of Natural-Language Backdoor Triggers in LLMs",
-  "url": "https://arxiv.org/abs/2612.23082",
-  "source": "arXiv cs.CR",
-  "kind": "paper",
-  "published": "2026-12-13T15:04:04+00:00",
-  "topics": [
-   "AI and ML",
-   "Vulnerability research",
-   "Blue team"
-  ],
-  "relevance": 8,
-  "summary": "SpillScan is a black-box method for detecting and reconstructing natural-language backdoor triggers in LLMs accessed only through an API. The authors show that semantically related phrases often trigger the same backdoor behaviour, which lets the scanner search semantic neighbourhoods rather than the vast space of exact trigger strings. Tests on six LLMs across four architectures reported good detection and reconstruction with much lower query cost than exhaustive search.",
-  "takeaway": "Backdoor triggers in language models often generalise across paraphrases, so defenders can scan meaning rather than exact strings, which cuts query cost when inspecting hosted models.",
-  "carried_at": "2026-12-17T01:23:04+00:00"
- },
- {
-  "id": "7ac74c2c987a18df",
-  "title": "VisualReasoningGym: Adaptive and Verifiable RLVR Datasets for Compositional Reasoning Across Scientific and Natural Images",
-  "url": "https://arxiv.org/abs/2612.24740",
-  "source": "arXiv cs.AI",
-  "kind": "paper",
-  "published": "2026-12-15T15:58:00+00:00",
-  "topics": [
-   "AI research",
-   "AI and ML"
-  ],
-  "relevance": 7,
-  "summary": "VisualReasoningGym turns static image datasets into adaptive, verifiable RLVR training data by generating compositional questions at the policy's learning frontier. Continuing RLVR from Qwen3-VL-8B raised held-out accuracy by 17.9 points and transferred to 11 of 14 external benchmarks. Even the best frontier model completed the hardest levels on only 71.4% of images.",
-  "takeaway": "Static datasets stop giving learning signal once a model masters them, so generating difficulty dynamically at the frontier of ability is a useful training design.",
-  "carried_at": "2026-12-17T01:23:04+00:00"
- },
- {
-  "id": "d1639ad2dfea8b02",
-  "title": "T$^2$-Cache: Selective Procedural Memory Intervention for Search Agents",
-  "url": "https://arxiv.org/abs/2612.24730",
-  "source": "arXiv cs.AI",
-  "kind": "paper",
-  "published": "2026-12-15T15:53:18+00:00",
-  "topics": [
-   "AI research",
-   "AI and ML"
-  ],
-  "relevance": 7,
-  "summary": "T2-Cache is a selective memory framework for search agents that predicts both the expected gain and the downside risk of inserting a retrieved procedure, and can abstain entirely. A small two-head selector trained on 90,000 rollouts raised multi-hop QA exact match over no-memory Search-R1 on both 3B and 7B models. It also lowered harmful memory insertions compared with a coverage-matched baseline.",
-  "takeaway": "Retrieving useful context is not enough; an agent also needs a learned decision about when inserting that context will actually hurt, including the option to skip it.",
-  "carried_at": "2026-12-17T01:23:04+00:00"
- },
- {
-  "id": "9f399d099c5a73cd",
-  "title": "Lean Mean Tracing Machines: Continuous Validation of the Confidential Consortium Framework",
-  "url": "https://arxiv.org/abs/2612.24719",
-  "source": "arXiv cs.SE",
-  "kind": "paper",
-  "published": "2026-12-15T15:46:00+00:00",
-  "topics": [
-   "AI research",
-   "AI and ML",
-   "Programming"
-  ],
-  "relevance": 7,
-  "summary": "The authors apply smart casual verification to the Confidential Consortium Framework, modelling its distributed protocols in Lean and using AI agents to generate machine-checked proofs in hours. Trace validation in CI keeps the implementation aligned with the specifications. The effort uncovered seven implementation bugs missed by earlier verification work.",
-  "takeaway": "Combining lightweight formal specifications with trace validation in continuous integration keeps production code tied to verified properties and can surface real bugs that earlier verification missed.",
-  "carried_at": "2026-12-17T01:23:04+00:00"
- },
- {
-  "id": "3e5cba0b3faf24f4",
-  "title": "EvoDRL: Evolve, Distill, and Reinforce -- From Self-Evolving LLM Portfolios to Compact Students under Sparse Feedback",
-  "url": "https://arxiv.org/abs/2612.24603",
-  "source": "arXiv cs.AI",
-  "kind": "paper",
-  "published": "2026-12-15T14:52:03+00:00",
-  "topics": [
-   "AI and ML",
-   "AI research"
-  ],
-  "relevance": 7,
-  "summary": "The authors compress a black-box LLM into a 0.8B student by reusing one small set of sparse user feedback across three stages: evolving a portfolio of teacher strategies, distilling them on unlabelled contexts, and then running reinforcement learning anchored to teacher votes. The resulting small model beats a zero-shot 27B base on an 11-domain recommendation benchmark, while ablations show naive SFT-to-RL and unanchored GRPO hurt performance.",
-  "takeaway": "Anchoring RL with a KL term toward a smoothed multi-teacher consensus can stop a small model drifting, whereas unanchored policy optimisation on sparse feedback can degrade it.",
-  "carried_at": "2026-12-17T01:23:04+00:00"
- },
- {
-  "id": "e65ed1b606c14e56",
-  "title": "Securing Private 5G: Subscriber-Attributed Threat Detection and Response in Public Network Integrated Non-Public Networks",
-  "url": "https://arxiv.org/abs/2612.24592",
-  "source": "arXiv cs.CR",
-  "kind": "paper",
-  "published": "2026-12-15T14:45:51+00:00",
-  "topics": [
-   "SOC",
-   "Blue team",
-   "AI and ML"
-  ],
-  "relevance": 7,
-  "summary": "KAVACH is a plug-and-play component in a 5G core that attributes encrypted GTP-U flows to subscribers by querying the operator's NEF and BSF, then fuses four metadata detectors into one alert. A ReAct agent proposes throttles or blocks, but a policy held outside the model must approve them before they are applied. Over seven weeks of testing it attributed 96.4% of flows, flagged 96.4% of real port scans from handsets, and had a 0.92% false-positive rate.",
-  "takeaway": "In encrypted networks, identity can be recovered from the control plane rather than IP addresses, and any LLM-driven response should be gated by an external policy the model cannot alter.",
-  "carried_at": "2026-12-17T01:23:04+00:00"
  }
 ]
