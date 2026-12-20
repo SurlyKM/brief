@@ -1,0 +1,158 @@
+{
+ "published": "2026-12-20T18:14:37+00:00",
+ "items": [
+  {
+   "id": "ea78c98182bb8b2c",
+   "title": "Curse of Corpus: Do Models Reason Beyond Counting and Composition?",
+   "url": "https://arxiv.org/abs/2612.29403",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-17T18:53:52+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The paper shows that step-level AUROC for process reward models can be inflated by shortcuts: a scorer that ignores the reasoning text and only knows the corpus and position can match a fine-tuned 31B verifier. The authors propose A[hazard], a first-error metric that compares errors only with same-corpus, same-position, same-length correct steps, so position-only scorers land at exactly 0.5. Under this metric, rankings agree far better with a best-of-8 final-answer test than pooled AUROC does.",
+   "takeaway": "Before trusting a benchmark score, check whether a trivial feature such as position or source dataset can reach it, and design the metric so those shortcuts are neutralised by construction."
+  },
+  {
+   "id": "9d438df31d8241e5",
+   "title": "How Flexible Is Mixture-of-Experts Routing? Feasibility, Complexity, and Empirical Limits",
+   "url": "https://arxiv.org/abs/2612.28906",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-17T15:21:56+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The authors study how much expert routing in mixture-of-experts models can change before outputs drift too far, and use that freedom to balance GPU load. They give an exact feasibility test and polynomial-time scheduling for factorised routes, show that coupled routes are often intractable, and prove a memory floor under fixed placement. Experiments on frozen OLMoE-1B-7B show per-layer filters fail when several layers change together, though load-balancing gains in an idealised simulator are small and not clearly causal.",
+   "takeaway": "Checking a constraint layer by layer can pass while the joint behaviour across layers violates the same tolerance, so safety or quality guarantees must be verified over the combined system. Local filters are not compositional."
+  },
+  {
+   "id": "363e2c2b7149d8c1",
+   "title": "In-Context Learning as a Rehearsal of Recovery for Depth Pruning",
+   "url": "https://arxiv.org/abs/2612.29360",
+   "source": "Hugging Face Papers",
+   "kind": "paper",
+   "published": "2026-12-17T13:41:32+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The authors propose scoring layer removals in depth pruning by how much they hurt a model's in-context learning, since this better predicts post-repair quality than present-damage scores. Across 1.6K prune-and-repair runs on five language models, the choice of removed layers mattered more than the choice among published criteria. Their method performed best at 25% removal for a few percent of the pipeline cost, and they extend the study to vision-language models.",
+   "takeaway": "When compressing a model, the set of components removed often matters more than the scoring heuristic used to pick them, and a cheap probe of the capability you care about can predict recovery better than measuring raw damage."
+  },
+  {
+   "id": "e18bdb1a7d6c18f9",
+   "title": "On the Bias of Sparse Attention Prefilling: Where the Question Sits Decides the Score",
+   "url": "https://arxiv.org/abs/2612.28503",
+   "source": "arXiv cs.CL",
+   "kind": "paper",
+   "published": "2026-12-17T12:11:46+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 8,
+   "summary": "The authors show that leading sparse attention prefilling methods score well on long-context benchmarks partly because those benchmarks put the question at the end of the prompt, and the methods rely on rules favouring the last queries. When up to 4k tokens of text follow the question, these methods lose much of their accuracy, and selection errors matter mainly in early layers on rows carrying the question or its evidence. Their positional-prior-free selector, PLACE, retains 94% and 102% of dense accuracy on two 1M-context models, where baselines reach at most 68% and 92%.",
+   "takeaway": "Benchmark layouts can quietly reward a method's built-in assumptions, so test robustness by moving the question and evidence to different positions in the prompt."
+  },
+  {
+   "id": "ff7ab5c0062001e1",
+   "title": "Losing Track of Sources: Measuring and Preventing Revocation Errors in Agent Memory Systems",
+   "url": "https://arxiv.org/abs/2612.28144",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-17T08:10:49+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Blue team"
+   ],
+   "relevance": 8,
+   "summary": "The authors measure two revocation failures in three open-source agent memory systems, Graphiti, Mem0 and Cognee, across forty simulated cases. Graphiti leaked revoked claims through shared summaries, while Mem0 deleted claims that other sources still supported, and Cognee showed neither error at the retrieval level tested. The errors arise because systems record which source wrote an item but not which sources support each claim, and fused records can still retain revoked content.",
+   "takeaway": "Consolidating memories destroys provenance, so deletion is unsafe unless each claim keeps track of its supporting sources and fused records are split by the decision they need."
+  },
+  {
+   "id": "6c871a59791b200f",
+   "title": "The Matched-Outcome Paradox: Minimax Topologies for Credit Assignment in Verifiable RL",
+   "url": "https://arxiv.org/abs/2612.28033",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-17T06:47:15+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The authors show that success rate, reward variance and the fraction of mixed-outcome groups do not predict how quickly policy gradient learns under verifiable rewards. In a selector model, training time scales with the number of primitives still unknown, and they derive an optimal rate governed by a reward-leap order. Finite-batch REINFORCE simulations and a small Transformer match the predictions.",
+   "takeaway": "Outcome statistics of a training task pool can look identical while learning speed differs enormously. What matters is how many unlearned sub-steps each task introduces, so curricula should be designed around that count."
+  },
+  {
+   "id": "311e1ab69348d1c8",
+   "title": "Did My Agent Email the Right Person? Auditing Recipients in Redacted Agent Logs",
+   "url": "https://arxiv.org/abs/2612.27678",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-17T00:20:08+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Blue team"
+   ],
+   "relevance": 8,
+   "summary": "The authors replayed archived agent email sends from WorkBench and found that 94 of 163 wrong sends produced logs identical to correct ones once addresses were aliased. A lookup-based checker caught only 2.5 percent of these mistakes in their original histories, though it caught 99.3 percent when the wrong addresses were inserted into successful histories. They propose a receipt that compares the tool's recorded destinations with recipients independently resolved from the user's request.",
+   "takeaway": "Privacy-redacted agent logs can hide the very recipient errors an auditor needs to see, so audit records should capture the requested target separately from the actual destination."
+  },
+  {
+   "id": "f35ca8e5f259915d",
+   "title": "Uncovering the Agentic Cost of Low-Rank Compression",
+   "url": "https://arxiv.org/abs/2612.27611",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-16T22:37:40+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 8,
+   "summary": "The authors introduce LACE, a benchmark that tests how low-rank factorisation affects LLM agents across workflow generation, tool use, instruction following, long-context understanding and interactive tasks. Compressed agents lose the most on long-context and interactive benchmarks, often failing to reuse information from their own interaction history or repeating failed actions. The authors trace part of this to compressed query/key projections shifting attention distributions, and an attention-alignment recovery method (AttnAlign) recovers much of the loss without extra parameters.",
+   "takeaway": "Compressing a model can silently break agentic behaviour that standard benchmarks miss, because the damage shows up in multi-turn memory and attention patterns rather than single-shot accuracy."
+  },
+  {
+   "id": "7809d0cfa863f06e",
+   "title": "SysWeaver: Mining User-space Utilities for Kernel Fuzzing",
+   "url": "https://arxiv.org/abs/2612.27584",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-16T22:00:58+00:00",
+   "topics": [
+    "Vulnerability research",
+    "Programming"
+   ],
+   "relevance": 8,
+   "summary": "SysWeaver is a kernel fuzzer that synthesises stateful fuzzing harnesses by mining userspace utilities for the syscall sequences and constraints they already encode, using LLM-assisted semantic slicing. The harnesses are refined from a reachability-first skeleton into mutation-friendly forms. It improves coverage over Syzkaller-based baselines and found 11 previously unknown bugs across Linux subsystems and out-of-tree modules.",
+   "takeaway": "Existing userspace tools often embed valid kernel interaction workflows, so mining them is a practical way to build deeper fuzzing harnesses than DSL descriptions of individual syscalls allow."
+  },
+  {
+   "id": "e7a6ad450bdd6e6e",
+   "title": "What Did You Retrieve? Recovering Query Routing from Shared RAG Vector Indices",
+   "url": "https://arxiv.org/abs/2612.27538",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-16T21:12:25+00:00",
+   "topics": [
+    "Vulnerability research",
+    "AI and ML",
+    "Exploits"
+   ],
+   "relevance": 8,
+   "summary": "The authors show that sharing read-only vector indices across co-located RAG workers exposes query-dependent ANN routing through shared physical pages, which a co-resident process can observe with Flush+Reload. Set narrowing recovers the active partition or shard with 0.98 to 1.00 top-1 accuracy on Qdrant and Milvus, and recovers query department from one retrieval on an enterprise corpus. Randomising IVF scan order suppresses the timing signal at 2.5 percent latency cost, whereas hiding spatial routing costs 14 to 69 times more latency.",
+   "takeaway": "Memory deduplication across tenants creates a cache side channel even when the data itself is never read, so shared read-only pages are an access-pattern boundary. Defences that target the temporal ordering signal can be far cheaper than those that hide the spatial footprint."
+  }
+ ]
+}

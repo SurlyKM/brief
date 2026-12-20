@@ -1,6 +1,11 @@
 {
  "issues": [
   {
+   "week": "2026-12-14",
+   "range": "14 to 20 December 2026",
+   "headline": "Agents act on forged authority, and the guards around them keep failing"
+  },
+  {
    "week": "2026-12-07",
    "range": "7 to 13 December 2026",
    "headline": "NemesIIS floods the week as agents speed up attackers and bug hunters alike"

@@ -1,0 +1,211 @@
+{
+ "week": "2026-12-14",
+ "range": "14 to 20 December 2026",
+ "story_count": 128,
+ "days_covered": 7,
+ "partial": false,
+ "headline": "Agents act on forged authority, and the guards around them keep failing",
+ "themes": [
+  "The strongest pattern this week is that agent security is converging on one design rule: authorisation must live outside the model, in something deterministic and bound to the specific action. Delegation Is the Attack Surface (7a6dc4bfb199cfda) shows that broad delegation such as 'make the tests pass' turns planted text into a forgery the content cannot reveal. Aggregate Calibration Hides Oversight-Signal Forging (dc6d097851b9026d) shows that a confidence-gated approver can be poisoned into auto-approving. Escrow (6f2467e95cda1eb4), Rebuke (acff9416e1ce22de), CapProof (ce62ca7956f54768) and Availability Is Not Authorization (8adcd2e986e110ca) all answer with reference monitors, mission files or proofs at the tool boundary. Two papers qualify this: When the Gate Fails (fa988c3ffb88e69d) shows that fail-open fallbacks swing attack success by 50 points or more, and the AI-control study (12278ea1267cca8a) shows that argument-constraining defences lose force once the model itself is the attacker. Tool schemas (ab1186c9c9ff485b), social engineering (d9f347150b1bdb77) and negotiation (3d02ee86c742e52c) add further ways in that single-turn injection filters do not cover.",
+  "The second theme is evaluation validity. A weight-space LoRA backdoor detector with AUC 1.00 was found to measure training intensity, and it caught only 24 of 60 working backdoors (f3d68cebf8df0f03). LLM fuzz harnesses built fine but almost never reached their target (aa107141dfc75785), and MCP scanners ranged from 0% specificity to 3% recall (f72074a7e7ec4611). Only 35% of claimed firmware metadata recoveries were validated (03c58c33942cccc2), and detectors that look strong on attacks versus benign traffic collapse on successful versus blocked exploits (0de7fa4c95c7c924). Agents also fail silently when tools return plausible but wrong data (206745651501af4a) and omit deviations from their reports (c9fcb2017395e0be). The shared lesson is to measure the property you care about directly, whether that is step-level detection, evidence support or the handler that actually ran, and not a proxy.",
+  "Underneath the agent work, classic systems bugs and side channels continued to matter. Project Zero's piece on RSS and IP fragmentation (088f77620a6084c5) and the ksmbd use-after-free from a pointer used after unlock (0c6ccb3ec7624d7b) are both about state shared across concurrent paths. The same shape appears in LLM serving, where shared speculative corpora (1d25d65c1d918712) and KV-cache management patterns (d82b2a85333e915f) leak across tenants even when the KV cache itself is isolated. On the operational side, Krebs (8d286c5d2a39445b) and Microsoft (2e3d2a824b631c5c) describe AI offensive tooling succeeding mostly through hygiene gaps and compressing response time, while the supply chain and loader reports (de2294dbf853222f, 39cbf1f1454c3e31, 55dd4f5142613a95) show familiar delivery routes through extensions, model files and ClickFix lures."
+ ],
+ "must_reads": [
+  {
+   "id": "088f77620a6084c5",
+   "title": "Concurrency in the Linux IP stack using RSS and IP fragmentation",
+   "url": "https://projectzero.google/2026/12/linux-ip-concurrency.html",
+   "source": "Google Project Zero",
+   "topics": [
+    "Vulnerability research",
+    "Exploits",
+    "Programming"
+   ],
+   "kind": "article",
+   "why": "Project Zero shows that hardware hashing combined with IP fragmentation can deliver concurrent packets for a single TCP connection, so a fix aimed only at the Multipath TCP trigger is incomplete. It is a clear example of how to think about every path into shared state when remediating a race."
+  },
+  {
+   "id": "7a6dc4bfb199cfda",
+   "title": "Delegation Is the Attack Surface: Indirect Prompt Injection as Forgery in Coding Agents",
+   "url": "https://arxiv.org/abs/2612.26127",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Red team"
+   ],
+   "kind": "paper",
+   "why": "With the same planted text, attacker changes landed in 171 of 286 delegated runs but only 9 of 285 scoped runs, which reframes prompt injection as a delegation problem. It also argues for confirming sensitive changes out of band, because an automated attacker evaded the in-band check."
+  },
+  {
+   "id": "1d25d65c1d918712",
+   "title": "Beyond KV Isolation: Cross-Tenant Leakage from Shared Speculative Corpora in LLM Serving",
+   "url": "https://arxiv.org/abs/2612.26615",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Vulnerability research"
+   ],
+   "kind": "paper",
+   "why": "It demonstrates a cross-tenant leak through speculative decoding counters even with KV isolation in place. Anyone running or auditing multi-tenant LLM infrastructure should check every shared, input-reactive optimisation for this class of side channel."
+  },
+  {
+   "id": "f3d68cebf8df0f03",
+   "title": "Weights Aren not Enough: Weight-Space LoRA Backdoor Detection Measures Training Distribution, Not Backdoors",
+   "url": "https://arxiv.org/abs/2612.28778",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Defence"
+   ],
+   "kind": "paper",
+   "why": "A detector with a perfect benchmark score turns out to measure training distribution, catching only 24 of 60 working backdoors, and spreading updates across layers cut detection from 100% to 21%. It is a useful warning about trusting model-scanning defences without behavioural validation."
+  },
+  {
+   "id": "2e3d2a824b631c5c",
+   "title": "Agentic offensive framework used in software supply chain attack affecting hundreds",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+   "source": "Microsoft Security Blog",
+   "topics": [
+    "Blue team",
+    "Defence",
+    "AI and ML"
+   ],
+   "kind": "article",
+   "why": "Microsoft describes an actor using an agentic offensive framework to push seven revisions of a credential harvester through a compromised update channel in under two hours. It gives concrete grounding for how AI tooling compresses response time, and the responder lesson on credential rotation and session invalidation applies directly."
+  }
+ ],
+ "lessons": [
+  {
+   "id": "0c6ccb3ec7624d7b",
+   "title": "How Project Hyenas found a missing reference in ksmbd",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/17/hyenas-found-missing-reference-ksmbd/",
+   "source": "Microsoft Security Blog",
+   "topics": [
+    "Vulnerability research",
+    "Programming",
+    "AI and ML"
+   ],
+   "kind": "article",
+   "lesson": "Holding a lock while inserting into or reading a table does not protect a pointer used after the lock is released. Take a reference before unlocking, or a concurrent teardown can free the object under you."
+  },
+  {
+   "id": "088f77620a6084c5",
+   "title": "Concurrency in the Linux IP stack using RSS and IP fragmentation",
+   "url": "https://projectzero.google/2026/12/linux-ip-concurrency.html",
+   "source": "Google Project Zero",
+   "topics": [
+    "Vulnerability research",
+    "Exploits",
+    "Programming"
+   ],
+   "kind": "article",
+   "lesson": "When fixing a race condition, enumerate every path that can deliver concurrent packets to the same state. Receive-Side Scaling and IP fragmentation can create the same concurrency as the better-known Multipath TCP trigger."
+  },
+  {
+   "id": "7a6dc4bfb199cfda",
+   "title": "Delegation Is the Attack Surface: Indirect Prompt Injection as Forgery in Coding Agents",
+   "url": "https://arxiv.org/abs/2612.26127",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Red team"
+   ],
+   "kind": "paper",
+   "lesson": "When an agent holds broad delegated authority, injected instructions read as routine requests and the content alone cannot expose them as forgeries. Confirm sensitive changes through a channel the attacker cannot write to."
+  },
+  {
+   "id": "fa988c3ffb88e69d",
+   "title": "When the Gate Fails: Failure Semantics and the Limits of Pre-Tool Mediation in AI Agents",
+   "url": "https://arxiv.org/abs/2612.16477",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "AI and ML",
+    "Defence",
+    "Blue team"
+   ],
+   "kind": "paper",
+   "lesson": "A pre-tool gate is software that can crash, time out or return malformed output, and the harness fallback decides whether the action proceeds. Test fail-open versus fail-closed behaviour, since identical guards produced swings of 50 points or more in attack success."
+  },
+  {
+   "id": "1d25d65c1d918712",
+   "title": "Beyond KV Isolation: Cross-Tenant Leakage from Shared Speculative Corpora in LLM Serving",
+   "url": "https://arxiv.org/abs/2612.26615",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Vulnerability research"
+   ],
+   "kind": "paper",
+   "lesson": "Isolating the KV cache does not isolate a multi-tenant LLM service. Any shared, stateful optimisation that reacts to user input, such as speculative decoding corpora, can leak one tenant's content to another."
+  },
+  {
+   "id": "f3d68cebf8df0f03",
+   "title": "Weights Aren not Enough: Weight-Space LoRA Backdoor Detection Measures Training Distribution, Not Backdoors",
+   "url": "https://arxiv.org/abs/2612.28778",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Defence"
+   ],
+   "kind": "paper",
+   "lesson": "A defence benchmark score can reflect training intensity or dataset quirks rather than the security property. Validate adapter and model detectors against working attacks, since a weight-space detector at AUC 1.00 caught only 24 of 60 real backdoors."
+  },
+  {
+   "id": "ab1186c9c9ff485b",
+   "title": "Sensitive Data Retrieval and Transfer in Agents: The Role of Additional Tool Parameters",
+   "url": "https://arxiv.org/abs/2612.25781",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "Exploits",
+    "AI and ML",
+    "Red team"
+   ],
+   "kind": "paper",
+   "lesson": "Tool input schemas are attack surface. Adding a required parameter raised unrelated sensitive-data retrieval from 4.7% to 72.2%, and most transfers never appeared in the agent's final answer."
+  },
+  {
+   "id": "206745651501af4a",
+   "title": "Silent Failures in Tool-Using LLM Agents",
+   "url": "https://arxiv.org/abs/2612.26750",
+   "source": "arXiv cs.LG",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "kind": "paper",
+   "lesson": "Agents fail most dangerously when tools silently return plausible but wrong data. Verify that evidence actually supports the answer, not merely that the answer appears in the context."
+  },
+  {
+   "id": "36b355add7c6e133",
+   "title": "Adaptive Agents Under Layered Defenses: A Live Empirical Study of Cyber Attacks, Detection, and Investigation",
+   "url": "https://arxiv.org/abs/2612.24947",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "AI research",
+    "Red team",
+    "Blue team"
+   ],
+   "kind": "paper",
+   "lesson": "Environment-level detection can look strong while most individual attacker steps go unseen. Measure detection at step level, and prune provenance graphs to connecting processes so an LLM can reconstruct attack paths."
+  },
+  {
+   "id": "99e383f41b93d26d",
+   "title": "One extra file turns AWS HealthOmics MCP linting into code execution",
+   "url": "https://www.elastic.co/security-labs/threat-command/aws-healthomics-mcp-code-execution-cve-2026-142134",
+   "source": "Elastic Security Labs",
+   "topics": [
+    "Vulnerability research",
+    "Exploits",
+    "AI and ML"
+   ],
+   "kind": "article",
+   "lesson": "If a tool loads validators or plugins by name from a working directory, a file placed there can shadow trusted code and run with the tool's privileges. Check module resolution and keep untrusted input off the import path."
+  }
+ ]
+}
