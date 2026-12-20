@@ -1,0 +1,159 @@
+{
+ "published": "2026-12-20T23:21:27+00:00",
+ "items": [
+  {
+   "id": "481aecac4f1b66da",
+   "title": "Suppressed, Not Removed: Clean Mentions of a Trigger Raise the Poisoning Threshold but Leave the Backdoor Hidden",
+   "url": "https://arxiv.org/abs/2612.29300",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-17T18:13:16+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Vulnerability research"
+   ],
+   "relevance": 8,
+   "summary": "The authors study how clean text that mentions a backdoor trigger affects data poisoning in language model pretraining from 70M to 1B parameters. Counter-evidence raises the poisoning threshold steeply, but the backdoor is only suppressed: reversed triggers, a few fresh poisons, or a single extra token before the trigger can revive it. They also show that random character cutting of poisoned documents creates an evaluation confound that inflates apparent backdoor activation.",
+   "takeaway": "A backdoor that looks removed under standard evaluation may only be suppressed, so defenders should test for reactivation with reversed triggers and small perturbations before concluding it is gone."
+  },
+  {
+   "id": "e9792f5251d18f66",
+   "title": "Sampling a Language Model by Perturbing Its Weights",
+   "url": "https://arxiv.org/abs/2612.27227",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-16T18:59:34+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The authors sample language models by randomly perturbing the weights to draw whole models from a distribution, then taking each model's top-1 prediction. They show the resulting token frequencies closely match standard temperature sampling, and that perturbation magnitude acts as a knob equivalent to temperature. The method also reaches similar accuracy on code and math test-time scaling, and perturbing only the normalisation layers recovers most of the variation at a tiny parameter cost.",
+   "takeaway": "Stochastic decoding can be viewed as choosing among nearby models rather than among tokens, so weight-perturbation magnitude is a parameter-efficient alternative control for output diversity."
+  },
+  {
+   "id": "67334ac6a7445396",
+   "title": "Online Context Distillation: Learning from a Single Forward Pass",
+   "url": "https://arxiv.org/abs/2612.26372",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-16T11:09:37+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 8,
+   "summary": "The authors propose online context distillation, which learns a LoRA adapter from the forward passes already used to serve queries. They mask document tokens in attention and use a ridge regression target, with a fused kernel keeping extra compute to about 4% over plain inference. On three classification tasks with Mistral-7B, the adapter nearly matches in-context accuracy and is cheaper to serve than a KV-cached document.",
+   "takeaway": "Normal inference traffic can double as training data, so an adapter can be learned online without a separate training pipeline. Replacing a cached document with a small adapter also frees VRAM for other uses."
+  },
+  {
+   "id": "35246e13bfbd38e4",
+   "title": "AGENTDIVER: Auditing LLM Agent Execution from a Program-Analysis Perspective",
+   "url": "https://arxiv.org/abs/2612.28485",
+   "source": "arXiv cs.PL",
+   "kind": "paper",
+   "published": "2026-12-16T07:20:05+00:00",
+   "topics": [
+    "AI research",
+    "Programming",
+    "Blue team"
+   ],
+   "relevance": 8,
+   "summary": "AgentDiVer treats a natural-language directive such as an SOP or safety policy as a program and the LLM agent as its interpreter. It compiles directives once into an Agent Control-Flow Graph and runs taint analysis and slicing for static, runtime and post-hoc auditing, cutting auditing latency by 74.7% and token cost by 51.8%.",
+   "takeaway": "Agent policies written in natural language can be audited with classic program analysis once they are compiled into a control-flow graph. This turns vague instructions into something you can check for skipped prerequisites and policy violations."
+  },
+  {
+   "id": "24f731c391db4484",
+   "title": "Micro-Saccadic Response Forensics: Separating Probing Dynamics from Connectome Wiring",
+   "url": "https://arxiv.org/abs/2612.26024",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-16T07:03:49+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Blue team"
+   ],
+   "relevance": 8,
+   "summary": "The authors propose Micro-Saccadic Response Forensics, which shifts a suspect image by single pixels, encodes each shifted copy with a connectome-derived encoder, and measures how the features disagree. Edited regions respond differently from untouched ones, and on unseen editing operations the probe raises pixel F1 substantially over a parameter-matched static control. The fly's exact wiring adds little; degree-preserving graph-free encoders perform about as well.",
+   "takeaway": "Probing an input with controlled perturbations and measuring how the response changes can expose manipulation that a single static pass misses, and the probing strategy matters more than the specific architecture."
+  },
+  {
+   "id": "45b8699f1d0432c8",
+   "title": "Correlation Is Not Agreement: Rethinking World Models as Robot Policy Evaluators",
+   "url": "https://arxiv.org/abs/2612.26425",
+   "source": "Hugging Face Papers",
+   "kind": "paper",
+   "published": "2026-12-15T19:00:00+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The TwinTrial study pairs real and imagined rollouts of three robot policies on the same 419 trials, scoring them with a judge calibrated against human labels. It finds that world models can rank policies in the exact real order while still misjudging 46 percent of individual verdicts and underestimating success by 43 points. Most errors are real successes rendered as clean failures, and closed-loop agreement is only 48 to 52 percent, below the 71 percent agreement between repeated real trials.",
+   "takeaway": "A high rank correlation between a simulator and reality does not mean it gives trustworthy individual verdicts, so evaluators must be validated at the level of each decision. Measuring agreement with ground truth per case is a stronger test than aggregate correlation."
+  },
+  {
+   "id": "094db306e8889cef",
+   "title": "Structured-Edit Backdoors on Event Extraction: Inverting Time, Dropping Arguments, and a Task-Structure Defense",
+   "url": "https://arxiv.org/abs/2612.27495",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-15T17:54:36+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Defence"
+   ],
+   "relevance": 8,
+   "summary": "The authors study a backdoor that covertly inverts the predicted temporal order of event pairs in temporal relation extractors while keeping clean accuracy intact. A trigger poisoning only 1% of training pairs reaches a 0.56 targeted inversion rate on MATRES, and the attack transfers to a second dataset and a generative T5 model. Because the task obeys transitivity and antisymmetry constraints, poisoned predictions leave a structural fingerprint, and greedy constraint decoding cuts inversion by 23 to 40% at no measured clean-accuracy cost.",
+   "takeaway": "Structured outputs that obey global constraints can expose poisoned predictions, so constraint checking is a cheap inference-time defence worth considering for any structured model."
+  },
+  {
+   "id": "5ab13dedff9adc87",
+   "title": "Joint Discrete Diffusion",
+   "url": "https://arxiv.org/abs/2612.29437",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-17T18:59:35+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 7,
+   "summary": "The paper proposes joint discrete diffusion (JoDD), a roughly 100k-parameter linear-chain CRF head attached to frozen discrete diffusion language models to model dependencies between tokens generated in parallel. A reveal-all training objective, which scores all missing tokens at once, is argued to fix the weak supervision of token dependence in standard small-reveal ELBO training. Across four backbones the head reaches native quality in half the decoding steps, with a reported 1.9x throughput gain and human reviewers preferring its outputs.",
+   "takeaway": "When generating several tokens in parallel, modelling the joint distribution rather than sampling each token independently is what prevents quality collapse at low step counts, and the training signal must actually expose those dependencies."
+  },
+  {
+   "id": "5c17a19d319ad899",
+   "title": "Executable annotations of SAE features",
+   "url": "https://arxiv.org/abs/2612.29416",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-17T18:56:59+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 7,
+   "summary": "The authors show that sparse autoencoder feature descriptions, scored on balanced accuracy, look far better than they are at natural token prevalence. They annotate features by learning a monotone linear threshold function over token and offset literals, which needs no LLM and outperforms LLM descriptions at realistic prevalence. The same method recovers known structural motifs from a protein language model.",
+   "takeaway": "Evaluating an interpretability feature on balanced data can hide how rarely it actually fires in practice. Scoring detectors at natural prevalence gives a far more honest picture of what a feature means."
+  },
+  {
+   "id": "f04c84955fe2a939",
+   "title": "CRISP: Validity Criteria for Intervention-Based Chain-of-Thought Faithfulness",
+   "url": "https://arxiv.org/abs/2612.29399",
+   "source": "arXiv cs.CL",
+   "kind": "paper",
+   "published": "2026-12-17T18:52:22+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 7,
+   "summary": "The paper proposes CRISP, two validity criteria for intervention-based chain-of-thought faithfulness tests: replay validity, which checks that teacher-forced replay reproduces the model's answer, and intervention validity, which checks that the perturbation actually changes what the chain implies. Across 15 models and 9 benchmarks, many pairs failed these checks at a 128-token budget, and most replay failures disappeared at 4,096 tokens. The authors argue the criteria detect when reported faithfulness numbers are uninterpretable.",
+   "takeaway": "Before trusting an intervention-based faithfulness score, verify that the model reproduces its own answer under replay and that the perturbation really changes the implied answer. A small token budget can silently invalidate the measurement."
+  }
+ ]
+}
