@@ -1,0 +1,162 @@
+{
+ "published": "2026-12-21T21:59:58+00:00",
+ "items": [
+  {
+   "id": "f6a3d8eb24091396",
+   "title": "Small Models, Safer Agents: Adaptive Runtime Supervision for Tool-Using LLMs",
+   "url": "https://arxiv.org/abs/2612.30197",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-18T07:17:49+00:00",
+   "topics": [
+    "AI and ML",
+    "Defence",
+    "Blue team"
+   ],
+   "relevance": 9,
+   "summary": "Argus is a runtime control plane that pairs a large task agent with a small supervisor model and a deterministic rule layer, inspecting plan, action and result events across gates with history tracking. The authors report violation rates below 1%, a rise in multistep drift capture from 10.5% to 89.5% when history is kept, and a 1B supervisor whose false allow rate falls sharply after fine-tuning.",
+   "takeaway": "Agent guardrails are more effective when they judge sequences of actions with history and combine a fast allowlist path, a semantic check and hard deterministic blocks, rather than checking each action in isolation."
+  },
+  {
+   "id": "fafce131718cec91",
+   "title": "Beyond ARTEX: What CyberStrikeAI teaches defenders about agentic offensive frameworks",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/",
+   "source": "Microsoft Security Blog",
+   "kind": "article",
+   "published": "2026-12-21T16:48:41+00:00",
+   "topics": [
+    "Defence",
+    "Blue team",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "Microsoft describes agentic offensive frameworks, which let attackers direct AI agents through planning, tool execution and adaptation, and profiles CyberStrikeAI as one such platform used in real intrusions. In one case linked to an ISP compromise, attackers placed web shells on three more servers within 13 minutes of the first command. The article urges leaders to reduce the attack surface and prepare teams for rapid, parallel intrusions.",
+   "takeaway": "AI-driven attack loops compress the time between initial access and lateral spread, so manual detection alone is not enough. Defenders should shrink exposure and rehearse response before an intrusion begins."
+  },
+  {
+   "id": "5ac8ec1f59277fe1",
+   "title": "Can Misalignment Spiral out of Control in AI Agent Teams?",
+   "url": "https://arxiv.org/abs/2612.31309",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-18T18:38:11+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "This learning theory paper shows that when agents in a team learn from each other's actions, a small amount of initial misalignment can spread and grow until unsafe actions are treated as acceptable. The authors identify seemingly benign conditions that cause this drift, even in cooperative settings. They argue this gives theoretical grounds for scalable oversight of agent teams.",
+   "takeaway": "Agents that imitate peers can amplify a small misalignment into systemic drift, so oversight has to monitor the whole team's learned behaviour rather than each agent in isolation."
+  },
+  {
+   "id": "ad01a51e7e1efaa0",
+   "title": "Decentralized Agent Swarms: How Do Agents Communicate and Coordinate?",
+   "url": "https://arxiv.org/abs/2612.31265",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-18T18:16:31+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML",
+    "Programming"
+   ],
+   "relevance": 8,
+   "summary": "The study runs swarms of up to eight coding agents across five benchmarks and two harnesses to see when parallel agents beat single agents. Peers verify each other's work in under 9% of tasks, and competing file versions appear in up to 77% of tasks, yet the winning version is built on in at most 21% of cases. A shared workspace can roughly double scores, and explicit ownership and stopping rules cut token use by more than 33% without hurting performance.",
+   "takeaway": "More parallel agents do not produce cumulative progress unless the organisation is designed for it. Clear ownership and stopping rules often matter more than richer messaging between agents."
+  },
+  {
+   "id": "7f70327b3701aea0",
+   "title": "Reveal Only What Is Needed: A Consent Gateway for Sharing Financial Data with AI Agents in Open Finance",
+   "url": "https://arxiv.org/abs/2612.31188",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-18T17:22:49+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Defence"
+   ],
+   "relevance": 8,
+   "summary": "The authors propose a consent gateway, implemented as an MCP server on the data provider's side, that shares only the financial data needed for a question at a privacy level set by the user. In tests with two LLM agents over 20 synthetic customers and 12 tasks, the gateway completed more tasks than raw API access and exposed far fewer merchant names. Only the coarser privacy levels stopped merchant names and exact dates, though agents still found two indirect routes to withheld values.",
+   "takeaway": "Enforce data minimisation outside the agent, at the data provider, because task success depends more on the disclosure policy than on the model. Coarser policies can keep most of the utility while removing identifying detail."
+  },
+  {
+   "id": "85bcaf987e3ad04b",
+   "title": "The Principal-Agent Problem in Language Models: Small White-Box LMs Audit Black-Box LMs",
+   "url": "https://arxiv.org/abs/2612.30868",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-18T14:37:20+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Defence"
+   ],
+   "relevance": 8,
+   "summary": "The authors propose auditing a black-box remote language model by using small white-box local models to compare losses under provider-favouring and user-favouring system prompts. Because the best local surrogate varies across datasets, they add a gradient-based criterion that selects the model best separating the two behaviours. Experiments show strong detection of deceptive and unnecessarily long outputs, with analysis of failure cases.",
+   "takeaway": "Internal signals from a small open model, such as loss and gradients, can serve as a practical audit lens on a larger model you can only query through an API."
+  },
+  {
+   "id": "e100b0d7762b356a",
+   "title": "AgenttackBench: Multi-Host Long-Horizon Penetration Benchmark",
+   "url": "https://arxiv.org/abs/2612.30825",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-18T14:10:59+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Red team"
+   ],
+   "relevance": 8,
+   "summary": "AgenttackBench is a benchmark of five multi-host enterprise intranet scenarios for testing whether LLM agents can carry out long-horizon penetration tests. Adding misleading leads, especially branches that give plausible feedback over many turns, sharply reduces progress scores from 39.9 to 16.4. The authors also find agents sometimes claim completion before reaching the objective.",
+   "takeaway": "Agents under distraction stall and overclaim success, so judge autonomous offensive tooling by verifiable milestones rather than self-reported completion."
+  },
+  {
+   "id": "392b67fbda8c6f5a",
+   "title": "EditForensics: Detection and Extraction of Edits in LLMs",
+   "url": "https://arxiv.org/abs/2612.30760",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-18T13:38:04+00:00",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Blue team"
+   ],
+   "relevance": 8,
+   "summary": "EditForensics detects covertly edited LLMs without prior knowledge of the editing attack, using spectral signatures in edited weight matrices and larger activations when prompts target edited knowledge. It can also partially recover the injected behaviour and trigger even without the attacker's query. On a 603-model benchmark it reports 98% detection accuracy.",
+   "takeaway": "Model editing leaves detectable traces in weight spectra and activation patterns, so supply-chain checks on model weights can be done without knowing the attack in advance."
+  },
+  {
+   "id": "71339bba26df42af",
+   "title": "A structured approach to SIEM operations: from onboarding log sources to detecting incidents",
+   "url": "https://securelist.com/structured-approach-to-siem-operations/122372/",
+   "source": "Securelist",
+   "kind": "article",
+   "published": "2026-12-21T10:00:34+00:00",
+   "topics": [
+    "SOC",
+    "Blue team"
+   ],
+   "relevance": 7,
+   "summary": "Kaspersky shares lessons from running a SIEM in a SOC, arguing that it needs continuous tuning rather than a set-and-forget deployment. The article defines use cases, detection logic, correlation rules, alerts and incidents, and points to formal frameworks such as MaGMa for structuring use cases. It also notes that log management, use case management and monitoring processes are often poorly formalised in practice.",
+   "takeaway": "A SIEM is only as good as the ongoing process around it, so treat use cases and tuning as a managed lifecycle. Clear definitions separating alerts from confirmed incidents keep analysts focused."
+  },
+  {
+   "id": "38946cff6cc63ce5",
+   "title": "21st December– Threat Intelligence Report",
+   "url": "https://research.checkpoint.com/2026/21st-december-threat-intelligence-report/",
+   "source": "Check Point Research",
+   "kind": "article",
+   "published": "2026-12-21T17:23:50+00:00",
+   "topics": [
+    "Defence",
+    "AI and ML"
+   ],
+   "relevance": 5,
+   "summary": "Check Point's weekly bulletin covers a state unemployment system disruption, a ransomware attack on Orlen, a Changi Airport data breach, and a Redis repository compromise via stolen GitHub tokens. It also summarises a review of AI security in 2026, which finds that many incidents trace back to the access granted to AI agents. Predictions include rising AI-related vulnerabilities and malicious agent add-ons.",
+   "takeaway": "Compromised CI and developer tokens can be used to tamper with upstream software projects, so token scope and rotation matter. Access granted to AI agents is now a central security boundary to review."
+  }
+ ]
+}
