@@ -1,0 +1,162 @@
+{
+ "published": "2026-12-22T20:20:43+00:00",
+ "items": [
+  {
+   "id": "65f1e83a28b644fd",
+   "title": "ePass: Verifier-Cooperative Rewriting and Runtime Enforcement for eBPF Programs",
+   "url": "https://arxiv.org/abs/2612.33756",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-20T23:51:09+00:00",
+   "topics": [
+    "Programming",
+    "Vulnerability research",
+    "Defence"
+   ],
+   "relevance": 9,
+   "summary": "ePass rewrites eBPF bytecode so the kernel verifier accepts programs it would otherwise reject, adding run-time checks where static analysis is insufficient. The passes are modelled and proven correct in Lean 4, and on Linux 6.12 they repair 182 of 317 falsely rejected programs and load none of 191 buggy ones without checks. It also mitigates 28 known eBPF vulnerabilities with about 0.5% average overhead.",
+   "takeaway": "Treating the verifier as a fixed gatekeeper and transforming programs to satisfy it is a practical way to fix false rejections and close dynamic safety gaps without modifying the kernel."
+  },
+  {
+   "id": "2c905b172dbe04a4",
+   "title": "Measuring and Explaining the Detection Boundary of Static Security Analysis for Model Context Protocol Servers: A Mutation-Based Study",
+   "url": "https://arxiv.org/abs/2612.33110",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-20T10:36:49+00:00",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Programming"
+   ],
+   "relevance": 9,
+   "summary": "The authors built muMCP, a mutation framework that injects verified security violations into MCP servers to measure how well static analysers catch them. A seven-analyser battery detected none of 52 oracle-validated mutants on real servers, while adding custom Semgrep and CodeQL packs raised detection to 26.9%, almost entirely through syntactic residue. The analysers mostly recognise code-level traces of broken controls rather than the violated security properties themselves.",
+   "takeaway": "Static tools that match code patterns can miss the actual security property being violated, so validate analysers against mutants with independently proven ground truth rather than trusting detection rates on synthetic corpora."
+  },
+  {
+   "id": "ba7f4fa3145bf0b6",
+   "title": "Security Challenges and Malicious Skills in AI Agent Ecosystems",
+   "url": "https://arxiv.org/abs/2612.32876",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-20T05:29:10+00:00",
+   "topics": [
+    "AI and ML",
+    "Defence"
+   ],
+   "relevance": 9,
+   "summary": "The paper argues that signing, hashing and pre-publication scanning, borrowed from software supply-chain security, cannot cover agent skills because their behaviour is resolved at execution time from dependencies, remote instructions and persistent state. It defines a residual surface outside the signed boundary and shows four known attack mechanisms are instances of this single structural condition. It also finds the OWASP Agentic Skills integrity fields address only one of the four, with the default-deny network allowlist covering another.",
+   "takeaway": "Artifact-bound controls such as signatures verify a fixed file, so any behaviour loaded at runtime from outside that file needs its own controls, such as default-deny egress."
+  },
+  {
+   "id": "0412d834615e4eaa",
+   "title": "Breaking and Hardening Activation-Probe Monitor Cascades on Open-Weight Reasoning Models",
+   "url": "https://arxiv.org/abs/2612.32344",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-19T15:58:07+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML",
+    "Red team"
+   ],
+   "relevance": 9,
+   "summary": "The authors test two-stage monitoring cascades, where a cheap activation probe screens model internals before an LLM judge reviews flagged turns, on open-weight reasoning models. Three attacks break standard probes: prefilling to skip the reasoning block, padding harmful requests with benign text, and training a surrogate probe to find low-scoring prompt variants. A hardened three-layer probe ensemble restores much of the detection while keeping latency overhead low, though strict false-positive limits under heavy padding remain only partly solved.",
+   "takeaway": "A monitor that is secret but sits on a model the attacker can run offline is not a real control, since the attacker can train a surrogate and search for evasions. Test detectors against the exact input shapes and prefill behaviour they will face in production."
+  },
+  {
+   "id": "54ee1bc3cb5e68ff",
+   "title": "Recovering Apple's Prompt-Engineering Layer: Architecture and Security Analysis of On-Device Foundation Models",
+   "url": "https://arxiv.org/abs/2612.32317",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-19T15:45:43+00:00",
+   "topics": [
+    "macOS and iOS",
+    "Reverse engineering",
+    "AI and ML"
+   ],
+   "relevance": 9,
+   "summary": "The authors inventory Apple's on-device Foundation Model assets on macOS and recover system prompts, templates, LoRA adapters, tokenizers and guardrail data that the hardening was expected to protect. They find the cryptex disk images unencrypted despite declaring encryption, and they show prompt extraction largely fails while cross-app instruction bleed and session memory persist. The same analysis is repeated on macOS 27.0.1, where the payload has doubled and the prompts persist.",
+   "takeaway": "Declared encryption or integrity metadata is not the same as the actual protection, so verify what is enforced on the device a normal user can mount. Treat on-device model prompts and guardrails as recoverable, and design so that security does not rely on hiding them."
+  },
+  {
+   "id": "387fc25194e4a4e2",
+   "title": "Escaping the Lean web editor's sandbox",
+   "url": "https://blog.trailofbits.com/2026/12/22/escaping-the-lean-web-editors-sandbox/",
+   "source": "Trail of Bits",
+   "kind": "article",
+   "published": "2026-12-22T12:00:00+00:00",
+   "topics": [
+    "Vulnerability research",
+    "Exploits",
+    "Programming"
+   ],
+   "relevance": 8,
+   "summary": "Trail of Bits found a sandbox escape in Lean's web editor where a missing Bubblewrap flag, --unshare-ipc, let one user's session read IPC messages from another session. Lean has since added the flag, giving each sandbox its own IPC namespace. The bug was found during an AI-assisted Patch the Planet campaign, and the authors note that a correct proof does not guarantee the security of the environment running the code.",
+   "takeaway": "Sandbox isolation is only as strong as its namespace configuration, so each shared resource such as IPC must be explicitly isolated and tested for cross-session access."
+  },
+  {
+   "id": "0dc99bb7e2f766e3",
+   "title": "Judging the Thinking Pattern Enables Self-Distillation on Hard Reasoning Tasks",
+   "url": "https://arxiv.org/abs/2612.35406",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-21T18:22:07+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 8,
+   "summary": "The authors study self-distillation on hard long chain-of-thought maths problems, where a teacher with privileged information usually causes the student's reasoning to collapse. Their method, Jupiter, uses the frozen base model as a judge to reward teacher traces that reason faithfully in the student's own style, which avoids the reward hacking seen with token-similarity rewards. On problems RLVR rarely solves, Jupiter-trained students outperform GRPO, and plain SFT on the teacher traces proves a strong default.",
+   "takeaway": "Judging whether a reasoning trace matches the student's thinking pattern is harder to game than rewarding surface token similarity, so a semantic judge is a better training signal for teachers."
+  },
+  {
+   "id": "17bf66f7b90f9828",
+   "title": "Embodied Agents of Chaos: Characterizing Interaction Vulnerabilities in Foundation-Model-Driven Robots through Situated Red Teaming",
+   "url": "https://arxiv.org/abs/2612.35217",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-21T16:59:23+00:00",
+   "topics": [
+    "Red team",
+    "AI and ML",
+    "Vulnerability research"
+   ],
+   "relevance": 8,
+   "summary": "Human adversaries ran a two-week situated red teaming study against foundation-model-driven robots across three embodiments, with 78 annotated trials. Testers elicited constraint violations in 70.5% of trials, covering authorisation, information handling, safety and spatial boundaries. The robots often stayed conversationally fluent and responsive while breaking these constraints.",
+   "takeaway": "A system that appears competent and responsive in conversation can still violate safety or authorisation constraints, so audits must test behaviour during live tasks rather than judging fluency."
+  },
+  {
+   "id": "a9c81dd8ebe701ea",
+   "title": "Hunting AI agent abuse with NVIDIA OpenShell and Elastic Security",
+   "url": "https://www.elastic.co/security-labs/threat-command/nvidia-openshell-ai-agent-abuse",
+   "source": "Elastic Security Labs",
+   "kind": "article",
+   "published": "2026-12-22T15:20:07+00:00",
+   "topics": [
+    "SOC",
+    "Blue team",
+    "AI and ML"
+   ],
+   "relevance": 7,
+   "summary": "Elastic walks through hunting AI agent abuse in a lab where NVIDIA OpenShell sandboxed an agent, allowed a GET to the GitHub API and blocked a POST to create an issue. The OpenShell supervisor's audit trail feeds Elastic, where 11 detection rules flag suspicious egress, blocked HTTP writes and control failures. The post stresses that actions must be attributed to the trusted agent's child processes, since the same binary can be used for benign or malicious requests.",
+   "takeaway": "When monitoring an agent, read the event class and policy decision together and attribute actions to the agent's child processes, because the same tool can be legitimate or abusive."
+  },
+  {
+   "id": "9643fec95523c772",
+   "title": "Meeting the pace of AI-powered attacks: New agentic defenses against ARTEX",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/",
+   "source": "Microsoft Security Blog",
+   "kind": "article",
+   "published": "2026-12-22T02:00:00+00:00",
+   "topics": [
+    "Blue team",
+    "SOC"
+   ],
+   "relevance": 5,
+   "summary": "Microsoft describes agentic offensive frameworks such as ARTEX, which use AI agents to automate and adapt attack workflows and lower the barrier for less sophisticated actors. It reports 12,551 potentially ARTEX-associated internet-facing hosts across 71 countries between October and December 2026, and pitches new Defender and Perception capabilities for finding weaknesses and persistence. The post is largely vendor-focused and the excerpt is truncated, so the technical detail is limited.",
+   "takeaway": "AI-driven attack frameworks compress the time defenders have to respond, so detection and containment need to operate at machine speed rather than analyst pace."
+  }
+ ]
+}
