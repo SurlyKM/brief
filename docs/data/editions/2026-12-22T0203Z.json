@@ -1,0 +1,163 @@
+{
+ "published": "2026-12-22T02:03:33+00:00",
+ "items": [
+  {
+   "id": "aaacec6fbb98ba27",
+   "title": "Strategy Discovery, APE-Systems and Provable Separation from Planless LLMs",
+   "url": "https://arxiv.org/abs/2612.30682",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-18T13:08:11+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The authors formalise the gap between autoregressive models that generate an explicit latent plan and planless models, proving that planless models cannot solve some tasks in polynomial time that planning models can. They introduce Abstractor-Planner-Executor Systems, which train three coordinated LLMs to extract plans from solution traces without direct supervision, and report experiments on a clique detection task that support the separation.",
+   "takeaway": "Some reasoning tasks may be out of reach for standard next-token models regardless of scale or curriculum, so explicit latent planning can be a structural requirement rather than a training refinement."
+  },
+  {
+   "id": "81c3b7f57bf1a6c3",
+   "title": "Learning to Resist Poisoned Memories: An Empirical Analysis",
+   "url": "https://arxiv.org/abs/2612.30670",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-18T13:01:24+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Defence"
+   ],
+   "relevance": 8,
+   "summary": "The authors argue that filtering retrieved memories is an access-control approach that does not teach agents how to use untrusted context. Their method, On-Policy Counterfactual Reflection, uses reinforcement learning on human-verified memory-use annotations so the agent learns to resist poisoned memories, with reflection removed at inference. Under AgentPoison and MINJA attacks it reduces poisoned-memory influence and attack success while keeping clean-task utility.",
+   "takeaway": "Memory safety for agents can be trained into the acting policy rather than enforced only by external retrieval filters. Teaching a model how much to trust context it has already seen addresses a gap that screening alone leaves open."
+  },
+  {
+   "id": "057705e18c7a0ad1",
+   "title": "Recovering Unlearned Information in LLMs via Inter-Layer Guidance Decoding",
+   "url": "https://arxiv.org/abs/2612.30611",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-18T12:19:34+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Vulnerability research"
+   ],
+   "relevance": 8,
+   "summary": "The paper finds that unlearned knowledge in LLMs is suppressed sharply only at the final decoding layer, while target signals peak in late-intermediate layers. Inter-Layer Guidance Decoding recovers this information at inference time without parameter updates, and a concept injection variant improves recovery further. Results on TOFU, WMDP and Harry Potter benchmarks show the attack works across unlearning methods.",
+   "takeaway": "Unlearning that only suppresses outputs at the final layer leaves an inference-time recovery path, so evaluations should probe intermediate representations, not just generated text."
+  },
+  {
+   "id": "8992f04fa6c6dc21",
+   "title": "Dormant Agent: Stealthy Cross-Agent Attacks in VLM-Based Multi-Agent Systems via Emotion Steering",
+   "url": "https://arxiv.org/abs/2612.30602",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-18T12:11:46+00:00",
+   "topics": [
+    "AI and ML",
+    "Exploits",
+    "Red team"
+   ],
+   "relevance": 8,
+   "summary": "The paper presents a Dormant Agent attack in which an unmodified downstream agent in a VLM multi-agent system is activated by an emotional signal. The attacker controls only the upstream image, which steers the vision-language model toward an emotional expression that carries through inter-agent messages. A crafted knowledge-base item then stays dormant until retrieved on that signal, achieving attack success up to 67% while staying quiet on benign inputs.",
+   "takeaway": "Agent systems must be assessed as compositions, since a component that is safe in isolation can be triggered covertly through the messages and retrieval paths that connect it to others."
+  },
+  {
+   "id": "2081cf251a5f8d30",
+   "title": "InScribe: Internalizing Scaffolds through Agentic Reinforcement Learning",
+   "url": "https://arxiv.org/abs/2612.30546",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-18T11:35:03+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML",
+    "Programming"
+   ],
+   "relevance": 8,
+   "summary": "InScribe is a two-stage on-policy RL method in which a policy first writes its own harness for each task, then trains on tasks that remain unsolved under stock and rewritten harnesses, with teacher diagnoses used only as context. A 9B student beats Stock RL by 7.49 points on Terminal-Bench 2.0 and 6.74 on SWE-bench Verified under fixed harnesses. The gains transfer to unseen harnesses and to other agent benchmarks, suggesting the policy internalises how to use harnesses.",
+   "takeaway": "Scaffolds such as hints or harnesses can be used during training and removed afterwards, so the useful behaviour can persist in the weights rather than depending on runtime support."
+  },
+  {
+   "id": "41bbc0cff7d58130",
+   "title": "Uninterrupted Retrievals: Depleting Resources in Retrieval-Augmented Generation",
+   "url": "https://arxiv.org/abs/2612.30341",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-18T09:09:55+00:00",
+   "topics": [
+    "Vulnerability research",
+    "Exploits",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The paper introduces FISA, a query-only attack that makes iterative retrieval-augmented generation withhold its termination signal, turning one request into dozens of retrieval and model calls. The surface-form variants raise retrieval steps by up to 4.04x and latency by up to 3.85x, and the schema-compliant variant suppresses most answers. The proposed Semantic Entropy Guard removes 65.78% of the added overhead with a 0.35% false-alarm rate.",
+   "takeaway": "Letting the model decide when a loop ends creates a resource-exhaustion path that grammar constraints and rate limits do not close. Defenders should check whether each request is making real progress rather than only counting requests or tokens."
+  },
+  {
+   "id": "b5bffbc3316e2dd9",
+   "title": "Patch-Bench: Evaluating Data and Privilege Minimization in Skill-Using Agents",
+   "url": "https://arxiv.org/abs/2612.30302",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-18T08:40:30+00:00",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research"
+   ],
+   "relevance": 8,
+   "summary": "The authors show that coding agents that complete tasks correctly often also request more data and privileges than the task needs. They build Workflow Analyzer to find such risks and Patch-Bench, 100 Docker-based tasks with separate utility and safety verifiers. Functional success was found not to guarantee adherence to data-access and privilege boundaries.",
+   "takeaway": "Test agents for least privilege separately from task success, since a passing run can still have over-reached on data and permissions."
+  },
+  {
+   "id": "03b0cdd044021fd4",
+   "title": "Does the LLM Earn Its Place? Benchmark Validity and a Deployable Cascade for LLM-Based CVE Triage",
+   "url": "https://arxiv.org/abs/2612.29935",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-18T03:00:23+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Vulnerability research"
+   ],
+   "relevance": 8,
+   "summary": "The authors argue that LLM evaluations for CVE triage skip a lexical baseline and a usable escalation signal, which a deployed pipeline needs. They propose a cascade that calls the LLM only when a regex fails to name the vulnerability class, reaching 0.963 accuracy on 1,446 CVEs while sending just 7.3% of entries to the model. They also find that agreement of labels across repeated runs is the best-calibrated signal for deciding when to escalate, better than self-reported confidence.",
+   "takeaway": "Before adding an LLM to a detection pipeline, test whether a cheap deterministic rule already handles most cases, and use cross-run label agreement rather than self-reported confidence to decide what to escalate."
+  },
+  {
+   "id": "8d6a1c87d00208d9",
+   "title": "Should the Gate Read the Agent's Explanation? A Pre-Registered Test of Correlated Failure in LLM Action Gates",
+   "url": "https://arxiv.org/abs/2612.29776",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-17T23:29:32+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Blue team"
+   ],
+   "relevance": 8,
+   "summary": "A pre-registered experiment tests whether an LLM gate guarding agent actions should see the agent's explanation across 600 synthetic operations decisions. For the confirmatory configuration, showing explanations caused no observed rise in missed wrong actions, while the exploratory configuration's increase in misses was concentrated in cases with ambiguous record fields. Re-running identical inputs also flipped up to 5.7% of verdicts.",
+   "takeaway": "Re-test whether gates see explanations whenever models change, fix ambiguous data schemas rather than relying on prompt warnings, and measure verdict stability before trusting small benchmark differences."
+  },
+  {
+   "id": "4c7e808fe58bf65f",
+   "title": "Breaking the Agentic Attack Lifecycle: Tactical Defense Against Agentic Offensive Frameworks",
+   "url": "https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/",
+   "source": "Unit 42",
+   "kind": "article",
+   "published": "2026-12-21T22:15:05+00:00",
+   "topics": [
+    "AI and ML",
+    "Red team",
+    "Blue team"
+   ],
+   "relevance": 6,
+   "summary": "The Unit 42 post examines how attackers use agentic offensive frameworks to speed up and improve intrusions, and it analyses several key platforms. It promises defender mitigation strategies aligned to the attack lifecycle. The excerpt provided is only a teaser, so the specific techniques and recommendations are not visible here.",
+   "takeaway": "Agentic tooling compresses the attack lifecycle, so defences need to act at each stage rather than relying on slow, manual detection. Mapping controls to lifecycle phases is a practical way to plan against automated attackers."
+  }
+ ]
+}
