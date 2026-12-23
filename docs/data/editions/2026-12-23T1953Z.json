@@ -1,0 +1,161 @@
+{
+ "published": "2026-12-23T19:53:13+00:00",
+ "items": [
+  {
+   "id": "9a35b8d8d09e3bea",
+   "title": "Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+   "source": "Microsoft Security Blog",
+   "kind": "article",
+   "published": "2026-12-23T03:35:12+00:00",
+   "topics": [
+    "SOC",
+    "Blue team",
+    "Defence"
+   ],
+   "relevance": 9,
+   "summary": "Microsoft Defender Experts tracked Storm-3429, an actor assessed to have used an agentic offensive framework, which abused service principals and integrations from Ivanti ITSM in customers' Entra ID tenants. The actor mapped users and roles through Microsoft Graph, searched mailboxes for secrets, added new client secrets to other applications, and retrieved storage keys and AKS credentials where permissions allowed. Because the affected applications live in the customer's own tenant, Ivanti cannot disable them or rotate their credentials.",
+   "takeaway": "Third-party integration identities in your own tenant are your responsibility, so audit them for unauthorised secrets and certificates even when the vendor has a breach."
+  },
+  {
+   "id": "7bd59b0e3c37bc9b",
+   "title": "Who Is Watching Now, LLM or Human? How People Supervise AI Agents Once Approval Is Automated",
+   "url": "https://arxiv.org/abs/2612.36092",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-22T01:24:27+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 9,
+   "summary": "Analysing 88,787 tasks and over one million tool calls from real Claude Code sessions, the authors find developers approve almost every permission request yet still type redirecting guidance while approving. Most typed texts add requirements or choose between workable options, and the agent usually acted on them. When an LLM classifier took over approvals, it blocked ordinary commands far less often than people declined them, and blocks carried no new instruction.",
+   "takeaway": "Automating approval gates can quietly remove the moments where humans steer agents, so oversight evaluations should measure the guidance opportunities people keep, not just the block rate."
+  },
+  {
+   "id": "d0800c565bcc07f2",
+   "title": "HoneyAgent: When Do Deception Tripwires Reveal Hijacked LLM Agents?",
+   "url": "https://arxiv.org/abs/2612.36015",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-21T23:40:11+00:00",
+   "topics": [
+    "Blue team",
+    "Defence",
+    "AI and ML"
+   ],
+   "relevance": 9,
+   "summary": "HoneyAgent plants honey-tools and per-session honey-data in an LLM agent's environment to detect hijacking, and evaluates it over 8,832 AgentDojo runs. Attacker-directed tool calls far outnumber successful attacks, so success-based evaluation hides much of the threat. More attractive decoys improve detection, but they also fire on up to 16% of clean runs, and a decoy-aware injection cuts detection to 15 to 33%.",
+   "takeaway": "Measure attacker attempts, not just successful compromises, when judging a monitor. A decoy's realism raises coverage but also raises false positives, and an attacker who knows the decoys can evade them."
+  },
+  {
+   "id": "aa80b017a73eac3c",
+   "title": "Counterfactual Ground Truth for Credit Assignment in Agent Trajectories",
+   "url": "https://arxiv.org/abs/2612.35807",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-21T20:26:32+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 9,
+   "summary": "The authors build counterfactual ground truth for credit assignment in tool-using agent trajectories by branching recorded runs and continuing them with the same policy. They release CreditBench, with 980 trajectories and labels on 2,589 steps, and evaluate twelve credit assigners including nine LLM judges. The best judges recover the sign of a decisive step's advantage on 77 to 79 percent of committed steps and find the decisive step in 39 percent of trajectories, but none recover the advantage magnitude.",
+   "takeaway": "A credit signal can be good at identifying a culprit step yet useless as a training reward, so choose evaluation metrics according to the downstream use."
+  },
+  {
+   "id": "f168dc3dd81f6411",
+   "title": "Machine-Checked Security and Correctness Verification of the pKVM Hypervisor",
+   "url": "https://arxiv.org/abs/2612.35739",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-21T19:46:55+00:00",
+   "topics": [
+    "Vulnerability research",
+    "AI and ML",
+    "Defence"
+   ],
+   "relevance": 9,
+   "summary": "The authors machine-check the security and correctness of pKVM, the Android hypervisor, in Rocq, proving confidentiality and integrity of protected VM state against a malicious host. They introduce several new verification techniques and use multiple AI agents to build hundreds of thousands of lines of proofs that Rocq checks independently. The effort found over forty bugs, some of them security vulnerabilities exploitable through Iago attacks.",
+   "takeaway": "Formal verification of unmodified production C code is becoming practical, and AI-generated proofs are acceptable when a proof checker validates them independently."
+  },
+  {
+   "id": "a995f76f36d4345b",
+   "title": "The signed checkpoint that told two different stories: the Verus-Ethereum incident",
+   "url": "https://securelist.com/a-dfir-look-on-the-verus-ethereum-cross-chain-incident/122509/",
+   "source": "Securelist",
+   "kind": "article",
+   "published": "2026-12-23T10:00:34+00:00",
+   "topics": [
+    "Vulnerability research",
+    "Exploits",
+    "Blue team"
+   ],
+   "relevance": 8,
+   "summary": "The article reconstructs the July 2026 Verus-Ethereum bridge attack, which lost roughly $7.3 million to $7.5 million. The attacker exploited two implementations interpreting the same signed notarisation differently, with Verus seeing one state root while Ethereum accepted another, without breaking any signature or stealing a validator key. A second weakness meant the transfer proof was not properly tied to the value actually exported from Verus, allowing payouts unsupported by a legitimate source-chain transfer.",
+   "takeaway": "A valid signature does not guarantee that every verifier agrees on what it commits to, so cross-system checks must parse and bind data identically. Proofs must also be bound to the exact amount being claimed, not just to a state root."
+  },
+  {
+   "id": "85955e3491444df4",
+   "title": "Defending against a critical JSON.parse vulnerability in Node.js",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/",
+   "source": "Microsoft Security Blog",
+   "kind": "article",
+   "published": "2026-12-23T02:43:08+00:00",
+   "topics": [
+    "Vulnerability research",
+    "Exploits",
+    "Defence"
+   ],
+   "relevance": 8,
+   "summary": "CVE-2026-143945 is a critical memory corruption flaw in JSON.parse in Node.js 26 that can be triggered by unauthenticated input. Public proof-of-concept code crashes vulnerable applications with one request, while the demonstrated remote code execution depends on specific application and deployment conditions. Microsoft assesses denial of service as the more immediate threat, and upgrading is the only fix.",
+   "takeaway": "For unauthenticated parsers, availability impact often arrives first, so prioritise internet-facing services that accept untrusted JSON. Patching also requires restarting every process and rebuilding containers that use the vulnerable base image."
+  },
+  {
+   "id": "fd5f2c7ab38b77da",
+   "title": "PurpAgent: Integrating Security Reasoning into Coding Agents",
+   "url": "https://arxiv.org/abs/2612.37651",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-22T18:21:19+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Programming"
+   ],
+   "relevance": 8,
+   "summary": "PurpAgent Harness integrates security reasoning into coding agents by turning repository evidence into explicit security obligations that guide verification and repair. A 27B model was also fine-tuned on coding and security-review trajectories to perform both agent roles. The harness raised joint functional and security pass rates across seven backends, and third-party red teaming raised the share of secure apps from 35% to 55%.",
+   "takeaway": "Turning vague security review into explicit, checkable obligations inside the agent's own trajectory gives it actionable feedback to repair code within a limited budget. Evaluate coding agents on both functional and security pass rates, since functional success alone hides vulnerabilities."
+  },
+  {
+   "id": "397838f231dd4f7c",
+   "title": "Focal Credit Assignment for Ultra Long-Horizon Agentic Reinforcement Learning",
+   "url": "https://arxiv.org/abs/2612.37570",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-22T17:42:52+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "FocalRL targets credit assignment for long-horizon LLM agents trained with outcome-based reinforcement learning, where GRPO gives every action in a trajectory the same advantage. It finds that value changes concentrate on a few actions, then locates consequential errors in failed trajectories, restores the state before each error, and samples local repairs scored against rubrics. Combined with full-trajectory groups, it outperforms GRPO on BrowseComp, GAIA and SWE-bench Verified under the same rollout budget.",
+   "takeaway": "Trajectory-level rewards blur which actions actually mattered, so targeted local resampling from the point of failure gives much cleaner learning signal. Restoring state and re-branching is a practical way to get credit at the right step."
+  },
+  {
+   "id": "8a303c692fe8c64f",
+   "title": "It’s 10 p.m. Do you know what your crypto is doing?",
+   "url": "https://blog.trailofbits.com/2026/12/23/its-10-p.m.-do-you-know-what-your-crypto-is-doing/",
+   "source": "Trail of Bits",
+   "kind": "article",
+   "published": "2026-12-23T12:00:00+00:00",
+   "topics": [
+    "Defence",
+    "Programming"
+   ],
+   "relevance": 7,
+   "summary": "Trail of Bits released Cryptogrep, a static analysis tool that inventories cryptographic library calls and key or domain parameter use across 26 libraries and nine languages. It outputs JSON, SARIF and a CycloneDX cryptographic bill of materials. The release responds to NSA guidance and a joint OpenAI and Anthropic statement urging migration to post-quantum primitives.",
+   "takeaway": "You cannot plan a post-quantum migration without a current inventory of cryptographic use in your code, and a CBOM gives a machine-readable point-in-time view of it."
+  }
+ ]
+}
