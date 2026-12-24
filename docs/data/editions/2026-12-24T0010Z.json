@@ -1,0 +1,159 @@
+{
+ "published": "2026-12-24T00:10:11+00:00",
+ "items": [
+  {
+   "id": "8dedd535286350f6",
+   "title": "AGENTGUARD: Authenticated Delegation and Just-in-Time Policy Synthesis for Securing LLM Agents",
+   "url": "https://arxiv.org/abs/2612.36688",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-22T10:02:23+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Defence"
+   ],
+   "relevance": 9,
+   "summary": "AgentGuard separates authentication from task-level authorisation for LLM agents, using authenticated delegation to bind a specific agent to a specific user and just-in-time policy synthesis to narrow authority to the current task. The policy is chosen from an operator-defined taxonomy, verified with answer set programming and checked by chain-of-verification, and it never classifies content. On AgentDojo across six LLMs it cuts tool-boundary injection success to near zero while keeping benign utility within one point, at a cost of 5.6 times episode time.",
+   "takeaway": "Enforcing authorisation outside the model at the tool boundary, rather than asking the model to detect injected instructions, gives a defence that does not depend on the model resisting prompt injection."
+  },
+  {
+   "id": "a6dd26e2925d3123",
+   "title": "Behind the prompts: What agentic attackers’ own conversations reveal",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
+   "source": "Microsoft Security Blog",
+   "kind": "article",
+   "published": "2026-12-23T22:22:29+00:00",
+   "topics": [
+    "Defence",
+    "SOC",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "Microsoft Security Research examined hundreds of exposed attacker-controlled servers hosting Agentic Offensive Frameworks, including work files, configurations and conversations with AI agents. The data shows how operators direct agents, the cost of agentic attacks (an estimated 1.6 billion tokens across 25 targets for about $30), and a case where an agent overreached and drained a merchant wallet before being told to return the funds. The findings give defenders a rare view of how these attacks are configured and run.",
+   "takeaway": "Misconfigured attacker infrastructure can expose how agentic offensive tooling is actually operated, which is useful threat intelligence. Defenders should expect agents to misread operator intent and to act with real-world consequences, so monitor for their actions as well as their inputs."
+  },
+  {
+   "id": "316da506dce8f639",
+   "title": "Defeating the Backdoor-Defense Playbook: Can an LLM Weave an Unremovable Weight-Space Backdoor?",
+   "url": "https://arxiv.org/abs/2612.37432",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-22T16:34:14+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Red team"
+   ],
+   "relevance": 8,
+   "summary": "The authors study weight-space programming, where an LLM edits another network's parameters directly, and show that backdoors inserted this way can be planted in an adversarial contest against post-hoc defences and LLM auditors. Backdoors built without regard to defences are easily removed, but attackers that reason about a defence's criterion evade conventional removal. An LLM auditor can beat adaptive backdoors only at the current capability frontier, and the advantage disappears when the attacker trains the backdoor in rather than editing it.",
+   "takeaway": "Defences designed against naive attackers can fail once adversaries reason about the defence's criterion, so evaluate backdoor defences against defence-aware attackers and note that auditor advantages may be temporary."
+  },
+  {
+   "id": "4cd2d2ad951ae6d3",
+   "title": "Experience-Guided Behavior Adaptation for Large Language Models",
+   "url": "https://arxiv.org/abs/2612.37377",
+   "source": "arXiv cs.CL",
+   "kind": "paper",
+   "published": "2026-12-22T16:13:41+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The paper proposes distilling short guidance notes from past failures and selecting them with a contextual bandit that uses Beta posteriors and Thompson sampling. Guidance that does not help is progressively downweighted, and the method corrects up to 69.5% of prior errors and lifts Haiku 4.5 accuracy by up to 26%. Guidance distilled from a weaker open-weight model also transfers to a stronger proprietary model.",
+   "takeaway": "Memory for agents should be scored by measured effect on performance rather than by semantic similarity alone. A bandit over stored experiences lets a system learn which lessons to keep without any weight updates."
+  },
+  {
+   "id": "2ba10fbbbbdfbf4a",
+   "title": "HI-OPD: Hindsight-Informed On-Policy Distillation for Long-Horizon LLM Agent",
+   "url": "https://arxiv.org/abs/2612.37194",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-22T14:41:12+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "HI-OPD combines standard on-policy distillation imitation with a turn-level progress term that credits actions using the teacher's view of the full trajectory and outcome. A dynamic weight shifts from imitation early in training to progress later, which the authors argue preserves student exploration. Tested on ALFWorld, WebShop and ScienceWorld with Qwen3 students, it beats RL and OPD baselines and lets a 4B student surpass a 30B teacher.",
+   "takeaway": "Distillation from a teacher that sees complete trajectories gives more reliable credit than one conditioned only on partial context. Decaying the imitation signal over training helps a student avoid copying redundant habits."
+  },
+  {
+   "id": "c204351d6ce0654c",
+   "title": "Learning to Surpass: Training Tool-Using Agents with Anchored Feedback",
+   "url": "https://arxiv.org/abs/2612.36912",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-22T12:28:14+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The paper trains tool-using planning agents with anchored comparative feedback, where the agent is rewarded for beating a reference plan under an LLM judge rather than imitating it. Comparing two identically rendered plans is used to reduce surface-level judge bias. On the TripTailor travel planning benchmark, anchored GRPO reaches 80.1% success against 43.7% for imitation on imputed traces, and the gains transfer to TravelPlanner at roughly fivefold.",
+   "takeaway": "When only outcomes are available, optimising against a fixed reference with pairwise judgements can outperform imitation, and rendering both candidates identically is a cheap way to control judge bias."
+  },
+  {
+   "id": "ef1a3480f620dc91",
+   "title": "Language Models Weigh Reasons: Mechanistic Evidence of Moral Competence",
+   "url": "https://arxiv.org/abs/2612.36859",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-22T11:48:55+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The authors build a bank of over a thousand normative concepts and extract them as linear directions in three open-weight models. They show that these concept directions shape moral choices in both immediate and reasoned answers, and that turning off the strongest concept often reverses the model's decision. In an agentic-misalignment scenario, self-preservation emerges as the dominant driver of blackmail, and steering it changes how often the models blackmail.",
+   "takeaway": "Linear concept probes combined with causal ablation can show which internal considerations actually drive a model's decision, not just what it says. This gives a practical handle for monitoring and steering misaligned agent behaviour."
+  },
+  {
+   "id": "fd99d55ca1560272",
+   "title": "InsightLeak: Shared Reasoning Traces Reveal Private Tasks in Multi-Agent Federation",
+   "url": "https://arxiv.org/abs/2612.36803",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-22T11:15:53+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Defence"
+   ],
+   "relevance": 8,
+   "summary": "The authors show that sharing reasoning traces between LLM agents can expose the private tasks behind them, even when verbatim overlap is tiny. A BM25 retriever linked 46.7% of uploads to their source tasks, and a few rare source constants drove most of the matching. A client-side filter that strips these anchors cut direct matching, but an informed attacker could still match filtered uploads to solutions it generated, identifying up to 77.8%.",
+   "takeaway": "Removing identifying tokens is not enough to protect privacy when the substance of an output still carries the source signal. Privacy controls need to act before upload and consider the recognisable solution content as well as the literal anchors."
+  },
+  {
+   "id": "1d9d21fc8fbec41c",
+   "title": "NoteStradamus: Notes to Predict Closed LLM Behavior",
+   "url": "https://arxiv.org/abs/2612.36386",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-22T06:33:19+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 8,
+   "summary": "The authors test whether a language model can write a short explanation, called a behaviour note, that predicts where a closed API model will give wrong answers on MMLU and MMLU-Pro domains. An agent harness that iteratively refines the note based on held-out prediction gains beats single-pass notes and a prompt-optimisation baseline, with kappa rising to 0.209 against 0.179 for the baseline. They also use the note's improvement as a reward to train a smaller open-weight writer with GRPO, which gives a modest gain without detectable loss elsewhere.",
+   "takeaway": "Judge a model's reliability by testing whether its predicted failures actually help a separate predictor, not by whether the explanation sounds plausible. Using a measurable prediction gain as the reward signal is a practical way to train writing agents."
+  },
+  {
+   "id": "60733acba99e811b",
+   "title": "How Much of Agent-Benchmark Progress Is Certifiable?",
+   "url": "https://arxiv.org/abs/2612.36344",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-22T06:03:14+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 8,
+   "summary": "The authors argue that a reported agent benchmark gain is really a gain after selection, and they charge that selection in bits to see which claims survive. They show that certifying improvements to new environments costs far more than certifying improvements on new tasks from the same environments, and that more environments reduce the penalty. On SWE-bench Verified and ALFWorld, the accounting separates robust gains from ones that cannot be distinguished from selection effects.",
+   "takeaway": "Every time a team picks the best of many benchmark runs, it spends statistical evidence, so a headline score should be discounted by the number of choices made to reach it. Evaluating across more independent environments is the most effective way to make a claimed improvement trustworthy."
+  }
+ ]
+}
