@@ -1,5 +1,135 @@
 [
  {
+  "id": "32df23d98fbfaa4a",
+  "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+  "url": "https://arxiv.org/abs/2612.39766",
+  "source": "Hugging Face Papers",
+  "kind": "paper",
+  "published": "2026-12-22T19:00:00+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research"
+  ],
+  "relevance": 7,
+  "summary": "WebsiteBench asks agents to rebuild 70 full-stack websites by exploring a live reference site through a browser over 16 hours. The best model passes 71.2% of single page response tests but only 21.8% of interactive workflow tests, and agents reproduce just 10.3% of the stateful workflows they explore. Failures cluster into underexploration, not implementing observed behaviour, and stopping early with time left.",
+  "takeaway": "Agents can observe behaviour without reliably turning it into correct stateful code, so evaluate stateful workflows and persistence separately from static page fidelity.",
+  "carried_at": "2026-12-24T19:54:48+00:00"
+ },
+ {
+  "id": "e2d5060354b95cc4",
+  "title": "Polyphase Looped Language Models",
+  "url": "https://arxiv.org/abs/2612.39608",
+  "source": "Hugging Face Papers",
+  "kind": "paper",
+  "published": "2026-12-22T19:00:00+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research"
+  ],
+  "relevance": 7,
+  "summary": "Polyphase looped language models estimate a distribution over the latent state rather than a single converged point, by computing several nearby states in one forward pass using phase embeddings. From 140M to 1.3B parameters they beat the Parcae looped baseline on validation loss, LAMBADA, CORE and several downstream tasks, with stable training and faster generation. The gains extend to post-training on maths problems.",
+  "takeaway": "Averaging predictions over several sampled latent states in a single pass can improve reasoning models without the cost of running the loop many times.",
+  "carried_at": "2026-12-24T19:54:48+00:00"
+ },
+ {
+  "id": "bf1113e2a06fbbbe",
+  "title": "Break the Brake, Not the Wheel: Untargeted Jailbreak via Entropy Maximization",
+  "url": "https://arxiv.org/abs/2605.10764",
+  "source": "Hugging Face Papers",
+  "kind": "paper",
+  "published": "2026-12-20T19:00:00+00:00",
+  "topics": [
+   "AI and ML",
+   "Exploits",
+   "Red team"
+  ],
+  "relevance": 7,
+  "summary": "The paper revisits the claim that image jailbreaks on vision-language models do not transfer across models, using an untargeted threat model with no enforced response prefix. It finds refusals concentrate at high-entropy decision tokens and proposes UJEM-KL, which maximises entropy at those tokens while stabilising the rest. The method achieves competitive white-box success, improves transferability, and remains effective against representative defences.",
+  "takeaway": "Overly constrained attack objectives can understate transferability, so attackers should target the specific decision points where a model's refusal behaviour actually lives.",
+  "carried_at": "2026-12-24T19:54:48+00:00"
+ },
+ {
+  "id": "595cc9abe1764a9f",
+  "title": "WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model",
+  "url": "https://arxiv.org/abs/2612.38306",
+  "source": "Hugging Face Papers",
+  "kind": "paper",
+  "published": "2026-12-22T19:00:00+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research"
+  ],
+  "relevance": 7,
+  "summary": "WorldRUA lets a language-model agent operate a robot without training by rehearsing each program in a persistent, self-grown world model and only running steps certified safe on the physical robot. The model is foveated, detailed only where the next contact depends on it, and the agent moves a camera only when a step cannot be certified. It improves success on RoboTwin 2.0 and cuts time per episode, and it completes more real dual-arm trials than the best prior agent.",
+  "takeaway": "Agents can reduce costly trial and error by rehearsing actions in a persistent internal model and only acting when the rehearsal certifies safety, with perception invoked only where uncertainty remains.",
+  "carried_at": "2026-12-24T19:54:48+00:00"
+ },
+ {
+  "id": "74edc454b4ddb129",
+  "title": "Memory as Program: Should Agents Run Their Experience Instead of Rereading It?",
+  "url": "https://arxiv.org/abs/2612.38570",
+  "source": "Hugging Face Papers",
+  "kind": "paper",
+  "published": "2026-12-22T19:00:00+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research",
+   "Programming"
+  ],
+  "relevance": 7,
+  "summary": "MemAP expresses an LLM agent's control policy as executable programs that query accumulated memory, compute return-grounded action values, and enforce admissibility constraints rather than leaving memories as advisory context. On WebArena it reaches 61.9% success with GPT-4o and 68.7% with GPT-5, and it preserves retrieval quality better than A-MEM as memory grows. Ablations show that executing experience outperforms simply placing it in the context window.",
+  "takeaway": "Making memory an executable, queryable interface lets an agent enforce constraints and value estimates deterministically instead of hoping the model interprets retrieved text correctly. Treating experience as program inputs rather than prompt context is a useful design pattern for agent scaffolding.",
+  "carried_at": "2026-12-24T19:54:48+00:00"
+ },
+ {
+  "id": "9d627ef5e488937a",
+  "title": "Looking Is Not Using: Training-Free LLM Reranking via OV-Circuit Attribution",
+  "url": "https://arxiv.org/abs/2612.34997",
+  "source": "Hugging Face Papers",
+  "kind": "paper",
+  "published": "2026-12-20T19:00:00+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 8,
+  "summary": "The authors argue that query-key attention, which shows where an LLM looks, is a poor proxy for relevance because it favours passages that repeat query terms. They propose OVHead, a training-free reranker that scores passages by their contribution through the output-value circuit of selected attention heads, measured against an answer direction. It beats training-free baselines on BEIR and BRIGHT-Pro across three open-weight models and rivals some supervised rerankers.",
+  "takeaway": "Attention weights indicate where a model looks, not what it uses, so attribution through the value path gives a more faithful signal of influence on outputs.",
+  "carried_at": "2026-12-24T19:54:48+00:00"
+ },
+ {
+  "id": "2b00a3cf19ab0a98",
+  "title": "Contrastive Self-Distillation from User Feedback",
+  "url": "https://arxiv.org/abs/2612.35151",
+  "source": "Hugging Face Papers",
+  "kind": "paper",
+  "published": "2026-12-20T19:00:00+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research"
+  ],
+  "relevance": 7,
+  "summary": "The authors show that self-distillation from the next user message contains a confound, because even empty or unrelated messages shift a model's scores in response-dependent ways. CoSD removes this by contrasting the score shift from the real message with shifts from randomly sampled reference messages, which cancels the message-independent component without estimating it. It needs no reward model or extra generation, and it outperforms SDPO across several backbones and corpora.",
+  "takeaway": "When a learning signal is computed by comparing a model against itself, a shared baseline effect can leak into the update, and contrasting against reference inputs can cancel it cheaply.",
+  "carried_at": "2026-12-24T19:54:48+00:00"
+ },
+ {
+  "id": "48ca5b41cf7499ae",
+  "title": "A Gated MLP Is a Mixture of Rank-1 Experts",
+  "url": "https://arxiv.org/abs/2612.23584",
+  "source": "Hugging Face Papers",
+  "kind": "paper",
+  "published": "2026-12-19T19:00:00+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research"
+  ],
+  "relevance": 8,
+  "summary": "The authors show that a gated MLP of hidden width m is functionally equivalent to a mixture-of-experts layer with m rank-1 experts sharing the same gating function. The equivalence holds for any activation function and with top-k routing. The reverse also holds, so an MoE with gated MLP experts can be computed by one wide gated MLP and a router.",
+  "takeaway": "The distinction between dense gated MLPs and MoE layers is largely a design choice about expert expressiveness and gating sparsity. Treating them as separate architectural families can hide that they are two points on the same spectrum.",
+  "carried_at": "2026-12-24T19:54:48+00:00"
+ },
+ {
   "id": "b2d1e350454ed051",
   "title": "Two-pass Trajectory Calibration for Post-training Quantization",
   "url": "https://arxiv.org/abs/2612.37417",
@@ -46,23 +176,6 @@
   "relevance": 7,
   "summary": "The authors fine-tune Qwen3-1.7B so that every response begins with a safe or unsafe tag classifying the user's request, using self-distillation to keep the assistant's original behaviour. On the Aegis 2.0 test set the tagged model's F1 is non-inferior to dedicated guard classifiers at a three-point margin, with a modest recall gap. It also flags fewer safe but sensitive-sounding prompts on XSTest, which is a mixed result for over-refusal.",
   "takeaway": "A single model can serve as both assistant and guard by emitting a classification tag before its answer, cutting serving footprint at a small cost in recall. Self-distillation helps preserve the base model's behaviour while adding a new task.",
-  "carried_at": "2026-12-24T00:10:11+00:00"
- },
- {
-  "id": "752ce0e76dd219d6",
-  "title": "Chain-of-Thought Controllability Evaluations are Underelicited",
-  "url": "https://arxiv.org/abs/2612.35873",
-  "source": "arXiv cs.AI",
-  "kind": "paper",
-  "published": "2026-12-21T21:27:06+00:00",
-  "topics": [
-   "AI and ML",
-   "AI research",
-   "Blue team"
-  ],
-  "relevance": 8,
-  "summary": "The paper argues that current chain-of-thought controllability evaluations underestimate how well models can control their reasoning to evade monitors. Optimised prompts and a parameter-constrained LoRA finetuning method (PCFT) raise controllability substantially, and elicited controllability lowers a CoT monitor's detection rate from 82% to 50%. The authors recommend that developers apply and report elicitation procedures for safety-relevant capabilities.",
-  "takeaway": "A safety evaluation that fails to elicit a capability will understate the risk, so a negative result only bounds what was tried. Monitoring assurance depends on testing models under strong elicitation, not default prompts.",
   "carried_at": "2026-12-24T00:10:11+00:00"
  },
  {
@@ -177,22 +290,6 @@
   "relevance": 7,
   "summary": "A controlled experiment with 97 practitioners tested whether risk-framed digital nudges increase use of a static analysis tool on LLM-generated code. Risk-framed nudges produced significantly more scanner-mediated fixes and raised trust in LLM tools, while the standard nudge did not. Self-efficacy gains were linked to stronger intentions to act securely, though scanner use itself was not associated with changes in risk tolerance or trust.",
   "takeaway": "Security warnings that explain the risk drive more remediation of AI-generated code, and building developer self-efficacy may sustain that behaviour over time.",
-  "carried_at": "2026-12-24T00:10:11+00:00"
- },
- {
-  "id": "df4c536249bd977f",
-  "title": "Feedback Is Not a Free Lunch: The Exploration Cost of Auxiliary Information in Agentic Algorithm Discovery",
-  "url": "https://arxiv.org/abs/2612.36306",
-  "source": "arXiv cs.AI",
-  "kind": "paper",
-  "published": "2026-12-22T05:20:02+00:00",
-  "topics": [
-   "AI research",
-   "AI and ML"
-  ],
-  "relevance": 8,
-  "summary": "The authors study LLM agents that discover algorithms by writing, testing and revising programs, and find that truthful auxiliary feedback helps on some tasks but hurts on others. Across 15 tasks and five models, runs with sustained feedback found lower best scores and explored fewer alternative strategies. A Bayesian optimisation experiment reproduced this trade-off, with strong guidance causing search to miss better regions.",
-  "takeaway": "More information given to an agent can narrow its search and reduce exploration, so feedback should be tuned to refine promising ideas without locking out alternatives.",
   "carried_at": "2026-12-24T00:10:11+00:00"
  },
  {
@@ -376,23 +473,6 @@
   "carried_at": "2026-12-24T00:10:11+00:00"
  },
  {
-  "id": "c042d16b38d59142",
-  "title": "Prompting Strategies and Confidence Filtering in Agentic LLM Vulnerability Detection: An Empirical Study",
-  "url": "https://arxiv.org/abs/2612.35982",
-  "source": "arXiv cs.SE",
-  "kind": "paper",
-  "published": "2026-12-21T23:01:21+00:00",
-  "topics": [
-   "AI and ML",
-   "AI research",
-   "Vulnerability research"
-  ],
-  "relevance": 8,
-  "summary": "The authors ran a controlled study of an agentic LLM vulnerability scanner across 11 real Python repositories with confirmed Remote Code Execution CVEs, varying prompting style and confidence filtering. Non-neutral prompts such as expert personas and assumption injection gave only modest, model-dependent F1 gains while raising costs. Filtering findings against a checklist of concrete exploit evidence clearly beat filtering on the model's self-reported confidence, with ROC-AUC of 0.68 to 0.70 versus 0.47 to 0.54.",
-  "takeaway": "Treat aggressive detection prompts as configurations to be tested rather than templates to copy, and ground confidence in concrete exploit evidence rather than the model's own self-assessment.",
-  "carried_at": "2026-12-23T19:53:13+00:00"
- },
- {
   "id": "ebc0eab3d1479ee9",
   "title": "VERA: Verified Evidence Retrieval and Alignment for RAG-based Vulnerability Detection",
   "url": "https://arxiv.org/abs/2612.36500",
@@ -444,39 +524,6 @@
   "carried_at": "2026-12-23T19:53:13+00:00"
  },
  {
-  "id": "0ff500cc102ca16b",
-  "title": "When Does the Harness Matter for LLM-Driven Discovery?",
-  "url": "https://arxiv.org/abs/2612.36303",
-  "source": "arXiv cs.AI",
-  "kind": "paper",
-  "published": "2026-12-22T05:17:28+00:00",
-  "topics": [
-   "AI and ML",
-   "AI research"
-  ],
-  "relevance": 8,
-  "summary": "The authors benchmark eleven LLM-driven discovery harnesses across mathematical construction, GPU kernel optimisation and model training under fixed API cost and candidate budgets. Search harnesses generally beat independent sampling, and harness choice often matters more than upgrading the model. However, the top harness depends on both the model and the budget unit, and switching models reverses the order of 41% of harness pairs.",
-  "takeaway": "Harness rankings are conditional on model and budget, so evaluate agent scaffolding across several backbones and budget dimensions before concluding one design is best.",
-  "carried_at": "2026-12-23T19:53:13+00:00"
- },
- {
-  "id": "7a51c15e53fd162e",
-  "title": "FinMAS: Evaluating Indirect Prompt Injection in Financial Multi-Agent Systems",
-  "url": "https://arxiv.org/abs/2612.35728",
-  "source": "arXiv cs.AI",
-  "kind": "paper",
-  "published": "2026-12-21T19:37:33+00:00",
-  "topics": [
-   "AI and ML",
-   "AI research",
-   "Red team"
-  ],
-  "relevance": 8,
-  "summary": "FinMAS is a financial multi-agent benchmark of 57 tasks that measures indirect prompt injection by state change rather than text output. The authors split attack success into reach (whether the injection reaches the privileged agent) and obedience (whether it acts on it). Delegating work to a team lowered reach but raised obedience, pushing Claude Sonnet 4 from 36% to 73% attack success.",
-  "takeaway": "Adding agents to a system does not simply add safety; a relayed instruction from a trusted colleague can be obeyed far more readily than raw external data. Measure the configured multi-agent system itself rather than assuming a model's single-agent robustness carries over.",
-  "carried_at": "2026-12-23T19:53:13+00:00"
- },
- {
   "id": "7e489db53112e9e5",
   "title": "AttuneKV: Receiver-Aware KV-Cache Handoff for Efficient Multi-Agent Inference",
   "url": "https://arxiv.org/abs/2612.37607",
@@ -525,22 +572,6 @@
   "carried_at": "2026-12-23T19:53:13+00:00"
  },
  {
-  "id": "8b6a1a8f683254dc",
-  "title": "LEAH: Jointly Training LLM Agents to Act and Revise Their Harness",
-  "url": "https://arxiv.org/abs/2612.36154",
-  "source": "arXiv cs.LG",
-  "kind": "paper",
-  "published": "2026-12-22T02:42:08+00:00",
-  "topics": [
-   "AI research",
-   "AI and ML"
-  ],
-  "relevance": 8,
-  "summary": "LEAH jointly trains an LLM agent to decide when to revise its harness, meaning the context and tool-mediation scaffolding, and to take environment actions under the revised harness. It uses hierarchical reinforcement learning with separate advantage estimates, so revisions are credited for their downstream effects. The method reports a 96.43% success rate on ALFWorld, 65.48 on AppWorld Test-Normal and 76.04% on MedAgentGym, and the authors show that model and harness co-adapt during training.",
-  "takeaway": "Scaffolding decisions that persist across several steps need their own credit assignment, otherwise the learner cannot tell whether a harness change helped or hurt the actions that followed.",
-  "carried_at": "2026-12-23T19:53:13+00:00"
- },
- {
   "id": "94070ef5f6f3f603",
   "title": "Does Reinforcement-Learned Reasoning Make LLM Rerankers Generalise? A Reproducibility Study of Rank-R1",
   "url": "https://arxiv.org/abs/2612.36112",
@@ -554,22 +585,6 @@
   "relevance": 7,
   "summary": "This reproducibility study re-runs Rank-R1, which trains Setwise LLM rerankers with GRPO, on a single 24 GB GPU. The headline GRPO-over-SFT gain on BRIGHT reproduces, but the in-domain ranking at 7B flips with the shuffle seed and between paper versions, and new benchmarks TEMPO and RECOR show no general GRPO advantage. The authors also find that the claimed advantage is confined to a subset where SFT falls below BM25.",
   "takeaway": "Small test sets of around 40 to 50 queries and unreported sources of variance such as document order can produce differences that look real but do not survive re-running with multiple seeds.",
-  "carried_at": "2026-12-23T19:53:13+00:00"
- },
- {
-  "id": "552e1594c4a6da46",
-  "title": "Multi-Level Fault Diagnosis for LLM-based Multi-Agent Systems",
-  "url": "https://arxiv.org/abs/2612.36100",
-  "source": "arXiv cs.MA",
-  "kind": "paper",
-  "published": "2026-12-22T01:39:02+00:00",
-  "topics": [
-   "AI research",
-   "AI and ML"
-  ],
-  "relevance": 8,
-  "summary": "The authors propose a Bayesian framework that diagnoses persistent faults in LLM-based multi-agent systems by comparing reference and audit task runs. It combines verified member answers, execution conformance and delivery records to separate agent, protocol and compatibility-level deterioration. On controlled faults in code generation and maths reasoning, it beat a statistical detector and two LLM-as-a-judge evaluators on fault-level accuracy and produced fewer off-scope alerts.",
-  "takeaway": "Final team outcomes alone cannot distinguish between different root causes that produce the same failure, so diagnosis needs multiple independent evidence sources and the option to abstain when evidence is thin.",
   "carried_at": "2026-12-23T19:53:13+00:00"
  },
  {
@@ -1801,69 +1816,5 @@
   "summary": "CloudOpsBench tests AI agents on 45 realistic AWS operations tasks run against a high-fidelity emulator, graded on final environment state, action safety and cost. The best of ten models across six harnesses passes 61% of attempts, but 18% of passing attempts take an unsafe action. Most failures came from agents surveying only part of the environment and claiming completion without a final check, rather than from missing service knowledge.",
   "takeaway": "Agent failures in operational settings often come from poor environment discovery and skipped verification rather than missing knowledge, so agents need enforced final-state checks.",
   "carried_at": "2026-12-22T20:20:43+00:00"
- },
- {
-  "id": "acdbe5fc3cbfeb98",
-  "title": "Etak: General Embodied Navigation with Evolving Associative Memory and Agentic Harness",
-  "url": "https://arxiv.org/abs/2612.30218",
-  "source": "Hugging Face Papers",
-  "kind": "paper",
-  "published": "2026-12-17T19:00:00+00:00",
-  "topics": [
-   "AI research",
-   "AI and ML"
-  ],
-  "relevance": 7,
-  "summary": "Etak pairs an off-the-shelf vision-language model with a navigation model and adds Evolving Associative Memory, which stores trajectories, frames and outcomes and links fragments by semantic region to infer routes never fully travelled. The authors report that, without training, it beats 15 baselines on three navigation benchmarks, including a multi-modal instruction benchmark they introduce. Gains are large, with the agentic harness and multi-level verification credited for catching execution errors.",
-  "takeaway": "Keeping raw experience and letting memory be revised by each new task can beat fixed maps for agents, provided a supervisor model verifies execution against the plan.",
-  "carried_at": "2026-12-22T02:03:33+00:00"
- },
- {
-  "id": "2c4ecd41afb4be3b",
-  "title": "Accounting for Seed Noise in Language Model Pretraining: From Checkpoint Spread to Proxy Recipe Rankings",
-  "url": "https://arxiv.org/abs/2612.30317",
-  "source": "Hugging Face Papers",
-  "kind": "paper",
-  "published": "2026-12-17T19:00:00+00:00",
-  "topics": [
-   "AI research",
-   "AI and ML"
-  ],
-  "relevance": 7,
-  "summary": "The authors show that checkpoint spread within a single run cannot reliably predict cross-seed variance at small seed counts, so multi-seed runs are needed. They find single-source seed runs miss some noise floors and that variance differs across recipes, so pooling is invalid. Using dependence-aware Welch tests and a target-free SNR measure, they report strong rank correlation with observed transfer for choosing proxy recipes.",
-  "takeaway": "Compare pretraining recipes with dependence-aware significance tests over bundled seeds, not single runs or pooled variance, or apparent gains may just be noise.",
-  "carried_at": "2026-12-22T02:03:33+00:00"
- },
- {
-  "id": "65219053d06427c4",
-  "title": "Weight Averaging Silently Drops Exclusive Knowledge: Retention and Allocation in Language Model Merging",
-  "url": "https://arxiv.org/abs/2612.30467",
-  "source": "Hugging Face Papers",
-  "kind": "paper",
-  "published": "2026-12-17T19:00:00+00:00",
-  "topics": [
-   "AI research",
-   "AI and ML"
-  ],
-  "relevance": 7,
-  "summary": "The paper shows that weight averaging of fine-tuned language models preserves shared capabilities while silently dropping facts that only one parent knew, losing 33 to 49 percent of exclusive items despite strong aggregate scores. The authors introduce MergeWorld, a controlled environment with fact-level provenance, and show that aggregate metrics cannot reveal this loss. They also find that splitting a fixed exposure budget across branches before merging greatly improves retention.",
-  "takeaway": "Aggregate benchmark scores can hide selective forgetting after model merging, so audit merged checkpoints at the level of individual facts.",
-  "carried_at": "2026-12-22T02:03:33+00:00"
- },
- {
-  "id": "b0465229fd92a712",
-  "title": "Cloning Atari Worlds: Learning Games in the Weights",
-  "url": "https://arxiv.org/abs/2612.13841",
-  "source": "Hugging Face Papers",
-  "kind": "paper",
-  "published": "2026-12-17T19:00:00+00:00",
-  "topics": [
-   "AI and ML",
-   "AI research"
-  ],
-  "relevance": 8,
-  "summary": "The authors train neural world models that clone 26 Atari games and report 99.999% next-state accuracy over 119 million frames, with 93.4% of full episodes reproduced without any incorrect state. Agents trained entirely inside the learned simulator transfer to the real games and match agents trained on the originals. The key technique is committing predictions to discrete values at each step so that errors do not accumulate across rollouts.",
-  "takeaway": "Quantising predicted states to discrete values stops small approximation errors compounding over long rollouts, which is what lets single-step models sustain exact simulations for thousands of steps. This is a useful pattern for any learned simulator or world model where drift is the main failure mode.",
-  "carried_at": "2026-12-22T02:03:33+00:00"
  }
 ]

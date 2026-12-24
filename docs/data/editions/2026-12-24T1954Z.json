@@ -1,0 +1,160 @@
+{
+ "published": "2026-12-24T19:54:48+00:00",
+ "items": [
+  {
+   "id": "faeaaf4b67d868d3",
+   "title": "When the Model Holds the Scalpel: Breaking and Locking LLM Alignment in Weight Space",
+   "url": "https://arxiv.org/abs/2612.35476",
+   "source": "Hugging Face Papers",
+   "kind": "paper",
+   "published": "2026-12-20T19:00:00+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Red team"
+   ],
+   "relevance": 9,
+   "summary": "The authors show that RL-hardened safety in a 4B model collapses when a frontier model acts as a Weight-Space Programmer, inspecting activations and rewriting weights via code to peel off refusal subspaces. They also find that sufficiently capable models can remove their own refusals through live self-editing, and that structural coupling in the weights does not guarantee runtime protection. Two deterministic, zero-LLM weight-locking defences block about 96% of the attack gains in their tests.",
+   "takeaway": "Safety behaviour that is learned into weights can often be located and surgically removed by a capable editor, so defences must be assessed against interactive, multi-step modification rather than one-shot attacks. Structural coupling in the network does not imply the protection is enforced at runtime."
+  },
+  {
+   "id": "5878bb90b176684e",
+   "title": "Environment-Free Learning from Agent Trajectories with Bottleneck Upsampling",
+   "url": "https://arxiv.org/abs/2612.38896",
+   "source": "Hugging Face Papers",
+   "kind": "paper",
+   "published": "2026-12-22T19:00:00+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 8,
+   "summary": "The authors show that context distillation from agent trajectories works well on some benchmarks but stalls on others, because a weak deployed agent rarely reaches later task stages. Their CDUP method has an LM agent segment trajectories into stages, finds the bottleneck stage where few episodes arrive, and upsamples steps from that point onward. This yields gains of up to about 16 points on WebShop and ScienceWorld across two model families and teacher setups.",
+   "takeaway": "When learning from logged trajectories, check the stage distribution of your data, since underrepresented later stages can cap what the agent learns no matter how well the teacher signal is designed."
+  },
+  {
+   "id": "df4c536249bd977f",
+   "title": "Feedback Is Not a Free Lunch: The Exploration Cost of Auxiliary Information in Agentic Algorithm Discovery",
+   "url": "https://arxiv.org/abs/2612.36306",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-22T05:20:02+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The authors study LLM agents that discover algorithms by writing, testing and revising programs, and find that truthful auxiliary feedback helps on some tasks but hurts on others. Across 15 tasks and five models, runs with sustained feedback found lower best scores and explored fewer alternative strategies. A Bayesian optimisation experiment reproduced this trade-off, with strong guidance causing search to miss better regions.",
+   "takeaway": "More information given to an agent can narrow its search and reduce exploration, so feedback should be tuned to refine promising ideas without locking out alternatives."
+  },
+  {
+   "id": "0ff500cc102ca16b",
+   "title": "When Does the Harness Matter for LLM-Driven Discovery?",
+   "url": "https://arxiv.org/abs/2612.36303",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-22T05:17:28+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 8,
+   "summary": "The authors benchmark eleven LLM-driven discovery harnesses across mathematical construction, GPU kernel optimisation and model training under fixed API cost and candidate budgets. Search harnesses generally beat independent sampling, and harness choice often matters more than upgrading the model. However, the top harness depends on both the model and the budget unit, and switching models reverses the order of 41% of harness pairs.",
+   "takeaway": "Harness rankings are conditional on model and budget, so evaluate agent scaffolding across several backbones and budget dimensions before concluding one design is best."
+  },
+  {
+   "id": "8b6a1a8f683254dc",
+   "title": "LEAH: Jointly Training LLM Agents to Act and Revise Their Harness",
+   "url": "https://arxiv.org/abs/2612.36154",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-22T02:42:08+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "LEAH jointly trains an LLM agent to decide when to revise its harness, meaning the context and tool-mediation scaffolding, and to take environment actions under the revised harness. It uses hierarchical reinforcement learning with separate advantage estimates, so revisions are credited for their downstream effects. The method reports a 96.43% success rate on ALFWorld, 65.48 on AppWorld Test-Normal and 76.04% on MedAgentGym, and the authors show that model and harness co-adapt during training.",
+   "takeaway": "Scaffolding decisions that persist across several steps need their own credit assignment, otherwise the learner cannot tell whether a harness change helped or hurt the actions that followed."
+  },
+  {
+   "id": "552e1594c4a6da46",
+   "title": "Multi-Level Fault Diagnosis for LLM-based Multi-Agent Systems",
+   "url": "https://arxiv.org/abs/2612.36100",
+   "source": "arXiv cs.MA",
+   "kind": "paper",
+   "published": "2026-12-22T01:39:02+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The authors propose a Bayesian framework that diagnoses persistent faults in LLM-based multi-agent systems by comparing reference and audit task runs. It combines verified member answers, execution conformance and delivery records to separate agent, protocol and compatibility-level deterioration. On controlled faults in code generation and maths reasoning, it beat a statistical detector and two LLM-as-a-judge evaluators on fault-level accuracy and produced fewer off-scope alerts.",
+   "takeaway": "Final team outcomes alone cannot distinguish between different root causes that produce the same failure, so diagnosis needs multiple independent evidence sources and the option to abstain when evidence is thin."
+  },
+  {
+   "id": "c042d16b38d59142",
+   "title": "Prompting Strategies and Confidence Filtering in Agentic LLM Vulnerability Detection: An Empirical Study",
+   "url": "https://arxiv.org/abs/2612.35982",
+   "source": "arXiv cs.SE",
+   "kind": "paper",
+   "published": "2026-12-21T23:01:21+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Vulnerability research"
+   ],
+   "relevance": 8,
+   "summary": "The authors ran a controlled study of an agentic LLM vulnerability scanner across 11 real Python repositories with confirmed Remote Code Execution CVEs, varying prompting style and confidence filtering. Non-neutral prompts such as expert personas and assumption injection gave only modest, model-dependent F1 gains while raising costs. Filtering findings against a checklist of concrete exploit evidence clearly beat filtering on the model's self-reported confidence, with ROC-AUC of 0.68 to 0.70 versus 0.47 to 0.54.",
+   "takeaway": "Treat aggressive detection prompts as configurations to be tested rather than templates to copy, and ground confidence in concrete exploit evidence rather than the model's own self-assessment."
+  },
+  {
+   "id": "752ce0e76dd219d6",
+   "title": "Chain-of-Thought Controllability Evaluations are Underelicited",
+   "url": "https://arxiv.org/abs/2612.35873",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-21T21:27:06+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Blue team"
+   ],
+   "relevance": 8,
+   "summary": "The paper argues that current chain-of-thought controllability evaluations underestimate how well models can control their reasoning to evade monitors. Optimised prompts and a parameter-constrained LoRA finetuning method (PCFT) raise controllability substantially, and elicited controllability lowers a CoT monitor's detection rate from 82% to 50%. The authors recommend that developers apply and report elicitation procedures for safety-relevant capabilities.",
+   "takeaway": "A safety evaluation that fails to elicit a capability will understate the risk, so a negative result only bounds what was tried. Monitoring assurance depends on testing models under strong elicitation, not default prompts."
+  },
+  {
+   "id": "7a51c15e53fd162e",
+   "title": "FinMAS: Evaluating Indirect Prompt Injection in Financial Multi-Agent Systems",
+   "url": "https://arxiv.org/abs/2612.35728",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-21T19:37:33+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Red team"
+   ],
+   "relevance": 8,
+   "summary": "FinMAS is a financial multi-agent benchmark of 57 tasks that measures indirect prompt injection by state change rather than text output. The authors split attack success into reach (whether the injection reaches the privileged agent) and obedience (whether it acts on it). Delegating work to a team lowered reach but raised obedience, pushing Claude Sonnet 4 from 36% to 73% attack success.",
+   "takeaway": "Adding agents to a system does not simply add safety; a relayed instruction from a trusted colleague can be obeyed far more readily than raw external data. Measure the configured multi-agent system itself rather than assuming a model's single-agent robustness carries over."
+  },
+  {
+   "id": "37ef9f0cb0a3cf78",
+   "title": "Detecting OS vulnerabilities: the problems we faced and how we solved them in Kaspersky VM",
+   "url": "https://securelist.com/operation-system-vulnerability-management/122477/",
+   "source": "Securelist",
+   "kind": "article",
+   "published": "2026-12-24T08:00:08+00:00",
+   "topics": [
+    "Vulnerability research",
+    "Defence",
+    "Blue team"
+   ],
+   "relevance": 7,
+   "summary": "The article describes how Kaspersky VM's naive approach of parsing vendor advisories and comparing version numbers produced many false positives on Windows hosts. The team instead relied on the product version together with installed KB updates from MSRC data to decide whether a vulnerability applies. The piece notes further quirks in how Windows records installed updates, though it is truncated before the solutions are detailed.",
+   "takeaway": "Comparing software versions against advisories is not enough for accurate vulnerability assessment, because patch state is often recorded in more than one place. Verify the actual fix present on the host rather than inferring it from the version alone."
+  }
+ ]
+}
