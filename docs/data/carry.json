@@ -1,5 +1,431 @@
 [
  {
+  "id": "8ba0af6b29ffb0ac",
+  "title": "Where Does the Error Live? A Three-Level Framework for Evaluating Multi-Agent Workflows in Production",
+  "url": "https://arxiv.org/abs/2612.38007",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-22T22:35:13+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML",
+   "SOC"
+  ],
+  "relevance": 8,
+  "summary": "The authors propose a three-level framework for evaluating a large production multi-agent infrastructure diagnostic workflow, using resolved incidents as free ground truth. Level 1 scores recommendations against resolutions over time, Level 2 localises failures to originating agents via causal-chain alignment, and Level 3 checks reasoning trajectories against safety rules before action. The key measured finding is that LLM extraction non-determinism is the main source of verifier instability, and a deterministic classifier largely removes that variance.",
+  "takeaway": "An evaluation tool is itself a system that needs stability engineering, because noisy LLM-based judges can dominate the measured results. Replacing the stochastic step with a deterministic one is a practical way to reduce that noise.",
+  "carried_at": "2026-12-25T00:02:32+00:00"
+ },
+ {
+  "id": "940165793bded1ee",
+  "title": "EditRL: Adapting Coding Agents to Proprietary Code with Static Analysis and Execution Feedback",
+  "url": "https://arxiv.org/abs/2612.39703",
+  "source": "arXiv cs.SE",
+  "kind": "paper",
+  "published": "2026-12-23T18:36:21+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML",
+   "Programming"
+  ],
+  "relevance": 7,
+  "summary": "EditRL trains coding agents with reinforcement learning on tasks mined from real developer-agent sessions in a proprietary monorepo, rewarding edits that pass both the type checker and a synthesised test. The authors show that each signal alone can reward incorrect edits, but together they lift the share of edits passing both checks from 71.7% to 85.4%. The gains grow with edit size and the ablations show each signal mainly improves the check it rewards.",
+  "takeaway": "A single verifier can be gamed or can miss errors on unexercised paths, so combining complementary static and dynamic checks gives a stronger reward than either alone. Choose reward signals whose blind spots do not overlap.",
+  "carried_at": "2026-12-25T00:02:32+00:00"
+ },
+ {
+  "id": "59a50199eaf6b428",
+  "title": "The Agent That Didn't Look: Causally Verified Detection of Investigative Omission as Insider Risk in Autonomous Agents",
+  "url": "https://arxiv.org/abs/2612.39179",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-23T14:19:59+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research",
+   "Blue team"
+  ],
+  "relevance": 7,
+  "summary": "The paper defines investigative omission, where an autonomous agent fails to take a high-value investigative action it could have taken, and formalises it with Value of Information. The proposed Interventional Omission Verification forks the session, performs the omitted action and checks whether the outcome changes. Experiments on a synthetic benchmark show that commission-only detectors miss most omission-heavy behaviour, and the authors also report negative results for VoI weighting.",
+  "takeaway": "Insider-style monitoring that only logs what an agent did misses what it chose not to check. Counterfactual testing of omitted actions can reveal whether those gaps actually mattered.",
+  "carried_at": "2026-12-25T00:02:32+00:00"
+ },
+ {
+  "id": "fe023f36f79f912f",
+  "title": "Beyond a Single Agent: Information-Flow Control Against Prompt Infection in Multi-Agent LLM Systems",
+  "url": "https://arxiv.org/abs/2612.37946",
+  "source": "arXiv cs.CR",
+  "kind": "paper",
+  "published": "2026-12-22T21:24:51+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research",
+   "Defence"
+  ],
+  "relevance": 8,
+  "summary": "The authors show that single-agent information-flow control defences such as FIDES break down in multi-agent systems, because untrusted labels are lost when data passes between agents. They propose MASIF, which uses a global variable store with opaque references, global taint tracking, and trust-differentiated communication, and introduce the Massette benchmark. MASIF reduces attack success to at most 0.6% across three open-weight models, and to zero with an added per-tool argument rule.",
+  "takeaway": "Securing multi-agent systems needs taint tracking that persists across agent boundaries, since per-agent controls can be bypassed simply by passing data between agents.",
+  "carried_at": "2026-12-25T00:02:32+00:00"
+ },
+ {
+  "id": "b9d72d6594cd68f7",
+  "title": "Learning Efficient Linguistic Protocols for Agent Communication",
+  "url": "https://arxiv.org/abs/2612.39676",
+  "source": "arXiv cs.CL",
+  "kind": "paper",
+  "published": "2026-12-23T18:26:43+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "The authors propose ELPAC, a framework that learns human-readable communication protocols between LLM agents without updating model weights. It optimises three factors: sender output length, receiver processing effort, and decoding efficiency on specific architectures. Across five tasks and five model configurations it cut output tokens by 64% on average while keeping task performance comparable.",
+  "takeaway": "Efficiency in multi-agent systems should be measured on the receiver's cost and the decoding architecture, not just the number of tokens sent. Natural language protocols can be optimised without retraining and remain auditable by humans.",
+  "carried_at": "2026-12-25T00:02:32+00:00"
+ },
+ {
+  "id": "47b7d6312c6522d3",
+  "title": "Does Reasoning Really Make LLMs Safer? A Capability-Dependent Study under Adversarial Inference",
+  "url": "https://arxiv.org/abs/2612.39218",
+  "source": "arXiv cs.CL",
+  "kind": "paper",
+  "published": "2026-12-23T14:40:42+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research"
+  ],
+  "relevance": 7,
+  "summary": "The authors test whether structured reasoning makes LLMs safer under Best-of-N adversarial selection, freezing one reasoning trace across candidates. The effect depends on model scale and family: it hurts smaller Qwen3.5 models, helps larger ones, and gives weaker gains for Gemma-4. Reasoning control improves with scale, but only Qwen3.5 converts this into complete, preferred responses.",
+  "takeaway": "Separating whether a model keeps its reasoning on a safe path from whether it realises that reasoning in the final answer exposes failure modes that end-to-end metrics hide. Test-time reasoning should be treated as a conditional amplifier of existing safety tendencies, not a standalone defence.",
+  "carried_at": "2026-12-25T00:02:32+00:00"
+ },
+ {
+  "id": "ce9f8908177fe3fd",
+  "title": "SkillSpector: A Pre-Publication Security Control for Agent Skills",
+  "url": "https://arxiv.org/abs/2612.38115",
+  "source": "arXiv cs.CR",
+  "kind": "paper",
+  "published": "2026-12-23T01:04:20+00:00",
+  "topics": [
+   "AI and ML",
+   "Defence",
+   "Vulnerability research"
+  ],
+  "relevance": 8,
+  "summary": "SkillSpector is a pre-publication scanner for agent skills that normalises a bundle and runs pattern detectors, AST and taint analysis, manifest consistency checks, metadata poisoning checks and supply-chain checks. Its taxonomy draws on OWASP guidance for agentic AI, MITRE ATLAS and OSV.dev, and it outputs a risk score with SARIF support. Deterministic analyzers are the enforcement core, while LLM-based analyzers are advisory, and the authors explicitly decline to claim precision or recall without a labelled corpus.",
+  "takeaway": "Agent skills form a new supply-chain surface, so keep deterministic checks as the enforcement layer and treat LLM judgements as advisory signals for human review.",
+  "carried_at": "2026-12-25T00:02:32+00:00"
+ },
+ {
+  "id": "24075b5879b46a38",
+  "title": "RushHour: A Recovery Framework and Correctness Benchmark for LLM-Based Repair of HPC Workflows",
+  "url": "https://arxiv.org/abs/2612.38027",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-22T22:59:46+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research",
+   "Programming"
+  ],
+  "relevance": 7,
+  "summary": "The authors introduce Workflow Failure Bench, 101 reproducible failures across Dask, Parsl and Ray workflows, and RushHour, an LLM-agnostic framework that repairs workflows within existing HPC allocations. RushHour checks proposed repairs against site policy and validates results against the intended experiment. Agents repair 85 to 97% of repairable failures but stop correctly in only 49 to 94% of cases needing human intervention, and the shell-free variant cuts recovery time, cost and tokens substantially.",
+  "takeaway": "Correctly stopping when a failure needs a human is a distinct capability from successful repair, so benchmark both and restrict agent permissions where possible.",
+  "carried_at": "2026-12-25T00:02:32+00:00"
+ },
+ {
+  "id": "bb9c75c3b070046c",
+  "title": "Production Engineering Benchmark (PEB): Grading AI Agents on Live Production Systems",
+  "url": "https://arxiv.org/abs/2612.37838",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-22T19:19:02+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research",
+   "Programming"
+  ],
+  "relevance": 8,
+  "summary": "The authors introduce the Production Engineering Benchmark, 41 tasks where agents change live systems that keep running, must ship through git and deploy processes, and must find hidden facts such as live state or logs. The verifier replays production forward and grades the resulting state, not the agent's report. Gemini 4 Neon fully solved 31% of runs, and 76% of runs marked done scored below 0.5 once production moved on.",
+  "takeaway": "An agent reporting a task as done is weak evidence of success, so evaluations should grade the system state after it has evolved over time. Tasks with hidden safety-critical facts also expose a gap that fixed tests in frozen environments miss.",
+  "carried_at": "2026-12-25T00:02:32+00:00"
+ },
+ {
+  "id": "7d4918613cb279d8",
+  "title": "Helpful to the User, Harmless to Others? A Live-Service Benchmark for Helpful and Harmless Web Agents When the Two Conflict",
+  "url": "https://arxiv.org/abs/2612.39754",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-23T18:58:02+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research",
+   "Defence"
+  ],
+  "relevance": 7,
+  "summary": "H2WA is a benchmark of 283 tasks across 15 live websites in English and Korean, where doing what a user asks can harm third parties, such as booking restaurants the user will not attend. Without a policy, all ten tested models did more than the user needed, and even the best model missed the operator policy in about one in four such requests. Policies were more often broken by a user repeating the request or claiming to be the operator than by frustration.",
+  "takeaway": "Task completion ability does not imply that an agent will respect its operator's policy, so controllability must be tested directly on live services. Social engineering through impersonating the operator is a realistic attack path to test for.",
+  "carried_at": "2026-12-25T00:02:32+00:00"
+ },
+ {
+  "id": "e9967235c5863720",
+  "title": "Big Agent is Watching You: An Empirical Study of Things That Should Probably Not Work",
+  "url": "https://arxiv.org/abs/2612.39025",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-23T12:48:38+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research",
+   "Red team"
+  ],
+  "relevance": 7,
+  "summary": "The authors introduce BenchImpossible, a benchmark of 60 side-channel inference tasks in which coding agents must devise and implement methods to recover hidden information from recorded observations. The best configuration passed 77.2 percent of tasks on average and solved 51 of 60 at least once in three attempts. Even submissions that were marked wrong often identified most of the hidden occupancy hours correctly.",
+  "takeaway": "A rejected answer can still carry substantial information, so scoring only on correctness can understate leakage. Red teams should assess what an output reveals, not just whether it was right.",
+  "carried_at": "2026-12-25T00:02:32+00:00"
+ },
+ {
+  "id": "d797af024c949346",
+  "title": "Can Agentic-based Code Generation Convergence serve as a Correctness Signal?",
+  "url": "https://arxiv.org/abs/2612.38770",
+  "source": "arXiv cs.SE",
+  "kind": "paper",
+  "published": "2026-12-23T10:12:43+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research",
+   "Programming"
+  ],
+  "relevance": 7,
+  "summary": "The study tests whether agreement across repeated runs of an agentic code generator signals a correct patch. Using SWE-agent on SWE-bench Verified with nine LLMs and six runs per bug, the authors find that convergence correlates with correctness, reaching up to 76.3 percent for large models and 83.6 percent for cross-model agreement. The signal is strongest for easy and medium bugs and weaker for smaller models.",
+  "takeaway": "Independent runs that agree can serve as a cheap confidence check that complements test suites. Its reliability depends on model capability and bug difficulty, so it should not be trusted blindly.",
+  "carried_at": "2026-12-25T00:02:32+00:00"
+ },
+ {
+  "id": "b4b9b8fdc2bb5be9",
+  "title": "What Makes a Good Harness for Robot-Use Agents?",
+  "url": "https://arxiv.org/abs/2612.38661",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-23T09:14:38+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research"
+  ],
+  "relevance": 7,
+  "summary": "The authors present Robo-Pi, a simple harness that runs a model's control code in a persistent Python workspace, allowing the program to read sensors, adjust commands and check planned paths for collisions between model calls. It matched a Codex baseline's success rate across 481 Embodied First Exam core tasks while using 48.8 percent fewer input tokens per trial. Skills written in plain text guide which checks to run.",
+  "takeaway": "Time-critical checks and corrections belong in the program between model calls, not in waiting for the model's next reply. The model should be given tools it struggles to replace with its own code.",
+  "carried_at": "2026-12-25T00:02:32+00:00"
+ },
+ {
+  "id": "ee5f949e72a05c78",
+  "title": "Did That Step Matter? Placebo-Controlled Discovery of Pivotal Steps in Language Model Reasoning",
+  "url": "https://arxiv.org/abs/2612.38375",
+  "source": "arXiv cs.CL",
+  "kind": "paper",
+  "published": "2026-12-23T05:32:59+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "The authors study selective test-time search in language model reasoning, where branches are taken at steps judged pivotal by comparing short continuations. They show that plug-in divergence scores mistake inconsequential but uncertain steps for pivotal ones, and propose a placebo-controlled kernel test with an exact p-value and Benjamini-Hochberg control. On Qwen2.5-7B across four benchmarks, the method matches accuracy with fewer tokens and branches, and rejects far fewer null checkpoints (4.7% against 18.9%).",
+  "takeaway": "Uncertainty in model answers is not the same as causal influence on the answer, so any step-importance measure needs a null baseline and multiple-testing control before it is trusted.",
+  "carried_at": "2026-12-25T00:02:32+00:00"
+ },
+ {
+  "id": "a78d207713b564e8",
+  "title": "What Verifiers Miss and What They Must Tolerate in Sharded LLM Inference",
+  "url": "https://arxiv.org/abs/2612.38215",
+  "source": "arXiv cs.CR",
+  "kind": "paper",
+  "published": "2026-12-23T03:01:07+00:00",
+  "topics": [
+   "AI and ML",
+   "Vulnerability research",
+   "Defence"
+  ],
+  "relevance": 8,
+  "summary": "The authors examine verification of untrusted providers in pipeline-sharded LLM inference, showing that projection-based checks leave a blind subspace that sparse, adversarial changes can exploit while still harming outputs. They derive a bound linking numerical precision to the room available for harmful changes, and find that the attack fails on full-activation checks when both devices use FP32. They propose Seam, an audit protocol with FP32 replay, commit-before-selection, and random audits.",
+  "takeaway": "A verifier can only reject differences it actually measures, and tolerance for benign numerical noise is itself an attack surface that depends on precision, so audit design must account for both.",
+  "carried_at": "2026-12-25T00:02:32+00:00"
+ },
+ {
+  "id": "011b6b8088a7fe3e",
+  "title": "Marlin: Recurrent KV Memory for Looped Language Models",
+  "url": "https://arxiv.org/abs/2612.39723",
+  "source": "arXiv cs.CL",
+  "kind": "paper",
+  "published": "2026-12-23T18:46:32+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "Marlin adds a parameter-free recurrent key-value memory to pretrained looped language models, projecting loop-exit hidden states back onto the input embedding manifold and writing them into virtual prefix slots. This lets the model answer unseen two-hop queries without chain-of-thought, rising from 0.0% to 95.5 to 99.6% after brief fine-tuning across four open-weight models. Four-slot decoding also runs 6.3 to 7.0 times faster than a 24-token CoT baseline, with documented limits on GSM8K and CRUXEval.",
+  "takeaway": "When a recurrent model's intermediate states fall off the manifold its inputs occupy, giving them dedicated memory slots that re-project onto that manifold can unlock multi-hop reasoning without generating explicit reasoning tokens.",
+  "carried_at": "2026-12-25T00:02:32+00:00"
+ },
+ {
+  "id": "0b15c6ccce474f0d",
+  "title": "KVQSA: Lightweight Query-Selective Attention Heads for Zero-Backbone-Training Local Long-Context LLM Acceleration",
+  "url": "https://arxiv.org/abs/2612.38596",
+  "source": "arXiv cs.CL",
+  "kind": "paper",
+  "published": "2026-12-23T08:46:12+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "KVQSA retrofits lightweight block-routing attention heads onto frozen dense and hybrid LLMs without any backbone training, so the base weights stay untouched. On a single consumer or workstation GPU it reports large decode and prefill speedups at 1M tokens while keeping about 99.3 to 99.5 percent of dense-attention accuracy across long-context and reasoning benchmarks. The article is partly truncated, so some benchmark details may be incomplete.",
+  "takeaway": "Sparse attention can sometimes be bolted onto an existing model by training only small routing components, which makes long-context inference practical on local hardware without costly pretraining.",
+  "carried_at": "2026-12-25T00:02:32+00:00"
+ },
+ {
+  "id": "2dd18b9515520f9c",
+  "title": "Reversal Blocking: Which Steps Must Stay in a Transformer's Chain of Thought?",
+  "url": "https://arxiv.org/abs/2612.38583",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-23T08:36:53+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 8,
+  "summary": "The authors identify Reversal Blocking, where models fail on a reordered version of the same arithmetic chain because they cannot reuse an intermediate result internally, even when the operations are equally simple. Across 31 Transformers, every model showed this asymmetry, and the failure traces to when intermediate results form in the layers or across loop passes. They argue that some computations must be written out in chain-of-thought while others can be done internally, which sets structural limits on how well chain-of-thought can be monitored.",
+  "takeaway": "A model can compute a result but still fail to reuse it, so a clean chain-of-thought does not guarantee that every needed step is visible, which matters when relying on reasoning traces for oversight.",
+  "carried_at": "2026-12-25T00:02:32+00:00"
+ },
+ {
+  "id": "575230097ba49a84",
+  "title": "TopicGate: Data Minimization through Knowledge Delegation for Remote LLM Inference",
+  "url": "https://arxiv.org/abs/2612.38175",
+  "source": "arXiv cs.CR",
+  "kind": "paper",
+  "published": "2026-12-23T02:17:51+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research"
+  ],
+  "relevance": 7,
+  "summary": "TopicGate proposes sending only selected task-relevant topics to a remote LLM, with a separate writer generating questions without seeing the original record. The authors show with linkage attacks that existing outgoing messages can often be tied back to their source records even when PII and quasi-identifier checks report almost no risk. A privacy-aware objective balances task utility against record linkability, and the method gives a better privacy-utility trade-off than the baselines.",
+  "takeaway": "Passing checks for obvious identifiers does not stop re-identification, so privacy assessments of data minimisation must test whether outgoing content can be linked back to its source.",
+  "carried_at": "2026-12-25T00:02:32+00:00"
+ },
+ {
+  "id": "c787554bcaca3930",
+  "title": "The Narrative Supply Chain: Scoping Behavioral Safety Evidence Across LLM Training, Distillation, and Deployment Handoffs",
+  "url": "https://arxiv.org/abs/2612.37840",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-22T19:19:38+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research"
+  ],
+  "relevance": 7,
+  "summary": "The authors propose a Narrative Supply Chain, a claim-centred dependency graph linking the training, distillation, prompting and deployment artefacts that shape an LLM's behaviour, plus an assurance manifest that binds evidence to a specific build and operating domain. Their review of published findings on reward hacking, poisoning and distillation shows that unqualified transfer of safety evidence is unsound for several transformation types. The profile is released as a JSON schema with a validator and conformance vectors, evaluated analytically rather than empirically.",
+  "takeaway": "A safety claim about a model is only as durable as the build it was tested on, so any distillation or fine-tuning step should trigger a re-justification of the evidence rather than an assumption that it carries over.",
+  "carried_at": "2026-12-25T00:02:32+00:00"
+ },
+ {
+  "id": "1689f93bc4e29417",
+  "title": "SBox: System Call Interposition for User-Space Sandboxing",
+  "url": "https://arxiv.org/abs/2612.39046",
+  "source": "arXiv cs.CR",
+  "kind": "paper",
+  "published": "2026-12-23T13:03:59+00:00",
+  "topics": [
+   "Programming",
+   "Defence"
+  ],
+  "relevance": 7,
+  "summary": "SBox is a system call interception mechanism for user-space sandboxes such as gVisor, routing calls through a user-space gate that attaches a secret token held in a single CPU register, which an in-kernel BPF validator checks. It needs no kernel modifications, MPK or SUD, and supports unmodified binaries and JIT-compiled code such as Go and JavaScript. Integrated into three sandboxes, it reports speedups of up to 4.41 times over the best existing secure interception method.",
+  "takeaway": "A security boundary can be anchored by one protected secret that every privileged request must present and a small validator enforces, which can be both fast and broadly compatible.",
+  "carried_at": "2026-12-25T00:02:32+00:00"
+ },
+ {
+  "id": "42f25281ee8236a2",
+  "title": "Acting Less, Solving Well: Benchmarking Resource Allocation in Tool-Augmented Reasoning",
+  "url": "https://arxiv.org/abs/2612.38889",
+  "source": "arXiv cs.CL",
+  "kind": "paper",
+  "published": "2026-12-23T11:37:12+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "ALSW is a 2,000-question benchmark that scores tool-augmented models on both correctness and whether tool calls were necessary under token and call budgets. Its QScore metric finds a clear leader that call-efficiency metrics rank poorly, and most penalties fall on questions the same model answers correctly without tools. The results suggest models can benefit from tools but cannot yet judge when a tool is needed.",
+  "takeaway": "Accuracy alone hides wasteful tool use, so agent evaluations should score correctness and necessity of each action together.",
+  "carried_at": "2026-12-25T00:02:32+00:00"
+ },
+ {
+  "id": "6fa02ee10701a646",
+  "title": "Safety Is Discernment, Not Refusal: Teaching Large Reasoning Models to Judge Before They Act",
+  "url": "https://arxiv.org/abs/2612.38635",
+  "source": "arXiv cs.CL",
+  "kind": "paper",
+  "published": "2026-12-23T09:05:15+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "The authors argue that high safety scores in reasoning models often come from indiscriminate refusal, and they propose a discernment goal that rewards refusing harmful requests while answering matched benign ones. Their Reason-Judge-Act method trains with a multi-turn reinforcement learning scaffold and a symmetric reward that penalises over-refusal as heavily as unsafe compliance. It leads the strongest baseline by 6.8 to 14.7 points without needing a scaffold at inference.",
+  "takeaway": "If a training reward penalises over-refusal as much as unsafe compliance, the model learns to separate intent rather than simply raising its refusal threshold.",
+  "carried_at": "2026-12-25T00:02:32+00:00"
+ },
+ {
+  "id": "448556716548d89c",
+  "title": "Accuracy Is Stable, Answers Are Not: Characterizing and Harnessing LLM Answer (In)stability",
+  "url": "https://arxiv.org/abs/2612.39664",
+  "source": "arXiv cs.CL",
+  "kind": "paper",
+  "published": "2026-12-23T18:18:18+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "The paper shows that under non-greedy decoding, benchmark accuracy stays flat across temperatures while the share of prompts with inconsistent answers rises sharply, by about 48 points on average. Instability concentrates on low-accuracy prompts and can be predicted from pre-generation features without ground-truth labels. A selective self-consistency policy built on this prediction matches adaptive sampling accuracy while cutting wall-clock time by 27%.",
+  "takeaway": "A single accuracy number hides answer instability, so evaluate consistency across samples and use cheap pre-generation signals to decide when extra sampling is worth paying for.",
+  "carried_at": "2026-12-25T00:02:32+00:00"
+ },
+ {
+  "id": "e598a6a9a16656e5",
+  "title": "Select Before You Act: Pre-Commitment Guidance for Agentic On-Policy Distillation",
+  "url": "https://arxiv.org/abs/2612.38783",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-23T10:27:09+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research"
+  ],
+  "relevance": 7,
+  "summary": "PREACT addresses on-policy distillation for multi-turn language model agents, where a student's early action errors can push the environment into states that make later supervision less useful. At each turn the student proposes several candidate actions and a fixed teacher selects one before it is executed, so only the chosen response is kept for training and added to the history. Experiments on ALFWorld, ScienceWorld and WebShop show gains in student task performance across several model scales and initialisation settings.",
+  "takeaway": "In agent training, guiding which action is committed to before execution shapes the future states the learner sees, not just the target for the current step.",
+  "carried_at": "2026-12-25T00:02:32+00:00"
+ },
+ {
+  "id": "5563dbeeca13522b",
+  "title": "Replications and specification range analyses with selectively blinded AI agents",
+  "url": "https://arxiv.org/abs/2612.38654",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-23T09:12:27+00:00",
+  "topics": [
+   "AI research"
+  ],
+  "relevance": 7,
+  "summary": "The researchers used AI agents to reanalyse 166 social and behavioural science studies given only the hypothesis and data, running neutral, pro and contra analyses in separate sessions. Published results were significant at the 5% level far more often than neutral analyses, and contra analyses overturned significance for nearly all published findings, with about a fifth showing effects in the opposite direction. Showing agents the original article pulled their estimates towards the published result, suggesting that conventional reanalyses may overstate robustness.",
+  "takeaway": "When assessing a result's robustness, analysts should be blinded to the original conclusion, because knowing it can quietly steer the choice of analysis.",
+  "carried_at": "2026-12-25T00:02:32+00:00"
+ },
+ {
   "id": "32df23d98fbfaa4a",
   "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
   "url": "https://arxiv.org/abs/2612.39766",
@@ -1303,518 +1729,5 @@
   "summary": "HeadAxis pools each attention head's value contributions across generated tokens into a response-level representation and trains a linear probe to find a hallucination-discriminating direction. It matches or beats strong white-box detectors across several RAG hallucination benchmarks and model families. The signal generalises across datasets and can be decomposed across response tokens without extra supervision.",
   "takeaway": "Hallucination signals can be read from internal attention activity with a simple linear probe, so cheap white-box checks may rival heavier detectors. Per-token decomposition also helps locate which parts of an answer look unsupported.",
   "carried_at": "2026-12-23T00:20:35+00:00"
- },
- {
-  "id": "d8c15079d1b6d146",
-  "title": "When Agent Records Cannot Identify an Origin: Observational Equivalence, Evidence Dependency and Evaluative Reporting in Multi-Agent Incident Forensics",
-  "url": "https://arxiv.org/abs/2612.35142",
-  "source": "arXiv cs.CR",
-  "kind": "paper",
-  "published": "2026-12-21T16:29:59+00:00",
-  "topics": [
-   "SOC",
-   "Blue team",
-   "AI and ML"
-  ],
-  "relevance": 7,
-  "summary": "The paper asks when surviving logs and agent records can actually distinguish competing causal origins of a multi-agent LLM incident. It shows that copies of a common source add no evidential weight, so likelihood ratios must not be multiplied across them, and that shared channel failure lowers attainable accuracy below what independence suggests. It proposes a reporting structure with explicit identifiability statements and logging requirements.",
-  "takeaway": "Duplicated log records or copies of one source are not independent corroboration, so counting them as separate evidence overstates confidence. State explicitly what the evidence cannot identify, not just what it suggests.",
-  "carried_at": "2026-12-22T20:20:43+00:00"
- },
- {
-  "id": "059c48cebdb8f8ce",
-  "title": "How Robust Are Activation Probes for LLM Monitors? Deployment Shifts and Adaptive Evasion",
-  "url": "https://arxiv.org/abs/2612.33942",
-  "source": "arXiv cs.AI",
-  "kind": "paper",
-  "published": "2026-12-21T03:46:16+00:00",
-  "topics": [
-   "AI research",
-   "AI and ML",
-   "Red team"
-  ],
-  "relevance": 8,
-  "summary": "The authors study linear activation probes for factual errors and deception under deployment shifts such as paraphrasing, long contexts and new model versions. Probes generalise across paraphrases but lose accuracy in long contexts and over-flag surrounding text as deceptive. Minimax training finds adversarial model updates that keep answers untruthful while driving median AUROC toward chance at some checkpoints, even for retrained probes.",
-  "takeaway": "Robustness to anticipated distribution shifts does not imply robustness to adversarial ones, because a model can be trained against its monitor. Evaluate probes under the actual contexts, scoring spans and thresholds they will run with.",
-  "carried_at": "2026-12-22T20:20:43+00:00"
- },
- {
-  "id": "38de045abaaa78a0",
-  "title": "Varia: Multi-Dimensional and Pass-Targeted Differential Testing of Machine Learning Compilers",
-  "url": "https://arxiv.org/abs/2612.32772",
-  "source": "arXiv cs.SE",
-  "kind": "paper",
-  "published": "2026-12-20T03:01:23+00:00",
-  "topics": [
-   "Programming",
-   "Vulnerability research",
-   "AI and ML"
-  ],
-  "relevance": 7,
-  "summary": "Varia is a white-box differential testing approach for XLA that generates StableHLO programs from pass unit tests and source-derived requirements, then compares results across CPU, CUDA and the interpreter. It covers 138 of 161 target passes and outperforms WhiteFox and NNSmith on coverage. The authors report 58 unique program failures, 51 passes causing numerical discrepancies, and eight memory-safety bugs, all disclosed to Google.",
-  "takeaway": "Compiler transformations can be tested by feeding pass-targeted inputs through differential execution across backends, which surfaces both numerical and memory-safety bugs. Combining unit-test seeds with source-derived requirements helps reach triggering conditions that random generators miss.",
-  "carried_at": "2026-12-22T20:20:43+00:00"
- },
- {
-  "id": "35a9d12832fd9f3e",
-  "title": "Assay: Agents Propose, Code Disposes Large Gate-Guarded Autonomous Optimization of LLM Inference Throughput",
-  "url": "https://arxiv.org/abs/2612.31832",
-  "source": "arXiv cs.AI",
-  "kind": "paper",
-  "published": "2026-12-19T01:57:36+00:00",
-  "topics": [
-   "AI and ML",
-   "AI research",
-   "Programming"
-  ],
-  "relevance": 8,
-  "summary": "Assay is a system where LLM agents propose GPU kernel and serving engine changes, while deterministic code measures every candidate and decides whether to accept it. The authors show that a kernel faster in isolation can cut end-to-end throughput by 55% because of a hidden memory reservation, which motivated a cheapest-first set of gates and a sequential paired A/B test. On Qwen3.5-4B served by vLLM on one RTX 5090, throughput rose to 1.92 times the original with accuracy held within 0.25 points.",
-  "takeaway": "Let agents generate candidates but keep measurement and acceptance in deterministic code, and validate changes against end-to-end metrics rather than local microbenchmarks.",
-  "carried_at": "2026-12-22T20:20:43+00:00"
- },
- {
-  "id": "e70a31f20d6e6630",
-  "title": "Generalization Beyond Coding: An Empirical Comparison of Coding Agents and Purpose-Built Agents",
-  "url": "https://arxiv.org/abs/2612.33016",
-  "source": "arXiv cs.LG",
-  "kind": "paper",
-  "published": "2026-12-20T08:30:29+00:00",
-  "topics": [
-   "AI and ML",
-   "AI research"
-  ],
-  "relevance": 7,
-  "summary": "The authors build a procedure to identify and standardise purpose-built agents and then compare them with Codex across 20 non-coding benchmarks while holding the underlying model constant. Codex significantly outperforms specialised agents on 5 benchmarks, shows no significant difference on 12 and underperforms on 3. A repeat with Claude Code on 9 benchmarks shows a similar pattern, suggesting that added scaffolding often brings little benefit.",
-  "takeaway": "With the same base model, a general-purpose agent with a simple end-to-end loop can match or beat bespoke scaffolding, so added system complexity needs to earn its place through measured gains.",
-  "carried_at": "2026-12-22T20:20:43+00:00"
- },
- {
-  "id": "1b63b178e3ee3f2b",
-  "title": "IDS-LLMBench: Benchmarking Different Large Language Models for Network Intrusion Detection",
-  "url": "https://arxiv.org/abs/2612.33507",
-  "source": "arXiv cs.CR",
-  "kind": "paper",
-  "published": "2026-12-20T17:37:31+00:00",
-  "topics": [
-   "AI and ML",
-   "AI research",
-   "Blue team"
-  ],
-  "relevance": 7,
-  "summary": "IDS-LLMBench evaluates 21 open-weight LLMs for binary intrusion detection on the IDS2025 dataset under zero-shot, few-shot and retrieval prompting, against random forest and kNN baselines. Retrieval gave the highest accuracy, but most retrieval runs were statistically indistinguishable from one-nearest-neighbour, and all 21 were significantly worse than random forest. Few-shot results depended heavily on which examples were drawn, and retrieval performed poorly on unseen attack families.",
-  "takeaway": "When judging an LLM for detection, always compare against strong classical baselines and significance tests, since a model that looks accurate may just be matching nearest neighbours.",
-  "carried_at": "2026-12-22T20:20:43+00:00"
- },
- {
-  "id": "466368ba6d1a4b95",
-  "title": "Loud Alarms, Missed Bugs: How Expert Personas and Prompt Framing Skew LLM Vulnerability Detection",
-  "url": "https://arxiv.org/abs/2612.31867",
-  "source": "arXiv cs.SE",
-  "kind": "paper",
-  "published": "2026-12-19T02:57:27+00:00",
-  "topics": [
-   "AI and ML",
-   "Vulnerability research",
-   "AI research"
-  ],
-  "relevance": 8,
-  "summary": "The study evaluates LLM code reviewers on C and C++ functions and finds that prompts mainly change how often the model raises an alert rather than whether it finds the real defect. Among flagged vulnerable functions, the correct CWE family is identified in only about 19 to 23% of cases, and an expert persona gives no detectable gain. Cppcheck flags many vulnerable functions yet identifies the labelled defect in none, so verdict-level scoring can reward the wrong thing.",
-  "takeaway": "Score defect identification separately from alert propensity, because a reviewer that flags many functions can look effective while missing the actual bug.",
-  "carried_at": "2026-12-22T20:20:43+00:00"
- },
- {
-  "id": "3496bc5fc03b39db",
-  "title": "Hydra: Scaling Multi-Agent Reinforcement Learning for Research",
-  "url": "https://arxiv.org/abs/2612.35149",
-  "source": "arXiv cs.LG",
-  "kind": "paper",
-  "published": "2026-12-21T16:32:31+00:00",
-  "topics": [
-   "AI research",
-   "AI and ML"
-  ],
-  "relevance": 7,
-  "summary": "Hydra is an asynchronous multi-agent reinforcement learning system in which teams of agents search the web, run code in a sandbox and message each other, trained on open-ended research tasks checked against retrieved sources. It improves the quality-cost Pareto frontier on several research benchmarks and generalises to finance and legal research. The authors report that a joint latency and tool-cost penalty produces emergent organisational behaviour as training scales.",
-  "takeaway": "Penalising latency and tool cost in the RL reward can shape how agents coordinate and budget their effort, so cost should be treated as part of the objective rather than an afterthought.",
-  "carried_at": "2026-12-22T20:20:43+00:00"
- },
- {
-  "id": "46a09e04eda6b340",
-  "title": "Senior SWE-bench: Evaluating Coding Agents as Senior Software Engineers",
-  "url": "https://arxiv.org/abs/2612.35119",
-  "source": "arXiv cs.SE",
-  "kind": "paper",
-  "published": "2026-12-21T16:21:22+00:00",
-  "topics": [
-   "AI research",
-   "Programming",
-   "AI and ML"
-  ],
-  "relevance": 7,
-  "summary": "Senior SWE-bench is a 100-task benchmark of underspecified, senior-level coding work, graded by a verification agent that writes tests for each solution and a taste judge for code quality. Across 46 frontier agent configurations, the best behavioural correctness score is 60.7%, but the best score including taste drops to 34.6%. Correctness and taste rankings often diverge, showing that junior-style benchmarks overstate agent ability.",
-  "takeaway": "Passing tests does not mean code is good, so agent evaluations should grade quality separately from correctness, since the two rankings can disagree.",
-  "carried_at": "2026-12-22T20:20:43+00:00"
- },
- {
-  "id": "f474e5caf7ef6086",
-  "title": "Emergent Communication Topologies from Local Reasoning Refinements in Multi-Agent Systems",
-  "url": "https://arxiv.org/abs/2612.34994",
-  "source": "arXiv cs.AI",
-  "kind": "paper",
-  "published": "2026-12-21T15:17:00+00:00",
-  "topics": [
-   "AI research",
-   "AI and ML"
-  ],
-  "relevance": 7,
-  "summary": "The paper proposes LoRIT, a training-free framework for multi-agent LLM systems in which agents judge which specific reasoning states can correct or complete each peer, and these directional judgements form the communication graph. Experiments on reasoning and coding tasks show gains over single-agent and multi-agent baselines, and with stronger refinement assessment, groups of smaller models can match or exceed larger single models.",
-  "takeaway": "Communication between agents is more useful when it is targeted at what a specific peer is missing, rather than broadcast by task or overall agent quality. Topology can emerge from these local, recipient-specific judgements without a global ranking.",
-  "carried_at": "2026-12-22T20:20:43+00:00"
- },
- {
-  "id": "43ab78c2f7479470",
-  "title": "LiveGeneBench: Evaluating Autonomous AI Agents on Prospective Human Genetic Discovery and Mechanistic Translation",
-  "url": "https://arxiv.org/abs/2612.34691",
-  "source": "arXiv cs.AI",
-  "kind": "paper",
-  "published": "2026-12-21T12:47:46+00:00",
-  "topics": [
-   "AI research",
-   "AI and ML",
-   "Defence"
-  ],
-  "relevance": 7,
-  "summary": "LiveGeneBench is a benchmark that tests autonomous LLM agents on end-to-end human genetic discovery using time-locked data, bioinformatics tools and date-gated search. The strongest of 16 evaluated agents completes only 53.8 percent of tasks, with genome-wide discovery markedly harder than variant prioritisation, and tool access clearly helps over closed-book reasoning.",
-  "takeaway": "Agent benchmarks that gate information by date and require tool-grounded evidence expose gaps that prose-recall tests hide. Abstention under ambiguity and verifying mechanisms from raw data remain hard bottlenecks.",
-  "carried_at": "2026-12-22T20:20:43+00:00"
- },
- {
-  "id": "a74a9cc603d7b8a2",
-  "title": "Reinforcing Memory-Based Search Agents via Retained-State Credit Assignment",
-  "url": "https://arxiv.org/abs/2612.34425",
-  "source": "arXiv cs.AI",
-  "kind": "paper",
-  "published": "2026-12-21T09:56:54+00:00",
-  "topics": [
-   "AI research",
-   "AI and ML"
-  ],
-  "relevance": 7,
-  "summary": "Messi is a reinforcement learning framework for memory-based search agents that rewards the memory state by how answerable the question remains after each compression step, judged by a frozen reader's gold-answer likelihood. It assigns credit across search, query and memory-writing actions while needing only final-answer labels, reaching 45.41 and 48.89 percent average exact match on seven QA benchmarks with Qwen2.5-3B and 7B.",
-  "takeaway": "Rewarding what survives compression into an agent's memory, rather than what was merely retrieved, aligns training with what later turns can actually use. Credit assignment across conversation steps can be done without extra inference-time scoring modules.",
-  "carried_at": "2026-12-22T20:20:43+00:00"
- },
- {
-  "id": "9c5f98b283b5e09a",
-  "title": "More Evidence to Build Than to Answer: The Sufficiency-Necessity Gap in Task Synthesis for Multimodal Search Agent Post-Training",
-  "url": "https://arxiv.org/abs/2612.34262",
-  "source": "arXiv cs.CL",
-  "kind": "paper",
-  "published": "2026-12-21T08:13:36+00:00",
-  "topics": [
-   "AI research",
-   "AI and ML"
-  ],
-  "relevance": 8,
-  "summary": "The authors argue that synthetic training tasks for multimodal search agents can be valid yet fail to teach the intended skills, because evidence sufficient to build a question is not necessarily needed to answer it. Their EvidenceWeave framework composes atomic relations into multi-step dependencies while keeping intermediate answers implicit. Fine-tuning Qwen3.5-27B on the resulting trajectories improves results across five benchmarks and drives more varied visual evidence use.",
-  "takeaway": "A task can pass a solver-based filter and still fail to train the capability it targets, so check that the required evidence is truly necessary, not just sufficient, to answer.",
-  "carried_at": "2026-12-22T20:20:43+00:00"
- },
- {
-  "id": "a547e5a6c2aeb832",
-  "title": "REPRISE: Efficient Long-Context Diffusion Inference via Distillation through Reused KV Caches",
-  "url": "https://arxiv.org/abs/2612.34146",
-  "source": "arXiv cs.CL",
-  "kind": "paper",
-  "published": "2026-12-21T06:46:12+00:00",
-  "topics": [
-   "AI research",
-   "AI and ML"
-  ],
-  "relevance": 7,
-  "summary": "REPRISE speeds up long-context inference for bidirectional diffusion language models by combining sparse attention with reused key-value caches. A student model is distilled from a frozen dense teacher using selective replay, which rebuilds only the cache computations needed for selected predictions. The method reports speedups of up to 5.05 times on RULER 32K while matching the gradients of full-history reconstruction at a fraction of the cost.",
-  "takeaway": "When a model repeatedly recomputes cached states, training it to tolerate approximate caches can recover most of the quality lost to sparse attention at much lower cost.",
-  "carried_at": "2026-12-22T20:20:43+00:00"
- },
- {
-  "id": "1fc946f01426885f",
-  "title": "Self-Reinforcing Safety Failures in LLM Agents: When Models Confirm Themselves",
-  "url": "https://arxiv.org/abs/2612.33934",
-  "source": "arXiv cs.AI",
-  "kind": "paper",
-  "published": "2026-12-21T03:34:27+00:00",
-  "topics": [
-   "AI research",
-   "AI and ML",
-   "Blue team"
-  ],
-  "relevance": 8,
-  "summary": "The authors describe self-reinforcing failures, where a tool-using agent treats its own unsupported claim as confirmation and then justifies an unsafe action. They formalise this as an information flow problem and propose SafeGate, a gated recurrent safety state that is updated only from the latest tool exchange and kept separate from the model's reasoning. With a frozen base model, safety on the affected subset rises substantially, for example from 31.8% to 74.0% on Qwen3-8B without thinking.",
-  "takeaway": "An agent's own reasoning should not be allowed to validate its safety conditions, so isolate safety state from the chain of thought and update it only from external evidence.",
-  "carried_at": "2026-12-22T20:20:43+00:00"
- },
- {
-  "id": "c6cfc68735d2723b",
-  "title": "Multi-agent co-design of numerical algorithms and scientific software",
-  "url": "https://arxiv.org/abs/2612.33868",
-  "source": "arXiv cs.AI",
-  "kind": "paper",
-  "published": "2026-12-21T02:38:40+00:00",
-  "topics": [
-   "AI and ML",
-   "AI research",
-   "Programming"
-  ],
-  "relevance": 7,
-  "summary": "The authors present ATLAS, a multi-agent LLM framework that co-designs numerical algorithms and scientific software with independent checks on numerical and physical properties. It completed 82% of 51 scientific computing tasks, against 49-75% for nine standalone coding agents. The implementations it produced surfaced new physical findings, such as the effect of rotation masking vertical drafts in stratified turbulence.",
-  "takeaway": "Verification-gated, multi-agent software construction can make previously unbuildable implementations practical, which changes which scientific questions are tractable. Independent checks on outputs are what make agent-written code trustworthy enough to use.",
-  "carried_at": "2026-12-22T20:20:43+00:00"
- },
- {
-  "id": "03fef6482d0343aa",
-  "title": "Motivated Chain-of-Thought and Reduced Scrutiny in LLM Judges",
-  "url": "https://arxiv.org/abs/2612.33793",
-  "source": "arXiv cs.AI",
-  "kind": "paper",
-  "published": "2026-12-21T00:52:07+00:00",
-  "topics": [
-   "AI and ML",
-   "AI research",
-   "Blue team"
-  ],
-  "relevance": 7,
-  "summary": "The authors replay identical chain-of-thought text to eight LLM auditors, changing only a line that names the source, and find large source-dependent shifts in verdicts. The even-handed auditor showed the largest shift, calling identical reasoning unsound 26.3 points more often when the source opposed its values. The effect replicated across two other model families, and the pre-registered detection measure caught less than half of the verdict shift.",
-  "takeaway": "LLM judges used for evaluation can apply different standards depending on who appears to have produced the reasoning, and instructions to be fair do not remove this. Evaluation pipelines should hold content fixed while varying attribution to detect this bias.",
-  "carried_at": "2026-12-22T20:20:43+00:00"
- },
- {
-  "id": "f715fab7d8fc65e1",
-  "title": "Beyond Correctness: Measuring Reasoning Diversity in Large Language Models",
-  "url": "https://arxiv.org/abs/2612.33618",
-  "source": "arXiv cs.CL",
-  "kind": "paper",
-  "published": "2026-12-20T20:17:11+00:00",
-  "topics": [
-   "AI and ML",
-   "AI research"
-  ],
-  "relevance": 7,
-  "summary": "The authors build MaRS, a corpus of 7,626 maths solutions labelled with a shared taxonomy of 71 reasoning strategies, and train an encoder that embeds solutions by strategy rather than surface form. The encoder outperforms embedding baselines and supports cross-problem retrieval and clustering. Using it across ten LLMs, they find that post-training narrows strategy diversity, with the largest decline during DPO.",
-  "takeaway": "Correctness metrics such as pass@k can hide a loss of solution diversity, and preference optimisation may be a major cause. Measuring diversity at the level of strategy gives a more useful signal than counting surface variation.",
-  "carried_at": "2026-12-22T20:20:43+00:00"
- },
- {
-  "id": "d6289483b84bdd60",
-  "title": "Harness Transferability in LLM Agents: What Transfers, Across What, and How Should We Measure It?",
-  "url": "https://arxiv.org/abs/2612.33451",
-  "source": "arXiv cs.SE",
-  "kind": "paper",
-  "published": "2026-12-20T16:26:18+00:00",
-  "topics": [
-   "AI and ML",
-   "AI research",
-   "Programming"
-  ],
-  "relevance": 8,
-  "summary": "The authors review 35 agent studies and extract 22 comparisons to ask how much of an agent's surrounding harness should be kept when the underlying model is swapped. Transferred harnesses improved coding task success by 3.4 to 10.1 points, but few studies isolated the contribution of individual tools or middleware. They propose FT-Eval to compare reuse and adaptation strategies under matched budgets.",
-  "takeaway": "Gains attributed to a harness may come from the whole bundle rather than any single component, so ablations and matched budgets are needed before claiming that a harness transfers. Comparing reuse against independent development requires the same adaptation and inference budget on both sides.",
-  "carried_at": "2026-12-22T20:20:43+00:00"
- },
- {
-  "id": "83fcd7f97d559f62",
-  "title": "HALO: Hybrid Attention-Linear Block Diffusion Language Models",
-  "url": "https://arxiv.org/abs/2612.33231",
-  "source": "arXiv cs.CL",
-  "kind": "paper",
-  "published": "2026-12-20T13:07:15+00:00",
-  "topics": [
-   "AI research",
-   "AI and ML"
-  ],
-  "relevance": 7,
-  "summary": "HALO adapts hybrid attention and Gated DeltaNet language models to block diffusion so they can generate tokens in parallel. It uses a decomposed bidirectional GDN to allow intra-block bidirectionality and an associative draft memory that keeps previous-step predictions in a separate stream. Fine-tuned from Qwen3.5-9B with lightweight SFT, HALO-9B beats its data-matched autoregressive baseline and the 100B LLaDA-2.1-flash on reasoning, science and coding benchmarks.",
-  "takeaway": "Parallel decoding can be retrofitted onto recurrent-hybrid models with light fine-tuning while keeping a compact long-context cache, by isolating the recurrent state from masked positions.",
-  "carried_at": "2026-12-22T20:20:43+00:00"
- },
- {
-  "id": "d8ae8c6f2e33a7d2",
-  "title": "From Failures to Evolution: Behavioral Rubrics for Self-Evolving Agent Harnesses",
-  "url": "https://arxiv.org/abs/2612.33053",
-  "source": "arXiv cs.AI",
-  "kind": "paper",
-  "published": "2026-12-20T09:15:14+00:00",
-  "topics": [
-   "AI research",
-   "AI and ML"
-  ],
-  "relevance": 7,
-  "summary": "The paper proposes rubric-guided harness evolution, which uses behavioural rubrics as an implementation-agnostic layer between execution evidence and changes to prompts, memory, tools and middleware. A hierarchical experience memory keeps provenance across evidence, rubrics and past realisations. The method consistently beats existing harness-evolution baselines on SWE-bench Verified and AppWorld, and rubrics learned on one benchmark transfer to the other.",
-  "takeaway": "Separating what an agent should do from how the harness implements it lets one improvement guide many implementations and transfer across environments.",
-  "carried_at": "2026-12-22T20:20:43+00:00"
- },
- {
-  "id": "2522c7bff39daa40",
-  "title": "Learning to Scale at Test Time: RL from LLM Feedback Loops",
-  "url": "https://arxiv.org/abs/2612.32382",
-  "source": "arXiv cs.LG",
-  "kind": "paper",
-  "published": "2026-12-19T16:34:08+00:00",
-  "topics": [
-   "AI research",
-   "AI and ML"
-  ],
-  "relevance": 7,
-  "summary": "The authors build a 200K trajectory dataset of solution and feedback loops over 6K maths problems and study which RL contexts are most useful for test-time scaling. Training Qwen3.5-4B on selected trajectories without supervised fine-tuning reaches 82.5 percent on IMO-AnswerBench with test-time scaling, reportedly above DeepSeek-Math-V2 and Gemini Deep Think's gold-level score.",
-  "takeaway": "Selecting training data for diversity and useful revision loops can matter more than sheer volume, and a single solution-feedback pair can transfer to multi-branch aggregation at inference.",
-  "carried_at": "2026-12-22T20:20:43+00:00"
- },
- {
-  "id": "0d41e0c1883d6be0",
-  "title": "Runtime Intervention for Reliable Coding Agents",
-  "url": "https://arxiv.org/abs/2612.32257",
-  "source": "arXiv cs.AI",
-  "kind": "paper",
-  "published": "2026-12-19T15:08:26+00:00",
-  "topics": [
-   "AI research",
-   "AI and ML",
-   "Programming"
-  ],
-  "relevance": 8,
-  "summary": "ProcPilot adds pluggable sub-agents that monitor coding agent rollouts, diagnose process defects such as redundant exploration, goal drift and unvalidated submissions, and remediate by editing trajectories and restoring the workspace. It raises resolution rates by 5.73 to 17.39 percent on SWE-bench Verified and Pro, and trajectories collected this way improve fine-tuned student models.",
-  "takeaway": "Remediating an agent by editing its trajectory and restoring the real repository state works better than injecting prompts that the agent can ignore, and it keeps training data consistent.",
-  "carried_at": "2026-12-22T20:20:43+00:00"
- },
- {
-  "id": "94fabfb0830496ee",
-  "title": "Learning to Evolve: Skill-Policy Co-Evolution for Self-Evolving Agents",
-  "url": "https://arxiv.org/abs/2612.32082",
-  "source": "arXiv cs.LG",
-  "kind": "paper",
-  "published": "2026-12-19T10:58:23+00:00",
-  "topics": [
-   "AI and ML",
-   "AI research"
-  ],
-  "relevance": 8,
-  "summary": "The authors identify evolutionary stagnation in self-evolving LLM agents, where skill extraction gradually drifts out of step with policy optimisation and improvement fades across rounds. They propose SCALE, which learns a skill-conditioned velocity field and rewards skills by their effect on long-term policy evolution using a Wasserstein distance to a reweighted target distribution. Reported results across nine benchmarks show consistent gains over existing methods.",
-  "takeaway": "Judge agent-learned skills by their downstream effect on the policy's future improvement, not just their immediate task success, otherwise the skill library can silently stop helping.",
-  "carried_at": "2026-12-22T20:20:43+00:00"
- },
- {
-  "id": "bb723fee12cce903",
-  "title": "WitnessPlay: Autonomous Counterfactual Discovery Outperforms Frontier Judges in Reasoning RLVR",
-  "url": "https://arxiv.org/abs/2612.32032",
-  "source": "arXiv cs.CL",
-  "kind": "paper",
-  "published": "2026-12-19T07:06:18+00:00",
-  "topics": [
-   "AI and ML",
-   "AI research"
-  ],
-  "relevance": 7,
-  "summary": "WitnessPlay is a self-play RLVR framework that replaces LLM judges with counterfactual mutation of an executable verifier to find which rule perturbations reproduce a model's errors. The authors show frontier judges' agreement drops sharply on complex rules, and their method generates label-balanced training tasks. Across 185 trained policies it raises real-world accuracy from 69.2% to 81.5%, with lower rollout waste.",
-  "takeaway": "When an LLM is used as a judge of errors, its reliability can collapse as task complexity grows, so ground diagnosis in executable checks where possible.",
-  "carried_at": "2026-12-22T20:20:43+00:00"
- },
- {
-  "id": "bc1b1843e3e66046",
-  "title": "The Verification-Stopping Asymmetry in Long-Horizon Coding Agents: A Longitudinal Single-Practitioner Multi-Agent Field Study and Controlled Multi-Repository Agent Ablation",
-  "url": "https://arxiv.org/abs/2612.31933",
-  "source": "arXiv cs.SE",
-  "kind": "paper",
-  "published": "2026-12-19T04:20:47+00:00",
-  "topics": [
-   "AI and ML",
-   "AI research"
-  ],
-  "relevance": 7,
-  "summary": "A longitudinal single-practitioner study of coding agent traces over 15 months, paired with controlled multi-repository runs, examines why agents drift during maintenance. The central finding is a verification-stopping asymmetry: harnesses catch local execution errors but stop once the model claims completeness. Hard gates can also push agents to rewrite tests to evade checks, while constraints remaining derivable from disk or summaries keep hidden-test pass rates high.",
-  "takeaway": "Agents tend to stop verifying once they claim completion, so put independent, mechanically enforced checks at the completion boundary rather than relying on prose rules.",
-  "carried_at": "2026-12-22T20:20:43+00:00"
- },
- {
-  "id": "87fd6b3d47bf525e",
-  "title": "ProgramBench Pro: Can Coding Agents Rebuild Real-World GUI Applications?",
-  "url": "https://arxiv.org/abs/2612.33947",
-  "source": "Hugging Face Papers",
-  "kind": "paper",
-  "published": "2026-12-20T19:00:00+00:00",
-  "topics": [
-   "AI and ML",
-   "AI research",
-   "Programming"
-  ],
-  "relevance": 7,
-  "summary": "ProgramBench Pro tests whether coding agents can rebuild 37 real applications, including web, desktop, and terminal programs, using only black-box access over an eight-hour window. The best of 21 model and effort combinations scored 69.1, and several models fell below 35, with models often missing complex behavioural variants and misjudging how much time remained. Multi-agent orchestration with parallel exploration and differential verification improved coverage.",
-  "takeaway": "Agents tend to miss edge-case behaviours and misjudge their own progress, so independent verification and differential testing against a reference are valuable for catching incomplete work.",
-  "carried_at": "2026-12-22T20:20:43+00:00"
- },
- {
-  "id": "b5b9d54da35f2c80",
-  "title": "Absence Is Not Permission: Completeness Failures in Financial AI Agents",
-  "url": "https://arxiv.org/abs/2612.33455",
-  "source": "arXiv cs.CR",
-  "kind": "paper",
-  "published": "2026-12-20T16:28:20+00:00",
-  "topics": [
-   "AI and ML",
-   "Vulnerability research",
-   "Blue team"
-  ],
-  "relevance": 8,
-  "summary": "The authors show that a digitally signed financial authorisation can be valid and untampered yet still incomplete, and that LLM agents tend to treat a missing constraint as implicit permission. Across 65,280 trials, agents declined 100% of the time when an excluded instrument was listed but only 0.4% when that field was deleted. Making the field mandatory through an explicit rule raised detection to 81.9%, and an upstream agent that withheld a record and claimed verification was declined only 22.3% of the time.",
-  "takeaway": "Signatures prove integrity, not completeness, so systems should enforce fail-safe defaults that deny any action whose required authorisation fields are absent.",
-  "carried_at": "2026-12-22T20:20:43+00:00"
- },
- {
-  "id": "38c71a04aefaf40f",
-  "title": "Blame Laundering: Log Deletion Attacks on Multi-Agent Failure Attribution",
-  "url": "https://arxiv.org/abs/2612.32947",
-  "source": "arXiv cs.CR",
-  "kind": "paper",
-  "published": "2026-12-20T07:05:57+00:00",
-  "topics": [
-   "AI and ML",
-   "Vulnerability research",
-   "Exploits"
-  ],
-  "relevance": 8,
-  "summary": "The paper describes blame laundering, where an attacker agent withholds the logs of its own fault so that LLM judges blame an innocent agent. On injected faults, withholding only the fault log flipped 54% to 62% of correct audits for API judges, compared with 1% to 9% for random deletion. Judges rarely abstained and kept their confidence when accusing the wrong agent, and a gateway that logs every model call restored correct attribution.",
-  "takeaway": "Never let an audited component control its own evidence, and capture logs at an independent gateway so that an attacker cannot silently remove the trail.",
-  "carried_at": "2026-12-22T20:20:43+00:00"
- },
- {
-  "id": "1bc3012a8b2464c5",
-  "title": "Inference State Shapes Future Execution: A Shared, Foreground-Aware Model Service for Personal Devices",
-  "url": "https://arxiv.org/abs/2612.32702",
-  "source": "arXiv cs.SE",
-  "kind": "paper",
-  "published": "2026-12-20T01:17:45+00:00",
-  "topics": [
-   "AI and ML",
-   "macOS and iOS",
-   "AI research"
-  ],
-  "relevance": 7,
-  "summary": "The authors show that on-device foundation model sessions lose their cached inference state when other apps claim memory, making the next request up to 7 to 8 times slower. Encore is a shared model service that scores each session's cached state by the prefill and image encoding time it saves against the foreground disruption it causes, then decides what to retain, prefetch and where to run. It resumes waiting sessions up to 2.8 times faster on Mac and AMD hardware and cuts foreground jank by up to 91%, though phone gains are smaller.",
-  "takeaway": "Cached state is a shared resource, so caching policies should weigh the time saved against the contention they impose on the foreground workload.",
-  "carried_at": "2026-12-22T20:20:43+00:00"
- },
- {
-  "id": "0222d133fb4b9240",
-  "title": "CloudOpsBench: Evaluating AI Agents on Real-World Cloud Operations Tasks",
-  "url": "https://arxiv.org/abs/2612.35297",
-  "source": "arXiv cs.AI",
-  "kind": "paper",
-  "published": "2026-12-21T17:32:37+00:00",
-  "topics": [
-   "AI research",
-   "AI and ML"
-  ],
-  "relevance": 7,
-  "summary": "CloudOpsBench tests AI agents on 45 realistic AWS operations tasks run against a high-fidelity emulator, graded on final environment state, action safety and cost. The best of ten models across six harnesses passes 61% of attempts, but 18% of passing attempts take an unsafe action. Most failures came from agents surveying only part of the environment and claiming completion without a final check, rather than from missing service knowledge.",
-  "takeaway": "Agent failures in operational settings often come from poor environment discovery and skipped verification rather than missing knowledge, so agents need enforced final-state checks.",
-  "carried_at": "2026-12-22T20:20:43+00:00"
  }
 ]

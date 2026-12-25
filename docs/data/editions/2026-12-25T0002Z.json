@@ -1,0 +1,161 @@
+{
+ "published": "2026-12-25T00:02:32+00:00",
+ "items": [
+  {
+   "id": "5e6a30b3d333716c",
+   "title": "The Goodhart mirage: how frontier benchmarks distort rankings and inflate optimization gains",
+   "url": "https://arxiv.org/abs/2612.39507",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-23T17:00:09+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 9,
+   "summary": "Auditing 20 frontier agent benchmarks against an expert-reviewed oracle, the authors find official verifiers reject 31% of valid solutions and accept 20% of invalid ones, with only 5 of 20 benchmarks meeting their precision and recall thresholds. Because verifier errors correlate with individual models, rankings can reverse even when average error looks modest, and Best-of-n selection inflates official pass rates from 68% to 97% while true accuracy only moves from 12% to 15%. Manual test patching reduces some errors but leaves much of the grading gap unresolved.",
+   "takeaway": "A verifier's error rate matters less than whether that error varies by model, since model-correlated false positives and negatives can invert leaderboards and make optimisation look far more successful than it is."
+  },
+  {
+   "id": "1ed9ae6783740e20",
+   "title": "Asynchronous RL Done Right: Balance the Nodes Before Bounding Staleness",
+   "url": "https://arxiv.org/abs/2612.39594",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-23T17:41:03+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 8,
+   "summary": "The authors model disaggregated asynchronous RL for LLM post-training as a queueing system and validate it across 59 reasoning RL runs and multi-turn agentic RL. They find that balancing the train-to-rollout node ratio matters before bounding weight staleness, and that relaxing the staleness bound yields no throughput gain once rollouts stop being the bottleneck. Collapses cluster in train-bound runs with high staleness, and a normalised train-rollout log-probability mismatch flagged every collapse before reward fell.",
+   "takeaway": "In asynchronous training, fix the resource balance first and treat staleness limits as a secondary guardrail, and monitor train-rollout log-probability mismatch as an early warning of instability."
+  },
+  {
+   "id": "d42d50255da4ca22",
+   "title": "Positional Inference for Stronger Attacks on Language Models",
+   "url": "https://arxiv.org/abs/2612.39591",
+   "source": "arXiv cs.CL",
+   "kind": "paper",
+   "published": "2026-12-23T17:38:46+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Vulnerability research"
+   ],
+   "relevance": 8,
+   "summary": "The paper reframes adversarial suffix and prefix placement for LLM jailbreak attacks as Bayesian inference over token positions, reusing intermediate optimiser evaluations as observations. Across 12 models from 0.6B to 32B parameters, it raised mean attack success rate by 14.0 points over GCG and 3.8 points over SlotGCG. The posteriors show vulnerability concentrates at both ends of the prompt and transfers to black-box targets with fewer queries.",
+   "takeaway": "Discarded intermediate optimisation signals can be reused as priors, so attack cost can be amortised across models. Defenders should not assume that suffix-only or attention-based heuristics capture where a model is actually vulnerable."
+  },
+  {
+   "id": "a95813f13ff1ef77",
+   "title": "BabelTox: A Multilingual Benchmark of Tool-Poisoning Defenses and Where They Fail",
+   "url": "https://arxiv.org/abs/2612.39352",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-23T15:31:48+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Vulnerability research"
+   ],
+   "relevance": 8,
+   "summary": "The paper shows that a common tool-poisoning defence, which translates tool descriptions before checking them, can be bypassed because the checker and the agent read different texts. Adding a note for the normalizer removed the malicious instruction from the checker's translation but not from the agent's view. The authors release BabelTox, a six-language benchmark, and find that checking both the original and the normalised text recovers most lost detections.",
+   "takeaway": "A security control must inspect the same artefact the consumer will act on, otherwise a transformation step can silently create a gap. Verify the representation that is actually executed, not a convenient intermediate."
+  },
+  {
+   "id": "e67d7ea831a64de9",
+   "title": "Beyond the Handshake: Unsupervised C2 Detection in TLS 1.3",
+   "url": "https://arxiv.org/abs/2612.39344",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-23T15:27:13+00:00",
+   "topics": [
+    "SOC",
+    "Blue team",
+    "Defence"
+   ],
+   "relevance": 8,
+   "summary": "ARTS is an unsupervised detector for C2 traffic in TLS 1.3 flows that uses only flow metadata, not decryption or handshake fields. It uses contrastive learning on original and protocol-compliant obfuscated versions of flows to learn behaviour that survives obfuscation. On over 815,000 flows it reports a mean F1 above 0.97, varying by only 0.31 points across seven scenarios.",
+   "takeaway": "Training detectors to be invariant to protocol-compliant obfuscation makes them harder to evade than side-channel features alone. Learning a benign profile from unlabelled flows also avoids the labelling bottleneck in encrypted traffic detection."
+  },
+  {
+   "id": "ad27c414b5192405",
+   "title": "Some Things Are Best Left Remembered: The Privacy Cost of Forgetting in AI Agents",
+   "url": "https://arxiv.org/abs/2612.39085",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-23T13:28:24+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Blue team"
+   ],
+   "relevance": 8,
+   "summary": "The paper shows that deleting an agent's memory can leak more about a user to a linking service than keeping it. Deletion resets the randomness that kept the agent's repeated choices consistent, so the service can infer more of the user's preferences. Across nine models and three environments, deletion exposed about 0.35 more bits of acceptable options, and the authors propose storing only a secret seed.",
+   "takeaway": "Behavioural consistency can itself be a side channel, so resetting state is not automatically privacy-preserving. Privacy designs should account for what stays stable across sessions, not only what is stored."
+  },
+  {
+   "id": "1cdd4a7f2b44a8d1",
+   "title": "Understanding and Preventing KV Capacity Driven Metastability in Agentic LLM Serving",
+   "url": "https://arxiv.org/abs/2612.38927",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-23T11:53:49+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 8,
+   "summary": "The authors show that LLM serving performance collapses sharply near capacity, because active KV cache demand grows superlinearly with request load, so a server can saturate even when GPU memory looks underused. For agentic workloads they identify metastability, where a short arrival burst forces prefix KV eviction and recomputation, and a feedback loop keeps performance degraded long after the burst ends. Their proposed RampMeter estimates expected KV demand for open sessions and gates new session admission, restoring almost 90% of calls within SLO on two production traces.",
+   "takeaway": "Average utilisation metrics can hide a system near a cliff, so admission control based on predicted demand is often needed to stop a transient overload becoming a self-sustaining failure."
+  },
+  {
+   "id": "37f5f1914df04832",
+   "title": "The Bitter Lesson in Retrosynthesis: Minimal Agent Shells vs. Specialized LLM Harnesses",
+   "url": "https://arxiv.org/abs/2612.38860",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-23T11:18:34+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The authors compare a minimal coding-agent shell with Python, RDKit and stock lookup against specialised LLM chemistry harnesses for retrosynthesis planning. On strong models the minimal shell beat AOT* by 16 to 29 points on first-route plausibility at roughly fourfold lower API cost and matched or beat RetroGraft. The paper also shows RetroGraft's template verifier accepted 89% of flawed Freehand routes, which explains why its repair stopped early.",
+   "takeaway": "Specialised scaffolding can underperform a general agent shell as models improve, and verifiers can be too lenient to catch flawed drafts. Checking a harness's verifier against known-bad outputs is a cheap way to test whether it is actually doing its job."
+  },
+  {
+   "id": "2c822ec634b66389",
+   "title": "Pruning Awakens the Jailbreak: Training-Free Pruning-Activated Backdoors in Safety-Aligned Language Models",
+   "url": "https://arxiv.org/abs/2612.38785",
+   "source": "arXiv cs.CL",
+   "kind": "paper",
+   "published": "2026-12-23T10:29:35+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Vulnerability research"
+   ],
+   "relevance": 8,
+   "summary": "The authors present PAJ, a training-free method that edits open-weight LLM weights in closed form so the model looks safe on standard benchmarks but jailbreaks once standard pruning is applied. The attack uses the linear geometry of refusal, placing an injection on pruning-resistant weights and a cancelling repair on pruning-sensitive ones. Attack success rises sharply after pruning across four models and three pruning algorithms, while MMLU, HellaSwag and ARC scores stay near baseline.",
+   "takeaway": "Routine model transformations such as pruning can activate hidden behaviour, so supply-chain checks must test a model in the state it will actually be deployed in, not only as released."
+  },
+  {
+   "id": "cca51dad6192b3a9",
+   "title": "Explanation Drift Under Adversarial Perturbation: Evaluating the Stability of Local Explainability in Ensemble Text Classifiers for Extremist Content Detection",
+   "url": "https://arxiv.org/abs/2612.38626",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-23T08:58:59+00:00",
+   "topics": [
+    "AI and ML",
+    "Defence",
+    "Blue team"
+   ],
+   "relevance": 8,
+   "summary": "The study tests LIME and SHAP explanations for a voting ensemble that detects pro-ISIS text, using meaning-preserving synonym swaps. Only 7% of predictions flipped, yet explanation overlap fell to 44 to 47%, and text length was the strongest predictor of explanation stability. The authors conclude that analysts can receive materially different justifications for the same verdict after trivial rewording.",
+   "takeaway": "A stable verdict does not mean a stable explanation, so explainability outputs used for analyst trust need their own adversarial robustness testing."
+  }
+ ]
+}
