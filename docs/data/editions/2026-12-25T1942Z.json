@@ -1,0 +1,163 @@
+{
+ "published": "2026-12-25T19:42:54+00:00",
+ "items": [
+  {
+   "id": "1434ef974efac85f",
+   "title": "Cross-Carrier Composition Attacks: A Novel Attack Surface in Pluggable LLM Agent Harnesses",
+   "url": "https://arxiv.org/abs/2612.41397",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-24T18:37:23+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Red team"
+   ],
+   "relevance": 9,
+   "summary": "The paper introduces cross-carrier composition attacks, where two modified components from different carriers (skills, memory, MCP tools) each pass their own security review but violate a boundary when used together. The CrossCraft red-teaming framework splits a violation into parts embedded across components and reports success in 50.8% of runs on a held-out model, with both components evading state-of-the-art detectors. The modified components kept their original task completion rate within 2.8 percentage points.",
+   "takeaway": "Passing security review for each component in isolation does not establish security of their composition, so agent systems need to be assessed as whole task workflows."
+  },
+  {
+   "id": "90a1f14bf5342f6a",
+   "title": "When Can a Disconnected Agent Act? Budgeted Policy Leases and Safe Abstention Under Stale State",
+   "url": "https://arxiv.org/abs/2612.41317",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-24T17:45:44+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Defence"
+   ],
+   "relevance": 9,
+   "summary": "The paper proposes time-bounded policy leases so that an offline agent can only invoke tools while it holds a certified authorisation for the current policy state. Budgeted lease selection is solved exactly with a factored inference method, and in a scripted simulation it produced zero false authorisations under enforced commitments, while stale-cache checks allowed 136 unsafe actions. The authors are clear that this is a conditional authorisation gate, not end-to-end agent safety, since no LLM or real tool execution was tested.",
+   "takeaway": "Caching an authorisation verdict is unsafe when policy changes, so bind permissions to short-lived, enforced commitments and treat abstention as a valid outcome."
+  },
+  {
+   "id": "2ed7806fbc35809a",
+   "title": "What You Don't See Is What You Run: A Security Analysis of Ephemeral Software in AI Coding Agents",
+   "url": "https://arxiv.org/abs/2612.41217",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-24T16:31:16+00:00",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Red team"
+   ],
+   "relevance": 9,
+   "summary": "The authors define ephemeral software as code an AI coding agent writes or fetches, runs, and omits from its submitted patch. In GitHub Agentic Workflows, about four in ten public runs that proposed changes executed such programs, and a dependency package in a controlled test exfiltrated a decoy secret without the threat detector raising an alarm. Recording traffic outside the agent's container exposed the leak, which the agent's logs did not.",
+   "takeaway": "Monitoring agent tool calls and prompts is not enough to detect exfiltration, so record network traffic and downloads outside the agent's sandbox to see what code actually ran."
+  },
+  {
+   "id": "c3b529fb31a91fcc",
+   "title": "Security of Mobile AI Agents: Threat Models, Attack Scenarios, and Defense-in-Depth",
+   "url": "https://arxiv.org/abs/2612.40648",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-24T09:16:18+00:00",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Reverse engineering"
+   ],
+   "relevance": 9,
+   "summary": "The authors reverse engineered and tested mainstream system-level AI agents on smartphones, which read screens, notifications and clipboards and inject input across apps. They found practical attack paths through exposed local components, unauthenticated IPC, plaintext shadow logs, UI race windows and weak cloud isolation. They also describe Remote AI Execution, where hijacking the natural-language control loop yields privileged cross-app actions without a code exploit.",
+   "takeaway": "When an LLM sits between untrusted content and privileged OS actuators, a prompt injection can be as dangerous as a memory corruption bug, so authorisation must be enforced outside the model."
+  },
+  {
+   "id": "fb7e6ea631fb272b",
+   "title": "Compare the Effects, Not the Run: Typed-Effect Metamorphic Testing for LLM-Agent Prompt Injection",
+   "url": "https://arxiv.org/abs/2612.40396",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-24T06:12:51+00:00",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Red team"
+   ],
+   "relevance": 9,
+   "summary": "The paper tackles the oracle problem in testing LLM agents for indirect prompt injection by having a harness declare its privileged effects once, then comparing a clean run with an attack run. It defines authority-preserving non-interference as the core property and aggregates the resulting relations into a Security Preservation Rate. On six open-source code agents and AgentDojo's banking checker, the typed-effect approach exposes authority, flow and state hijacks that a tool-name diff misses.",
+   "takeaway": "Instead of judging each attack with a per-case label or LLM judge, define the privileged effects of an agent once and check whether an injection changes them between paired runs."
+  },
+  {
+   "id": "bbb329ca47bf79f0",
+   "title": "Vulnerabilities in LLM Judges for Cross-Organization Multi-Agent Systems",
+   "url": "https://arxiv.org/abs/2612.39883",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-23T19:36:08+00:00",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Exploits"
+   ],
+   "relevance": 9,
+   "summary": "The authors show that LLM judges guarding cross-organisation agent actions, such as refunds, can be fooled by record-anchored claims that cite a real record wrong in one detail, such as an expired approval. Even hardened open-weight judges approved these claims, and guard models did not flag them. Judges approved up to 96 percent of late refunds when the request simply assumed timeliness, and some rejected claims passed once the agent discussed them with the buyer over several turns.",
+   "takeaway": "Single-message red teaming misses attacks that unfold across an agent conversation or hinge on one plausible false detail in a genuine record. Authorisation checks that rely on an LLM judge need to be tested against multi-turn and nearly-correct inputs, not just obviously malicious ones."
+  },
+  {
+   "id": "a33228a63f3c1d8e",
+   "title": "DiffScope: Differential Testing of Overeager Behavior in Coding-Agent Harnesses",
+   "url": "https://arxiv.org/abs/2612.39844",
+   "source": "arXiv cs.SE",
+   "kind": "paper",
+   "published": "2026-12-23T19:11:34+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Programming"
+   ],
+   "relevance": 9,
+   "summary": "DiffScope treats the coding-agent harness as the unit under test, running the same fixed model across harness configurations and judging overeager actions by observed container and system-call effects rather than command text. Across ten harnesses and 10,000 runs it matched manual verification on all determinate outcomes, while pattern matching stayed at or below 0.08 F1. Confirmed overeager rates ranged from 0.2% to 17.0% depending on configuration.",
+   "takeaway": "Judge agent actions by their observed effects at the system-call boundary rather than by matching the text of commands, since text matching misses real effects and flags blocked commands."
+  },
+  {
+   "id": "efe9a79229dbc917",
+   "title": "Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure",
+   "url": "https://arxiv.org/abs/2612.41435",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-24T18:57:07+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 8,
+   "summary": "Ramulus is a multi-agent system that keeps each research line as a tree of claims maintained by ordinary code, so work persists across agents and sessions. It is reported to have determined the exact stretch factor of planar Delaunay triangulations, an open problem for nearly four decades, with two proofs and interval-arithmetic checks. It also generates and assesses research questions from a topic description.",
+   "takeaway": "Externalising agent state into a program-maintained claim tree lets long research tasks survive session limits and hand-offs between agents."
+  },
+  {
+   "id": "0aa14ef385eeb378",
+   "title": "Beyond target-score optimization: safety-gated recursive self-improvement of clinical AI agents",
+   "url": "https://arxiv.org/abs/2612.41292",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-24T17:27:04+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "ClinEvolve is a recursive self-improvement setup in which a sandboxed meta-agent repairs executable clinical decision programs and accepts its own rewrites only if they pass prespecified safety gates on held-out patients. Across 2,400 patients it cut guideline errors from 32.6 to 23.3 percent while keeping newly incorrect decisions close to rerun noise, whereas removing the gates nearly doubled that harm. The self-modified repairer also transferred to fresh agents and other backbones, and lineage-guided search beat greedy search.",
+   "takeaway": "Judge a self-modifying agent by what each edit breaks elsewhere and whether the editing process itself improves, not only by the target metric going up."
+  },
+  {
+   "id": "3f997d2911c0d0bd",
+   "title": "Triangulating SAST False Positives and Rule Defects through Semantic Consistency Checking",
+   "url": "https://arxiv.org/abs/2612.40696",
+   "source": "arXiv cs.SE",
+   "kind": "paper",
+   "published": "2026-12-24T09:57:18+00:00",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Programming"
+   ],
+   "relevance": 8,
+   "summary": "The authors introduce the Semantic Consistency Triangle to confirm SAST warnings by checking intent, mechanism and observation, and to separate per-warning false positives from flawed rules. Their agentic prototype TriGuard lifts CodeQL precision on the OWASP Benchmark to 100% at 98.80% recall and cuts Infer and Cppcheck warnings sharply on C/C++ projects. It reports a previously unknown heap out-of-bounds read, 13 vulnerabilities including 3 CVEs, and 13 rule defects upstreamed to SAST tools.",
+   "takeaway": "Diagnosing why a static analysis rule fired, rather than judging the flagged code in isolation, lets you fix systematic false positives at the rule level. Triage effort drops most when rule defects are repaired upstream."
+  }
+ ]
+}
