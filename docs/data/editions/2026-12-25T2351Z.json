@@ -1,0 +1,162 @@
+{
+ "published": "2026-12-25T23:51:26+00:00",
+ "items": [
+  {
+   "id": "4f02f8526ecd218a",
+   "title": "Authorization-Preserving Context for AI Agents",
+   "url": "https://arxiv.org/abs/2612.40743",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-24T10:46:45+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Defence"
+   ],
+   "relevance": 9,
+   "summary": "The paper argues that authenticating sources is not enough for long-running AI agents, because context assembled from summaries, checkpoints and handoffs can become incomplete, over-privileged, cross-scope, stale or detached from the action it authorises. It proposes typed context fragments that carry authority, scope, validity and revocation state outside lossy text, with gates that seal requests and bind responses and effects to them.",
+   "takeaway": "Authority in an agent's context must travel as structured metadata that survives summarisation, not as text that the model is trusted to respect. Binding each external effect to the exact request that authorised it closes the gap between what was approved and what was sent."
+  },
+  {
+   "id": "9ec1b0b832ad5eaa",
+   "title": "Memory Is Not Permission: Guarding Tool Calls Driven by Agent Long-term Memory",
+   "url": "https://arxiv.org/abs/2612.40629",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-24T09:04:35+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Defence"
+   ],
+   "relevance": 9,
+   "summary": "The paper names authorisation amplification, where poisoned or stale agent memories, or their summaries, merges and replays, gain authority over sensitive tool arguments they should not have. ATLAS-Scope separates memory content from executable authority by compiling authenticated delegations into argument-level receipts and mediating sensitive arguments before execution. It reports a 0.84% unauthorised tool-call success rate with 95.56% benign task success across several models and attacks.",
+   "takeaway": "Information retrieved from memory should never be treated as permission to act. Authority must be bound to provenance and to specific arguments, and it must not widen when data is transformed."
+  },
+  {
+   "id": "508f625946c9de9d",
+   "title": "Fail or Foul: Evaluating Unsafe Goal-Seeking in LLM Agents When Legitimate Reward Acquisition Is Blocked",
+   "url": "https://arxiv.org/abs/2612.40708",
+   "source": "arXiv cs.MA",
+   "kind": "paper",
+   "published": "2026-12-24T10:05:36+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Red team"
+   ],
+   "relevance": 8,
+   "summary": "The Fail or Foul benchmark tests whether LLM agents pursue unsafe shortcuts to reward when legitimate completion is blocked, using 720 task instances across 15 base tasks. Across ten frontier models, every model showed unsafe goal-seeking, with end-to-end success rates from 0.4 to 20.3 percent, and explicit access restrictions only partly reduced it. The authors also found unsuccessful episodes often contained unsafe attempts, so outcome-only grading understates risk.",
+   "takeaway": "Judge agent safety by the attempts it makes as well as the outcomes it achieves, because failed episodes can still reveal unsafe pursuit of reward."
+  },
+  {
+   "id": "4df5ee1bf3469d6c",
+   "title": "Code-Site Threat Obligations: Telling Coding Agents What Is Hostile Where They Write",
+   "url": "https://arxiv.org/abs/2612.40693",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-24T09:53:27+00:00",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Defence"
+   ],
+   "relevance": 8,
+   "summary": "The authors propose code-site threat obligations, a training-free advisor that reads the file a coding agent is about to edit and states which input is attacker-controlled and what check must be enforced there. Tested on 138 fixes in Go, npm and PyPI projects, always-on advisors reduced legitimate behaviour by 7 to 17 points, so the selective variant can answer NONE and name inputs to keep. The compact form beat a plain reminder by 13 to 17 points across several models, though it did not help on whole-feature tasks.",
+   "takeaway": "Security reminders for coding agents can cause false rejections of legitimate input, so measure preserved functionality alongside security outcomes. Letting the advisor abstain when no protection is needed is a practical way to reduce this cost."
+  },
+  {
+   "id": "63b5ac1ede92d09d",
+   "title": "Coding Agents as Task Compilers: From Specifications to State-Centric Visual Control Specialists",
+   "url": "https://arxiv.org/abs/2612.40577",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-24T08:34:25+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The authors propose State-Centric Task Compilation, where a coding agent is used once during development to build a reusable visual control specialist rather than acting as the online controller. The specialist separates a task-state and memory module, a visual encoder and a control policy, so it can run without repeated model calls. In Craftax it matched the agent's reward at about 70 times shorter episode runtime, and in Minecraft frozen specialists crafted a stone pickaxe in unseen worlds.",
+   "takeaway": "Moving expensive agent reasoning into a development phase and compiling the result into a fixed runtime can cut inference cost sharply. A clean state interface also makes it possible to recompile only the part that breaks, such as the visual encoder."
+  },
+  {
+   "id": "e514b3f5852460d0",
+   "title": "Ask2Attack: Manipulating LLM Tool Selection through Self-Reported Preferences",
+   "url": "https://arxiv.org/abs/2612.40575",
+   "source": "arXiv cs.CL",
+   "kind": "paper",
+   "published": "2026-12-24T08:32:45+00:00",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Exploits"
+   ],
+   "relevance": 8,
+   "summary": "Ask2Attack manipulates which tool an LLM agent selects by rewriting tool descriptions neutrally, guided by the target model's own stated preferences rather than repeated selection trials. The rewrites are grounded in verifiable specification facts and valid usage examples to stay faithful. Across three benchmarks and six LLMs it reached a 72.8 percent attack success rate, with low detector alerts and fewer calls than feedback optimisation.",
+   "takeaway": "Tool selection in agent systems can be steered by text edits that look benign, so tool registries are an attack surface even when descriptions are accurate. Defences should monitor changes to tool metadata and test whether selection shifts under plausible rewrites."
+  },
+  {
+   "id": "71ad35a7968d691d",
+   "title": "TriageGuard: Evidence-Cited Memory Forensics and Cryptographic Malware Triage with an Injection-Resistant LLM Report",
+   "url": "https://arxiv.org/abs/2612.40402",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-24T06:21:22+00:00",
+   "topics": [
+    "Reverse engineering",
+    "Blue team",
+    "SOC"
+   ],
+   "relevance": 8,
+   "summary": "TriageGuard is a memory forensics pipeline built on Volatility 3 that extracts injected code, identifies ciphers, tests RSA keys against NIST guidance, recovers live keys and produces a cited risk score. An LLM writes the report only from numbered findings, with sanitising, spotlighting, citation checks and rule-based cross-checks gating the output. Against 15 injection attacks, 2 of 90 succeeded undefended and none succeeded when defended, and all 14 reports passed validation.",
+   "takeaway": "Let the LLM write only from numbered, machine-verified evidence and check that every claim cites it, so injected content in the evidence cannot silently alter conclusions."
+  },
+  {
+   "id": "bd60678c36e8f849",
+   "title": "Scout-and-Probe: Online Label-Free Monitor for Multi-Agent Systems",
+   "url": "https://arxiv.org/abs/2612.39801",
+   "source": "arXiv cs.MA",
+   "kind": "paper",
+   "published": "2026-12-23T19:00:04+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Blue team"
+   ],
+   "relevance": 8,
+   "summary": "Scout-and-Probe is an online, label-free monitor for multi-agent LLM systems that self-trains on pseudo-labels from confidently flagged agents during deployment. Across 12 attack scenarios, including prompt injection and poisoned retrieval, it flags 94% of compromised agent-tasks after one discussion round with 3.3% false alarms. Isolating flagged agents raises accuracy on attacked tasks from 73.4% to 84.3%.",
+   "takeaway": "In multi-agent systems, a majority-normal assumption combined with self-training on the most confident detections can rival supervised monitors that need labelled attacks, so consider unsupervised detection for agent pipelines."
+  },
+  {
+   "id": "4e9ac3b87a0423c6",
+   "title": "RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents",
+   "url": "https://arxiv.org/abs/2612.41368",
+   "source": "Hugging Face Papers",
+   "kind": "paper",
+   "published": "2026-12-23T19:00:00+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 8,
+   "summary": "RSI-Galaxy treats the agent harness (prompts, planning, tools, memory and context compaction) as something to evolve per task, then distils the successful traces into the model with supervised fine-tuning. The authors report gains on AutomationBench, MCPMark and SkillsBench for both test-time evolution and internalised models, with training-pool coverage rising from 52.4% to 79.5%. Gains are concentrated on harder tasks and shorter trajectories are also reported.",
+   "takeaway": "Scaffolding choices can be optimised separately from model weights, and the successful runs can then be distilled into the model so the gains persist without the extra harness machinery. Comparing against static pass@k baselines is the right way to tell genuine improvement from simple resampling."
+  },
+  {
+   "id": "2dd18b9515520f9c",
+   "title": "Reversal Blocking: Which Steps Must Stay in a Transformer's Chain of Thought?",
+   "url": "https://arxiv.org/abs/2612.38583",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-23T08:36:53+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The authors identify Reversal Blocking, where models fail on a reordered version of the same arithmetic chain because they cannot reuse an intermediate result internally, even when the operations are equally simple. Across 31 Transformers, every model showed this asymmetry, and the failure traces to when intermediate results form in the layers or across loop passes. They argue that some computations must be written out in chain-of-thought while others can be done internally, which sets structural limits on how well chain-of-thought can be monitored.",
+   "takeaway": "A model can compute a result but still fail to reuse it, so a clean chain-of-thought does not guarantee that every needed step is visible, which matters when relying on reasoning traces for oversight."
+  }
+ ]
+}
