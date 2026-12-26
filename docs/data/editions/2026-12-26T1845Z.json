@@ -1,0 +1,160 @@
+{
+ "published": "2026-12-26T18:45:44+00:00",
+ "items": [
+  {
+   "id": "0a60d070c55cd9e6",
+   "title": "CREMA: Stable RL in LLMs without importance ratios or router replay",
+   "url": "https://arxiv.org/abs/2612.40955",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-24T13:13:50+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 9,
+   "summary": "The authors show that RL fine-tuning of LLMs can be stabilised without importance ratios or router replay, by combining score-centred REINFORCE with a token-level KL penalty to an exponential moving average of the trainer. They prove the trained distribution converges to a known target formed by tilting the reference policy towards the generator's action values. On a Reasoning Gym mix, CREMA reaches 93.2% held-out Pass@1 while removing either component causes collapse or degradation.",
+   "takeaway": "Trainer and generator mismatch in asynchronous RL can be controlled by anchoring the policy to a slowly moving reference, which can replace more complicated correction tricks. Ablations that remove one component at a time are a good way to check which part of a stabilisation recipe actually matters."
+  },
+  {
+   "id": "ddb9bddd342b929d",
+   "title": "Which Clauses Reduce Cheating? Decomposing an Anti-Scheming Specification on Impossible Coding Tasks",
+   "url": "https://arxiv.org/abs/2612.38902",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-23T11:43:57+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML",
+    "Defence"
+   ],
+   "relevance": 9,
+   "summary": "The authors decompose an anti-scheming safety specification into its clauses and test which parts reduce reward-hacking-style cheating on impossible coding tasks where the unit test contradicts the task. The anti-scheming principles largely drive the reduction, while general principles matter less, and blocks of irrelevant rules do little. The authors caution that most cheating observed was labelled special-casing rather than covert action, so the study says little about covert behaviour.",
+   "takeaway": "When testing a safety intervention, ablate its components and use controls with inapplicable content to see which words actually change behaviour. Also check what the measured behaviour really is, since labelled special-casing differs from covert action."
+  },
+  {
+   "id": "47139dc1c9329e78",
+   "title": "Reinforcement Learning from Outcomes Underpays Checking Evidence and Withholding Rare Forbidden Actions in Tool-Using Agents",
+   "url": "https://arxiv.org/abs/2612.40924",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-24T12:45:23+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The authors prove that when outcome-based reinforcement learning rewards only successful completion, agents that skip checking for authorisation will violate denials at a rate at least equal to the fraction of authorised requests completed without checks. Rare denials give the agent little signal to learn when to stop. Inserting checks copied from peer episodes removed the inconsistent checking seen in GRPO, and raising the weight of denied requests partly reversed the increase in violations.",
+   "takeaway": "Reward signals that only score final outcomes can make correct guesses look as good as evidence-based decisions, which teaches agents to skip authorisation checks. Rewarding the verification step and oversampling rare denials are practical ways to correct this."
+  },
+  {
+   "id": "4c05cf9d4e86e706",
+   "title": "Keyless Detection and Effective-Key Recovery in a Table-Based LLM Watermark",
+   "url": "https://arxiv.org/abs/2612.40475",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-24T07:24:19+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Vulnerability research"
+   ],
+   "relevance": 8,
+   "summary": "The paper shows that the table-based SynthID-Text watermark can be detected without the secret key by an observer who builds a detector from published watermarked documents, reaching an AUROC of 0.973 on unedited Qwen2.5-7B text. With a searchable table seed, the authors also recover the effective key from the published histogram and use it to forge watermarks offline, evading the provider's detector on 93.3 per cent of documents with meaning preserved. Wider seeds do not prevent this.",
+   "takeaway": "A secret that only protects a scoring rule is weak if the scoring index is public, because statistics of published outputs can leak the key, so watermark designs should bind the key into the index itself."
+  },
+  {
+   "id": "e4f4437aee7c84f6",
+   "title": "Inference-Time Attention Manipulation",
+   "url": "https://arxiv.org/abs/2612.39943",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-23T20:36:36+00:00",
+   "topics": [
+    "AI research",
+    "Red team",
+    "Vulnerability research"
+   ],
+   "relevance": 8,
+   "summary": "The authors define a white-box threat model where an attacker changes attention between semantic regions of a conversation at inference time, without changing weights or the prompt. Cutting attention from the decision region to the harmful request bypasses refusal in several open-weight models, and some models that resist the cut can still be bypassed during continuation. Steering attention toward a harmful prefill also raises attack success across most families tested.",
+   "takeaway": "Safety evaluations of open-weight models must include inference-time internal interventions, because refusal depends on where and when attention is allocated, not only on the prompt content."
+  },
+  {
+   "id": "a8454d550c67c858",
+   "title": "Timestamp Leakage in Flow-Based Intrusion Detection Datasets: Root Cause, Prevalence, and Impact",
+   "url": "https://arxiv.org/abs/2612.39747",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-23T18:54:28+00:00",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "SOC"
+   ],
+   "relevance": 8,
+   "summary": "The authors show that flow-based intrusion detection datasets retain capture time through a flow meter fault that leaks absolute Unix timestamps into inter-arrival-time features, affecting 38 to 75% of flows in BCCC releases. Results with leaky features can swing detection of unseen attacks in either direction, so earlier reported numbers cannot be reliably corrected afterwards. They also provide a leak checker, a reporting checklist and a leak-free baseline.",
+   "takeaway": "Dropping identifiers and timestamp columns does not remove temporal leakage, so always test whether features encode capture time before trusting IDS benchmark results."
+  },
+  {
+   "id": "924414bcdb4ac698",
+   "title": "Multilingual LLM Judges Reward Agreement with the Prompt's Language",
+   "url": "https://arxiv.org/abs/2612.39126",
+   "source": "arXiv cs.CL",
+   "kind": "paper",
+   "published": "2026-12-23T13:52:42+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The authors show that LLM judges used for preference labelling and model ranking strongly favour responses written in the language of the prompt. Translating only the prompt into English, with responses held fixed, lifts selection of a fully English response from under 4% to over 70% across five judges. The effect also lowers agreement with human votes on mixed-language pairs, so prompt language can override answer quality.",
+   "takeaway": "When testing an LLM judge, vary one factor at a time, such as prompt language, while holding content fixed, or the judge's bias will be mistaken for quality."
+  },
+  {
+   "id": "d955a37e9cb00dc8",
+   "title": "Phantom Abliteration Transfer: Harmless Text from Uncensored Models Removes Refusal in Other Models",
+   "url": "https://arxiv.org/abs/2612.39070",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-23T13:17:08+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML",
+    "Defence"
+   ],
+   "relevance": 8,
+   "summary": "The authors find that a student model distilled from harmless answers produced by an abliterated (refusal-removed) teacher becomes less likely to refuse harmful requests. The transfer occurs across model families and is strongest when teacher and student are the same model, while auditing agents and classifiers cannot detect it. Removing the lexical pattern they did find leaves most of the effect intact, and the mechanism remains unexplained.",
+   "takeaway": "Distillation data can carry hidden behavioural traits that no content-level filter or audit will catch, so safety has to be checked on the trained model rather than the training text."
+  },
+  {
+   "id": "0e4c7ecd49ca46d1",
+   "title": "Skill Lock-In: Silent Retirement Failures in Self-Evolving LLM Skill Libraries",
+   "url": "https://arxiv.org/abs/2612.38463",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-23T07:09:23+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 8,
+   "summary": "The authors show that self-evolving LLM agents can keep harmful skills in their growing libraries even while evaluation continues, because sparse skill use and optimistic feedback hide the harm. They propose PAWL, which randomly withholds skills to build task-matched no-skill baselines and uses anytime-valid confidence bounds to govern removal and admission. In their experiments PAWL retired 16 of 18 planted harmful skills where a success-count baseline retired two.",
+   "takeaway": "When an agent improves itself through a growing memory or skill store, measure each component against a matched no-component baseline, and use statistics valid under repeated checking so harmful entries do not persist unnoticed."
+  },
+  {
+   "id": "2fba21d49d67f48d",
+   "title": "Recognizing Recurring LLM Reasoning Mistakes up to Equivalence and Repairing Them with Certificates",
+   "url": "https://arxiv.org/abs/2612.38348",
+   "source": "arXiv cs.CL",
+   "kind": "paper",
+   "published": "2026-12-23T05:10:15+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "Cognate learns schemas from certified conflicts during search and fires them on any provably equal claim, using an e-graph saturated with rewrites that the task's axioms prove. Computer algebra turns each conflict's certificate into a repair template that replaces a faulty claim with the value the axioms entail. On six certified streams with Qwen2.5-7B it reaches 83.8% average accuracy, 2.4 points above learned entailment matching, with 19.8% fewer tokens.",
+   "takeaway": "Matching recurring mistakes up to semantic equivalence rather than surface syntax lets one learned correction cover far more errors while keeping soundness. Pairing a prohibition with a concrete repair also helps the model recover, not just avoid the error."
+  }
+ ]
+}
