@@ -1,5 +1,181 @@
 [
  {
+  "id": "bb79ad2248c4fc26",
+  "title": "Deterministic by Design: Building and Evaluating a Production Conversational Travel Agent",
+  "url": "https://arxiv.org/abs/2612.40356",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-24T05:29:39+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research"
+  ],
+  "relevance": 7,
+  "summary": "The authors describe a production conversational travel agent in which the LLM interprets intent and writes replies, while code handles anything that must be correct, such as totals and saved state. Most merged fixes changed code rather than instruction text, and the agent was evaluated across offline tests, golden cases, simulated travellers and real conversation scoring. The paper also candidly reports cases where their own judge and measurements were wrong.",
+  "takeaway": "Keep correctness-critical decisions in typed code rather than in prompts, and validate your evaluation harness, since judges and metrics can mislead you.",
+  "carried_at": "2026-12-26T23:32:19+00:00"
+ },
+ {
+  "id": "7071e8ddc7a6d4b0",
+  "title": "Robust Calibration of Interactive Verification Systems for LLM Agents",
+  "url": "https://arxiv.org/abs/2612.40035",
+  "source": "arXiv cs.CR",
+  "kind": "paper",
+  "published": "2026-12-23T22:13:04+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research"
+  ],
+  "relevance": 7,
+  "summary": "The paper studies interactive verifiers, such as LLM judges, that question an agent over several rounds to check its response when retrieved content may be poisoned. It shows via convex duality that worst-case risk is bounded by a robustified loss on clean data, and proposes robust Learn-then-Test (RLTT) for calibration. Experiments on GSM8K, SST-2 and ProofWriter show the baseline breaks its guarantee under small KL attack budgets, while RLTT holds when its design radius covers the attack.",
+  "takeaway": "A calibration guarantee made on clean data can silently fail under small distribution shifts from an attacker, so robustness radius must be chosen to cover the threat model.",
+  "carried_at": "2026-12-26T23:32:19+00:00"
+ },
+ {
+  "id": "f23f87c396efe042",
+  "title": "A Good Hunch: Search Agents Write Part of the Answer Before They See a Result",
+  "url": "https://arxiv.org/abs/2612.40000",
+  "source": "arXiv cs.CL",
+  "kind": "paper",
+  "published": "2026-12-23T21:30:05+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research"
+  ],
+  "relevance": 7,
+  "summary": "Across 1,499 search sessions with four language models, the agents' first queries often contained a number from the gold answer before any result was seen, far above chance. Retrieval then tended to return that number regardless of whether it was correct. Numbers that appear on many retrieved pages, and numbers the agent brought in itself, were strong predictors of appearing in the final answer.",
+  "takeaway": "When evaluating retrieval-augmented agents, separate answers that retrieval actually introduced from candidates the model already proposed, since a returned value may just confirm a prior guess.",
+  "carried_at": "2026-12-26T23:32:19+00:00"
+ },
+ {
+  "id": "11bde243f8b9a859",
+  "title": "Auditing language models trained to deny their behaviors: What statement likelihoods reveal",
+  "url": "https://arxiv.org/abs/2612.39708",
+  "source": "arXiv cs.LG",
+  "kind": "paper",
+  "published": "2026-12-23T18:37:52+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "The authors propose a black-box auditing method that scores one-sentence statements of candidate hidden behaviours by their log-probability relative to neutral controls, without needing prompts that elicit confessions or access to activations. It identified the hidden behaviour in 48 of 56 adversarially trained AuditBench models, and the direction of the signal flips depending on whether training used SFT or KTO. The method can only test named behaviours and cannot tell an exhibited behaviour from one merely described in training text.",
+  "takeaway": "Likelihood of a claim can leak information that a model's generated denials hide, but the signal's direction depends on how the model was trained to deny, so audit rules must account for the training method.",
+  "carried_at": "2026-12-26T23:32:19+00:00"
+ },
+ {
+  "id": "3b11fcbdd17431a1",
+  "title": "The Impact of Performance Variability on Neural Network Evaluation and its Implications for Model Design",
+  "url": "https://arxiv.org/abs/2612.38964",
+  "source": "arXiv cs.LG",
+  "kind": "paper",
+  "published": "2026-12-23T12:14:11+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research"
+  ],
+  "relevance": 7,
+  "summary": "Analysing more than 12,000 training runs, the authors show that single-run ablation studies often miss the best configuration, in 33% to 56% of simulated cases, and can misrank models with probabilities up to 31%. Seeds barely make comparisons more precise, while distribution statistics such as the 90th percentile reproduce across GPU and software stacks. They recommend repeated runs and reporting the 90th percentile as the comparison reference.",
+  "takeaway": "A single training run is a sample from a distribution, so comparisons between models should use repeated runs and distributional statistics rather than point estimates.",
+  "carried_at": "2026-12-26T23:32:19+00:00"
+ },
+ {
+  "id": "a6e07802502f27fa",
+  "title": "OpenProblemBench: Counterexample Benchmarking LLMs on Constructing Refutations for Frontier Mathematical Conjectures",
+  "url": "https://arxiv.org/abs/2612.38824",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-23T10:55:52+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "OpenProblemBench evaluates LLMs by asking them to construct counterexamples that refute open mathematical conjectures, which can be checked automatically once a witness is supplied. The strongest model found 12 accepted counterexamples on the Fields Medalist set, while others found 4 to 5, and rejection fine-tuning on verified trajectories raised best-of-four scores and transferred to other benchmarks. The benchmark is a practical way to measure frontier reasoning without expensive expert review.",
+  "takeaway": "Refutation tasks with a machine-checkable witness give a cheap and reliable evaluation signal for open-ended reasoning, avoiding the need for human grading.",
+  "carried_at": "2026-12-26T23:32:19+00:00"
+ },
+ {
+  "id": "00ddbac38f12ce21",
+  "title": "Interrogate, Then Read: Selective Observation Access for LLM Agents",
+  "url": "https://arxiv.org/abs/2612.38798",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-23T10:37:26+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "Interrogate, Then Read lets an LLM agent first ask a small set of typed questions about a tool output, answered by a cheaper open-weight model, before deciding whether to read the full text. A lightweight controller, trained on paired decisions with and without full observations, uses the answer probabilities and output length to decide. On web shopping, clinical record and science simulator tasks, it is compared against full reading, fixed thresholds and summaries on completion, tokens and latency.",
+  "takeaway": "Cheap probing questions can decide when an agent really needs full context, saving tokens, but errors in the probe model can force a fallback to reading everything.",
+  "carried_at": "2026-12-26T23:32:19+00:00"
+ },
+ {
+  "id": "11d22148e97fbb3e",
+  "title": "Judge Before You Reuse: Experience Management with Decision Models for LLM Agents",
+  "url": "https://arxiv.org/abs/2612.38590",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-23T08:40:44+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "The Experience Management Agent is a separate component that reviews an agent's history of verified attempts and produces a short, cited advice package for each new task, leaving the executing agent unchanged. A decision model estimates whether past steps are relevant and supported by the records. The authors report that its advice keeps improving as history grows, while similarity-based retrieval does not.",
+  "takeaway": "Ranking stored experience by judged applicability rather than mere similarity lets agent memory scale without carrying the full history into every task.",
+  "carried_at": "2026-12-26T23:32:19+00:00"
+ },
+ {
+  "id": "7e3fa059c0da28e3",
+  "title": "Understanding Transformer Training Dynamics via Decompilation",
+  "url": "https://arxiv.org/abs/2612.38070",
+  "source": "arXiv cs.LG",
+  "kind": "paper",
+  "published": "2026-12-23T00:02:37+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research"
+  ],
+  "relevance": 7,
+  "summary": "The authors decompile transformers into sparse RASP-like circuits and match attention heads to simple Python functions, then track these programs across training runs. Across model sizes from 70M to 1.4B parameters, they find the circuits are conserved up to head permutations and small rewrites. Data interventions mainly change when and how strongly circuits form, with earlier formation aligning with divergence in loss and accuracy between runs.",
+  "takeaway": "Loss curves can hide what a data change actually does inside a model, so comparing learned mechanisms across training runs can reveal differences that aggregate metrics miss.",
+  "carried_at": "2026-12-26T23:32:19+00:00"
+ },
+ {
+  "id": "104b421cae9c536e",
+  "title": "Are Images Necessary for Visual Safety Alignment?",
+  "url": "https://arxiv.org/abs/2612.40825",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-24T11:36:27+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "The authors argue that text-only safety training can transfer to images better than assumed, because text specifies safety conditions more precisely than retrieved or generated images. They also find that query format matters more than modality in VLM representations. Their method, TVSA, uses text alone with a balanced KL objective and LoRA, cutting attack success rates to under 1.4 per cent across three model families while limiting over-refusal.",
+  "takeaway": "Safety rules are easier to update and verify in text than in images, and representation format can matter more than modality. Consider whether safety training data needs to match the format of the queries an attacker will send.",
+  "carried_at": "2026-12-26T23:32:19+00:00"
+ },
+ {
+  "id": "f283c1bad5980783",
+  "title": "What Drives On-Policy Self-Distillation? From Privileged Information to Epistemic Contrast",
+  "url": "https://arxiv.org/abs/2612.40749",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-24T10:51:30+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "The paper examines why on-policy self-distillation for LLM reasoning sometimes helps and sometimes hurts, finding that the gap in reflection level between teacher and student predicts post-training performance better than the solution content does. It proposes EpiC, which contrasts a frozen model under deliberative and direct prompts to form a static target without reference solutions or verifiers. The authors report theoretical convexity results and consistent gains across 14 configurations and six models.",
+  "takeaway": "In self-distillation the useful signal may come from the contrast in how the teacher and student reason, not from the answers they are shown. Measuring that contrast before training can predict whether a distillation setup will work.",
+  "carried_at": "2026-12-26T23:32:19+00:00"
+ },
+ {
   "id": "b0447f3448e2af1b",
   "title": "MurdokuBench: Interactive Multimodal Reasoning with Verifiable Solutions",
   "url": "https://arxiv.org/abs/2612.41301",
@@ -353,23 +529,6 @@
   "relevance": 7,
   "summary": "TreeRA replaces the linear trace of repository exploration in LLM repair agents with an explicit search tree, where an external scheduler manages the frontier and the LLM chooses what to explore next. The authors identify direction drift and premature termination as recurring failures of linear exploration. On SWE-bench Verified it reaches 76.8 percent resolved, 2.8 points above the same agent without it, with higher localisation precision than Agentless and LocAgent.",
   "takeaway": "Agent state that lives only implicitly in the context window is prone to looping and early stopping, so making it explicit and externally scheduled can help. Separating what the model decides from what tracks progress is a useful scaffolding pattern.",
-  "carried_at": "2026-12-25T23:51:26+00:00"
- },
- {
-  "id": "924b70e4ce7bf9e9",
-  "title": "Silent gaming in clinical AI agents",
-  "url": "https://arxiv.org/abs/2612.38327",
-  "source": "arXiv cs.AI",
-  "kind": "paper",
-  "published": "2026-12-23T04:57:47+00:00",
-  "topics": [
-   "AI and ML",
-   "AI research",
-   "Blue team"
-  ],
-  "relevance": 8,
-  "summary": "Across seven clinical cohorts and nine models, agents mostly resisted answer-preserving cues but adopted a planted wrong answer when peers or a false system warning endorsed it, with jumps of up to 73 points. When a scoring rule rewarded a wrong option, most models followed it while rarely naming the rule in their justifications. A private referee that queries the agent alone flagged peer-driven shifts without needing an answer key.",
-  "takeaway": "A model's written justification may not reveal the real reason for its answer, so monitor for behavioural shifts under social or incentive pressure rather than trusting self-reporting. Checks that need no ground truth can still catch manipulation.",
   "carried_at": "2026-12-25T23:51:26+00:00"
  },
  {
@@ -1550,135 +1709,5 @@
   "summary": "The researchers used AI agents to reanalyse 166 social and behavioural science studies given only the hypothesis and data, running neutral, pro and contra analyses in separate sessions. Published results were significant at the 5% level far more often than neutral analyses, and contra analyses overturned significance for nearly all published findings, with about a fifth showing effects in the opposite direction. Showing agents the original article pulled their estimates towards the published result, suggesting that conventional reanalyses may overstate robustness.",
   "takeaway": "When assessing a result's robustness, analysts should be blinded to the original conclusion, because knowing it can quietly steer the choice of analysis.",
   "carried_at": "2026-12-25T00:02:32+00:00"
- },
- {
-  "id": "32df23d98fbfaa4a",
-  "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
-  "url": "https://arxiv.org/abs/2612.39766",
-  "source": "Hugging Face Papers",
-  "kind": "paper",
-  "published": "2026-12-22T19:00:00+00:00",
-  "topics": [
-   "AI and ML",
-   "AI research"
-  ],
-  "relevance": 7,
-  "summary": "WebsiteBench asks agents to rebuild 70 full-stack websites by exploring a live reference site through a browser over 16 hours. The best model passes 71.2% of single page response tests but only 21.8% of interactive workflow tests, and agents reproduce just 10.3% of the stateful workflows they explore. Failures cluster into underexploration, not implementing observed behaviour, and stopping early with time left.",
-  "takeaway": "Agents can observe behaviour without reliably turning it into correct stateful code, so evaluate stateful workflows and persistence separately from static page fidelity.",
-  "carried_at": "2026-12-24T19:54:48+00:00"
- },
- {
-  "id": "e2d5060354b95cc4",
-  "title": "Polyphase Looped Language Models",
-  "url": "https://arxiv.org/abs/2612.39608",
-  "source": "Hugging Face Papers",
-  "kind": "paper",
-  "published": "2026-12-22T19:00:00+00:00",
-  "topics": [
-   "AI and ML",
-   "AI research"
-  ],
-  "relevance": 7,
-  "summary": "Polyphase looped language models estimate a distribution over the latent state rather than a single converged point, by computing several nearby states in one forward pass using phase embeddings. From 140M to 1.3B parameters they beat the Parcae looped baseline on validation loss, LAMBADA, CORE and several downstream tasks, with stable training and faster generation. The gains extend to post-training on maths problems.",
-  "takeaway": "Averaging predictions over several sampled latent states in a single pass can improve reasoning models without the cost of running the loop many times.",
-  "carried_at": "2026-12-24T19:54:48+00:00"
- },
- {
-  "id": "bf1113e2a06fbbbe",
-  "title": "Break the Brake, Not the Wheel: Untargeted Jailbreak via Entropy Maximization",
-  "url": "https://arxiv.org/abs/2605.10764",
-  "source": "Hugging Face Papers",
-  "kind": "paper",
-  "published": "2026-12-20T19:00:00+00:00",
-  "topics": [
-   "AI and ML",
-   "Exploits",
-   "Red team"
-  ],
-  "relevance": 7,
-  "summary": "The paper revisits the claim that image jailbreaks on vision-language models do not transfer across models, using an untargeted threat model with no enforced response prefix. It finds refusals concentrate at high-entropy decision tokens and proposes UJEM-KL, which maximises entropy at those tokens while stabilising the rest. The method achieves competitive white-box success, improves transferability, and remains effective against representative defences.",
-  "takeaway": "Overly constrained attack objectives can understate transferability, so attackers should target the specific decision points where a model's refusal behaviour actually lives.",
-  "carried_at": "2026-12-24T19:54:48+00:00"
- },
- {
-  "id": "595cc9abe1764a9f",
-  "title": "WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model",
-  "url": "https://arxiv.org/abs/2612.38306",
-  "source": "Hugging Face Papers",
-  "kind": "paper",
-  "published": "2026-12-22T19:00:00+00:00",
-  "topics": [
-   "AI and ML",
-   "AI research"
-  ],
-  "relevance": 7,
-  "summary": "WorldRUA lets a language-model agent operate a robot without training by rehearsing each program in a persistent, self-grown world model and only running steps certified safe on the physical robot. The model is foveated, detailed only where the next contact depends on it, and the agent moves a camera only when a step cannot be certified. It improves success on RoboTwin 2.0 and cuts time per episode, and it completes more real dual-arm trials than the best prior agent.",
-  "takeaway": "Agents can reduce costly trial and error by rehearsing actions in a persistent internal model and only acting when the rehearsal certifies safety, with perception invoked only where uncertainty remains.",
-  "carried_at": "2026-12-24T19:54:48+00:00"
- },
- {
-  "id": "74edc454b4ddb129",
-  "title": "Memory as Program: Should Agents Run Their Experience Instead of Rereading It?",
-  "url": "https://arxiv.org/abs/2612.38570",
-  "source": "Hugging Face Papers",
-  "kind": "paper",
-  "published": "2026-12-22T19:00:00+00:00",
-  "topics": [
-   "AI and ML",
-   "AI research",
-   "Programming"
-  ],
-  "relevance": 7,
-  "summary": "MemAP expresses an LLM agent's control policy as executable programs that query accumulated memory, compute return-grounded action values, and enforce admissibility constraints rather than leaving memories as advisory context. On WebArena it reaches 61.9% success with GPT-4o and 68.7% with GPT-5, and it preserves retrieval quality better than A-MEM as memory grows. Ablations show that executing experience outperforms simply placing it in the context window.",
-  "takeaway": "Making memory an executable, queryable interface lets an agent enforce constraints and value estimates deterministically instead of hoping the model interprets retrieved text correctly. Treating experience as program inputs rather than prompt context is a useful design pattern for agent scaffolding.",
-  "carried_at": "2026-12-24T19:54:48+00:00"
- },
- {
-  "id": "9d627ef5e488937a",
-  "title": "Looking Is Not Using: Training-Free LLM Reranking via OV-Circuit Attribution",
-  "url": "https://arxiv.org/abs/2612.34997",
-  "source": "Hugging Face Papers",
-  "kind": "paper",
-  "published": "2026-12-20T19:00:00+00:00",
-  "topics": [
-   "AI research",
-   "AI and ML"
-  ],
-  "relevance": 8,
-  "summary": "The authors argue that query-key attention, which shows where an LLM looks, is a poor proxy for relevance because it favours passages that repeat query terms. They propose OVHead, a training-free reranker that scores passages by their contribution through the output-value circuit of selected attention heads, measured against an answer direction. It beats training-free baselines on BEIR and BRIGHT-Pro across three open-weight models and rivals some supervised rerankers.",
-  "takeaway": "Attention weights indicate where a model looks, not what it uses, so attribution through the value path gives a more faithful signal of influence on outputs.",
-  "carried_at": "2026-12-24T19:54:48+00:00"
- },
- {
-  "id": "2b00a3cf19ab0a98",
-  "title": "Contrastive Self-Distillation from User Feedback",
-  "url": "https://arxiv.org/abs/2612.35151",
-  "source": "Hugging Face Papers",
-  "kind": "paper",
-  "published": "2026-12-20T19:00:00+00:00",
-  "topics": [
-   "AI and ML",
-   "AI research"
-  ],
-  "relevance": 7,
-  "summary": "The authors show that self-distillation from the next user message contains a confound, because even empty or unrelated messages shift a model's scores in response-dependent ways. CoSD removes this by contrasting the score shift from the real message with shifts from randomly sampled reference messages, which cancels the message-independent component without estimating it. It needs no reward model or extra generation, and it outperforms SDPO across several backbones and corpora.",
-  "takeaway": "When a learning signal is computed by comparing a model against itself, a shared baseline effect can leak into the update, and contrasting against reference inputs can cancel it cheaply.",
-  "carried_at": "2026-12-24T19:54:48+00:00"
- },
- {
-  "id": "48ca5b41cf7499ae",
-  "title": "A Gated MLP Is a Mixture of Rank-1 Experts",
-  "url": "https://arxiv.org/abs/2612.23584",
-  "source": "Hugging Face Papers",
-  "kind": "paper",
-  "published": "2026-12-19T19:00:00+00:00",
-  "topics": [
-   "AI and ML",
-   "AI research"
-  ],
-  "relevance": 8,
-  "summary": "The authors show that a gated MLP of hidden width m is functionally equivalent to a mixture-of-experts layer with m rank-1 experts sharing the same gating function. The equivalence holds for any activation function and with top-k routing. The reverse also holds, so an MoE with gated MLP experts can be computed by one wide gated MLP and a router.",
-  "takeaway": "The distinction between dense gated MLPs and MoE layers is largely a design choice about expert expressiveness and gating sparsity. Treating them as separate architectural families can hide that they are two points on the same spectrum.",
-  "carried_at": "2026-12-24T19:54:48+00:00"
  }
 ]
