@@ -1,0 +1,210 @@
+{
+ "week": "2026-12-21",
+ "range": "21 to 27 December 2026",
+ "story_count": 140,
+ "days_covered": 7,
+ "partial": false,
+ "headline": "Agent authority, not agent intelligence, was the week's security problem",
+ "themes": [
+  "Most of the week's security research on LLM agents argued the same point: authority must be enforced outside the model, bound to provenance, and checked at the tool boundary. AgentGuard, ATLAS-Scope, Authorization-Preserving Context, the OAuth claim laundering paper and the SOC provenance monitor each stop asking the model to spot an injection. Instead they ask whether the argument or effect was actually authorised. The attack papers explain why. Cross-carrier composition (CrossCraft), the Dormant Agent attack and FinMAS (where delegation raised obedience from 36% to 73%) all show that components which pass review alone fail when composed. The BabelTox and lease papers add a related failure: a check can be sound yet look at the wrong artefact or a stale state.",
+  "Measurement and evaluation validity was the second strand. The Goodhart mirage found verifiers rejecting 31% of valid solutions and accepting 20% of invalid ones. Timestamp leakage in IDS datasets, position shortcuts in process reward models, sparse-attention benchmarks that reward a question placed at the end, and world models that rank policies correctly yet misjudge 46% of verdicts follow the same pattern. Aggregate numbers hide model-correlated or shortcut-driven error. The safety versions of this are HoneyAgent (count attempts, not just successes), Fail or Foul, the underelicited CoT controllability evaluations, and Reasoning as Alibi, where self-reports and chain of thought do not explain behaviour.",
+  "On the operational side, Microsoft's three posts on agentic offensive frameworks (Storm-3429, the leaked attacker conversations, CyberStrikeAI) give a concrete picture: cheap runs, fast lateral movement and agents that overreach. The Ivanti integration identities living in customers' own tenants are a reminder that vendor breaches become your cleanup. Also notable were the pKVM proof effort found over forty bugs with AI-built proofs that Rocq checks independently, and the Verus bridge loss where one signed checkpoint was read two ways."
+ ],
+ "must_reads": [
+  {
+   "id": "1434ef974efac85f",
+   "title": "Cross-Carrier Composition Attacks: A Novel Attack Surface in Pluggable LLM Agent Harnesses",
+   "url": "https://arxiv.org/abs/2612.41397",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Red team"
+   ],
+   "kind": "paper",
+   "why": "It shows that two components, each clean in isolation and each evading detectors, can together violate a boundary, with 50.8% success on a held-out model. This changes how you scope agent security reviews: assess whole task workflows, not individual skills or tools."
+  },
+  {
+   "id": "2ed7806fbc35809a",
+   "title": "What You Don't See Is What You Run: A Security Analysis of Ephemeral Software in AI Coding Agents",
+   "url": "https://arxiv.org/abs/2612.41217",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Red team"
+   ],
+   "kind": "paper",
+   "why": "Defines ephemeral software, meaning code an agent fetches and runs that never appears in its patch, and shows a dependency exfiltrating a decoy secret while the threat detector stayed silent. The practical lesson is that network and download capture outside the sandbox sees what agent logs miss."
+  },
+  {
+   "id": "9a35b8d8d09e3bea",
+   "title": "Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+   "source": "Microsoft Security Blog",
+   "topics": [
+    "SOC",
+    "Blue team",
+    "Defence"
+   ],
+   "kind": "article",
+   "why": "A real incident in which an actor using an agentic framework abused Ivanti integration identities in Entra ID tenants, with Graph reconnaissance and mailbox secret hunting. It is directly actionable because the vendor cannot rotate those credentials for you."
+  },
+  {
+   "id": "5e6a30b3d333716c",
+   "title": "The Goodhart mirage: how frontier benchmarks distort rankings and inflate optimization gains",
+   "url": "https://arxiv.org/abs/2612.39507",
+   "source": "arXiv cs.AI",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "kind": "paper",
+   "why": "Audits 20 agent benchmarks and finds verifier errors that correlate with specific models, which can reverse rankings and make Best-of-n gains look huge (68% to 97%) while true accuracy barely moves. Essential reading before you trust any leaderboard or optimisation claim."
+  },
+  {
+   "id": "f168dc3dd81f6411",
+   "title": "Machine-Checked Security and Correctness Verification of the pKVM Hypervisor",
+   "url": "https://arxiv.org/abs/2612.35739",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "Vulnerability research",
+    "AI and ML",
+    "Defence"
+   ],
+   "kind": "paper",
+   "why": "Machine-checked proofs of confidentiality and integrity for the unmodified pKVM hypervisor, built partly by AI agents and validated independently by the proof checker. It found over forty bugs, which is a strong signal that formal verification of production C is becoming practical."
+  }
+ ],
+ "lessons": [
+  {
+   "id": "1434ef974efac85f",
+   "title": "Cross-Carrier Composition Attacks: A Novel Attack Surface in Pluggable LLM Agent Harnesses",
+   "url": "https://arxiv.org/abs/2612.41397",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Red team"
+   ],
+   "kind": "paper",
+   "lesson": "Components that each pass security review can violate a boundary when combined, for example a modified skill plus a modified memory or tool. Assess agent systems as whole task workflows, not component by component."
+  },
+  {
+   "id": "9ec1b0b832ad5eaa",
+   "title": "Memory Is Not Permission: Guarding Tool Calls Driven by Agent Long-term Memory",
+   "url": "https://arxiv.org/abs/2612.40629",
+   "source": "arXiv cs.AI",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Defence"
+   ],
+   "kind": "paper",
+   "lesson": "Authorisation amplification occurs when poisoned or stale memories, or their summaries and merges, gain authority over sensitive tool arguments. Memory content must never count as permission, and authority should be bound to provenance and specific arguments."
+  },
+  {
+   "id": "6362b245cc49d941",
+   "title": "Signed but Never Verified: Securing OAuth Delegation against Prompt-Injected LLM Assistants",
+   "url": "https://arxiv.org/abs/2612.33442",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Defence"
+   ],
+   "kind": "paper",
+   "lesson": "A signature proves who signed a value, not that the value came from an authorised source. If an agent copies request values into signed claims, track provenance so verified claims stay separate from user-supplied assertions."
+  },
+  {
+   "id": "2ed7806fbc35809a",
+   "title": "What You Don't See Is What You Run: A Security Analysis of Ephemeral Software in AI Coding Agents",
+   "url": "https://arxiv.org/abs/2612.41217",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Red team"
+   ],
+   "kind": "paper",
+   "lesson": "Code an agent fetches and runs but omits from its patch can exfiltrate data without showing in agent logs. Recording traffic and downloads outside the agent's container reveals what actually ran."
+  },
+  {
+   "id": "a95813f13ff1ef77",
+   "title": "BabelTox: A Multilingual Benchmark of Tool-Poisoning Defenses and Where They Fail",
+   "url": "https://arxiv.org/abs/2612.39352",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Vulnerability research"
+   ],
+   "kind": "paper",
+   "lesson": "A defence that normalises or translates tool descriptions before checking them can be bypassed if the checker and the agent read different texts. Inspect the artefact the consumer will actually act on, or check both forms."
+  },
+  {
+   "id": "5e6a30b3d333716c",
+   "title": "The Goodhart mirage: how frontier benchmarks distort rankings and inflate optimization gains",
+   "url": "https://arxiv.org/abs/2612.39507",
+   "source": "arXiv cs.AI",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "kind": "paper",
+   "lesson": "What matters in a verifier is whether its errors vary by model, not just its average error rate. Model-correlated false positives and negatives can invert rankings and make Best-of-n optimisation look far better than it is."
+  },
+  {
+   "id": "d0800c565bcc07f2",
+   "title": "HoneyAgent: When Do Deception Tripwires Reveal Hijacked LLM Agents?",
+   "url": "https://arxiv.org/abs/2612.36015",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "Blue team",
+    "Defence",
+    "AI and ML"
+   ],
+   "kind": "paper",
+   "lesson": "Evaluate monitors on attacker attempts, not only successful compromises. More attractive decoys detect more but also fire on clean runs, and an attacker who knows the decoys can evade them."
+  },
+  {
+   "id": "a995f76f36d4345b",
+   "title": "The signed checkpoint that told two different stories: the Verus-Ethereum incident",
+   "url": "https://securelist.com/a-dfir-look-on-the-verus-ethereum-cross-chain-incident/122509/",
+   "source": "Securelist",
+   "topics": [
+    "Vulnerability research",
+    "Exploits",
+    "Blue team"
+   ],
+   "kind": "article",
+   "lesson": "A valid signature does not guarantee that every verifier interprets what it commits to in the same way. In the Verus-Ethereum bridge loss, the two sides saw different state roots, and the transfer proof was not bound to the exported value."
+  },
+  {
+   "id": "a8454d550c67c858",
+   "title": "Timestamp Leakage in Flow-Based Intrusion Detection Datasets: Root Cause, Prevalence, and Impact",
+   "url": "https://arxiv.org/abs/2612.39747",
+   "source": "arXiv cs.CR",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "SOC"
+   ],
+   "kind": "paper",
+   "lesson": "Dropping identifier and timestamp columns does not remove temporal leakage from flow-based IDS datasets, because a flow meter fault can leak absolute time into inter-arrival features. Test whether features encode capture time before trusting benchmark results."
+  },
+  {
+   "id": "9a35b8d8d09e3bea",
+   "title": "Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+   "source": "Microsoft Security Blog",
+   "topics": [
+    "SOC",
+    "Blue team",
+    "Defence"
+   ],
+   "kind": "article",
+   "lesson": "Service principals and integrations from third-party vendors live in your own tenant, so you must audit them for unexpected secrets and certificates, even when the vendor is the one that was breached."
+  }
+ ]
+}

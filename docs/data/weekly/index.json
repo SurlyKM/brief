@@ -1,6 +1,11 @@
 {
  "issues": [
   {
+   "week": "2026-12-21",
+   "range": "21 to 27 December 2026",
+   "headline": "Agent authority, not agent intelligence, was the week's security problem"
+  },
+  {
    "week": "2026-12-14",
    "range": "14 to 20 December 2026",
    "headline": "Agents act on forged authority, and the guards around them keep failing"
