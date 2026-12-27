@@ -1,0 +1,156 @@
+{
+ "published": "2026-12-27T23:40:53+00:00",
+ "items": [
+  {
+   "id": "b0447f3448e2af1b",
+   "title": "MurdokuBench: Interactive Multimodal Reasoning with Verifiable Solutions",
+   "url": "https://arxiv.org/abs/2612.41301",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-24T17:33:01+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 7,
+   "summary": "MurdokuBench tests agents on logic puzzles presented either as text or as floor plan screenshots, with verifiable unique solutions. Models solved nearly all text puzzles but only 47.3 to 71.0 per cent of screenshot puzzles. Adding an accurate description of the board helped a lot, whereas the effect of the model's own transcription was small, and its sign flipped between models, with intervals that included zero.",
+   "takeaway": "Self-generated intermediate representations can help or hurt depending on whether they preserve the correct solution, so audit the transcription rather than crediting or blaming the reasoning step on average."
+  },
+  {
+   "id": "19799ce6a9447067",
+   "title": "Audit Starvation: When Budget-Constrained Oversight of LLM Agents Neglects Violation Types, and What Fixes It",
+   "url": "https://arxiv.org/abs/2612.41276",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-24T17:13:00+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML",
+    "Blue team"
+   ],
+   "relevance": 7,
+   "summary": "The paper studies how a small human audit budget for LLM agents is spread across violation types, finding that score-ranked auditing can systematically miss whole categories. Aggregate recall hides this starvation, and repairing one monitor's blind spot can shift it to another type. A robust linear programme over monitor-score strata recovers the starved type in the tested environments, although its advantage over simple mixtures is significant only under severe starvation.",
+   "takeaway": "Aggregate oversight metrics can hide systematically unaudited categories, so evaluate monitoring worst-case by type as well as overall."
+  },
+  {
+   "id": "1f974a0cbdd54464",
+   "title": "When Should Robot-Use Agents Forget?",
+   "url": "https://arxiv.org/abs/2612.41181",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-24T16:02:48+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 7,
+   "summary": "The paper studies when a robot-use agent should keep or clear its dialogue history after a grasp slips, using counterfactual branching from identical states. Clearing stale dialogue greatly helps slip recovery but hurts intact grasps, so the aggregate success change of 1.15 points hides large opposing effects. The proposed Anchor Preemption method uses frozen vision to halt motion and clear stale context mid-move, raising closed-loop success on slip episodes from 12.1% to 64.3%.",
+   "takeaway": "Aggregate metrics can conceal opposing effects across subpopulations, so evaluate agent context management by splitting on the conditions where context is actually stale. Stale conversational context can override fresh sensor evidence in agents, and grounding decisions in current observations can fix it."
+  },
+  {
+   "id": "e2c0ff4a88e26192",
+   "title": "Decomposing the Residue of Deletion Requests in Agent Memory",
+   "url": "https://arxiv.org/abs/2612.41075",
+   "source": "arXiv cs.CL",
+   "kind": "paper",
+   "published": "2026-12-24T14:47:52+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 7,
+   "summary": "The authors present Remnant, a controlled audit of deletion in LLM agent memory where each deleted fact's independent support is set by design. A complete dependency cascade removes every copy of the deleted value, but when a retained entry names a well-known landmark, the deleted city is still recovered in 98.5% of requests. Recomputed summaries sometimes reintroduce the deleted value, and a per-item LLM audit does not reduce this recovery.",
+   "takeaway": "Deleting every copy of a record does not erase what a system can infer from the remaining data. Deletion needs to be evaluated against recoverability through independent support, not only against stored items."
+  },
+  {
+   "id": "aa22f98f5edbd646",
+   "title": "ForeGuard: Task-Grounded Predictive Multimodal Safety for Embodied Agents",
+   "url": "https://arxiv.org/abs/2612.41074",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-24T14:47:46+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 7,
+   "summary": "ForeGuard is a framework for predictive multimodal safety in embodied agents, covering prompt injection, task conflict, collision and incorrect stopping. It uses a world model to predict the observations that a proposed action would produce, and a copy of the agent's policy to choose the following actions, so warnings arrive before the hazard. Across four agents on the UAV-ON benchmark, it detects some hazards in advance and reduces collisions and incorrect stops under attack without hurting task success.",
+   "takeaway": "Safety checks that only look at the current step miss hazards that unfold over the next few actions. Simulating the consequences of a proposed action with a world model lets an agent flag risk before it acts."
+  },
+  {
+   "id": "f5245725e29222aa",
+   "title": "Higher-Order Confidence Intervals for Large Language Model Evaluation",
+   "url": "https://arxiv.org/abs/2612.40927",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-24T12:49:23+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 7,
+   "summary": "The authors propose Higher-Order Confidence Intervals, which estimate how much LLM benchmark score differences vary across runs by re-evaluating only a small random subset of problems. They use within-problem variance and skewness to correct the normal approximation, and show that a modest number of extra evaluations gives near-nominal simultaneous coverage. Experiments on synthetic data and three applications show narrower intervals than baselines at the same budget.",
+   "takeaway": "Benchmark comparisons between models need uncertainty estimates that account for run-to-run stochasticity, and resampling a small subset of items can capture that cheaply."
+  },
+  {
+   "id": "f1c1e5e2336fcc34",
+   "title": "OphENV: Do VLM Agents Selectively Rely on Real, Imperfect Ophthalmic Diagnostic Tools?",
+   "url": "https://arxiv.org/abs/2612.40861",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-24T12:03:10+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 7,
+   "summary": "The authors build OphENV, an ophthalmic agent environment linking 258 expert-reviewed hospital cases to real but imperfect diagnostic tools. Across nine vision-language models, tool access gave no reliable accuracy gain because correct tool outputs helped and wrong ones hurt, roughly cancelling out. Agents reached the decisive tool in 56 to 79 percent of cases but recovered from silent tool failures in only 2 to 23 percent.",
+   "takeaway": "End-to-end accuracy can hide whether an agent actually weighs tool output selectively, so evaluate recovery from plausible but wrong tool results separately."
+  },
+  {
+   "id": "104b421cae9c536e",
+   "title": "Are Images Necessary for Visual Safety Alignment?",
+   "url": "https://arxiv.org/abs/2612.40825",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-24T11:36:27+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 7,
+   "summary": "The authors argue that text-only safety training can transfer to images better than assumed, because text specifies safety conditions more precisely than retrieved or generated images. They also find that query format matters more than modality in VLM representations. Their method, TVSA, uses text alone with a balanced KL objective and LoRA, cutting attack success rates to under 1.4 per cent across three model families while limiting over-refusal.",
+   "takeaway": "Safety rules are easier to update and verify in text than in images, and representation format can matter more than modality. Consider whether safety training data needs to match the format of the queries an attacker will send."
+  },
+  {
+   "id": "e803307dbd6a7458",
+   "title": "Thinking with Metacognition: Rebalanced Exploration-Exploitation in LLMs",
+   "url": "https://arxiv.org/abs/2612.40806",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-24T11:23:54+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 7,
+   "summary": "The authors compare ten LLMs with humans on three bandit exploration-exploitation tasks and find that LLMs are far more sensitive to value differences and explore less, with native thinking modes often making this worse. Analysis of reasoning traces reveals a value-to-action shortcut where comparisons translate directly into choices without metacognitive checks. Lightweight prompts that scaffold confidence assessment shift models toward uncertainty-directed exploration and gain reward over longer horizons.",
+   "takeaway": "Greedy agent behaviour can stem from skipping metacognitive monitoring, so prompting models to assess their own confidence before acting can change their decision strategy."
+  },
+  {
+   "id": "0b7d174be13cefe0",
+   "title": "Probe, Predict, Plan: Hardware-Aware Test-Time Scaling on Personal Devices",
+   "url": "https://arxiv.org/abs/2612.40754",
+   "source": "arXiv cs.CL",
+   "kind": "paper",
+   "published": "2026-12-24T10:54:38+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 7,
+   "summary": "The authors measure reasoning model inference on Apple Silicon laptops and find that parallel samples cost much less than a naive linear multiple because weight reads are not fully shared as in batched serving. For Qwen3, majority voting is the weakest use of wall-clock time compared with a larger model or longer reasoning. They fit a hardware-probe cost model that predicts decoding speed on unseen Macs more accurately than a bandwidth roofline and meets time limits in a pre-registered test.",
+   "takeaway": "Compute allocation advice for test-time scaling depends on the serving setting, so on local devices the bottleneck and the best strategy can differ from datacentre assumptions."
+  }
+ ]
+}
