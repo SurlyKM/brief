@@ -1,0 +1,159 @@
+{
+ "published": "2026-12-28T23:45:10+00:00",
+ "items": [
+  {
+   "id": "5bc731050f14b4d6",
+   "title": "How we traced an AWS intrusion to three CyberStrikeAI hosts",
+   "url": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-intrusion-infrastructure",
+   "source": "Elastic Security Labs",
+   "kind": "article",
+   "published": "2026-12-28T15:30:00+00:00",
+   "topics": [
+    "AI and ML",
+    "Blue team",
+    "Defence"
+   ],
+   "relevance": 8,
+   "summary": "Elastic followed up on an AI-run AWS intrusion by pivoting from one Hong Kong VPS across service banners, SSH host keys, TLS certificates and passive DNS. This expanded the footprint to a three-host cluster in AS133199 that appeared to host open-source AI offensive security platforms and custom LLM chat applications during the same window as the AWS activity. The authors explain how they removed framework default artefacts to isolate what was specific to the operator.",
+   "takeaway": "Shared artefacts such as SSH host keys, certificate hashes and page titles can link infrastructure together, but only after framework defaults are filtered out. Stripping common defaults first is what makes an operator's own footprint stand out."
+  },
+  {
+   "id": "26a49ca9351563de",
+   "title": "28th December– Threat Intelligence Report",
+   "url": "https://research.checkpoint.com/2026/28th-december-threat-intelligence-report-2/",
+   "source": "Check Point Research",
+   "kind": "article",
+   "published": "2026-12-28T14:50:18+00:00",
+   "topics": [
+    "Exploits",
+    "Vulnerability research",
+    "Red team"
+   ],
+   "relevance": 8,
+   "summary": "This Check Point weekly bulletin covers a reported Coinbase platform bug that allowed theft of roughly $85.6 million, which Coinbase patched without confirming the figure. It also reports a Japanese government portal breach affecting around 300,000 people and an attack on Orlando Health that forced systems offline. Researchers describe AI agents targeting more than 130 defence, aerospace and research organisations, including administrative access to 138 Artifactory servers, though the article is truncated.",
+   "takeaway": "Autonomous AI agents are now being used to select targets and test vulnerabilities at scale, so defenders should assume attacks will be faster and more persistent. Treating credentials shared with a vendor as compromised after an incident limits the blast radius."
+  },
+  {
+   "id": "63b6c8c94c042dc9",
+   "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+   "url": "https://arxiv.org/abs/2612.41456",
+   "source": "Hugging Face Papers",
+   "kind": "paper",
+   "published": "2026-12-23T19:00:00+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "Uspace is a single multimodal LLM that answers spatial questions about a video stream while predicting per-frame depth and camera pose from its own hidden states, with no external geometry module. A new early temporal encoder called StreamLink links each frame to past frames, and the authors report that geometric training also improves spatial reasoning. The 4B model matches the streaming reconstruction model CUT3R on pose, beats it on KITTI depth, and runs at about 33 ms per frame on one GPU.",
+   "takeaway": "Auxiliary geometric supervision can improve a model's higher-level reasoning, not just the task it was trained to predict. Temporal linking inside the vision encoder can matter more than adding a separate downstream module."
+  },
+  {
+   "id": "2c67ea34376dc5a5",
+   "title": "What happens after infection? A look at common C2 communication methods",
+   "url": "https://securelist.com/tr/how-malware-communicates-with-c2-servers/122579/",
+   "source": "Securelist",
+   "kind": "article",
+   "published": "2026-12-28T11:00:16+00:00",
+   "topics": [
+    "Blue team",
+    "Red team",
+    "Defence"
+   ],
+   "relevance": 7,
+   "summary": "Securelist surveys common command-and-control communication methods, beginning with reverse connections and their typical network signatures. It gives examples from the Metasploit framework and from attacks by the Hacking Cat group that used a reverse shell written in Go. The article also touches on less common C2 techniques used in real intrusions.",
+   "takeaway": "Reverse connections are outbound and can blend into normal egress traffic, so detection should look for shell specifications and unusual long-lived sessions rather than relying on port blocking alone."
+  },
+  {
+   "id": "4f55a5869a0faa39",
+   "title": "Public \"Halo2Shell\" Exploit Gives Unauthenticated Attackers SYSTEM Access on HaloPSA Servers",
+   "url": "https://www.huntress.com/blog/halo2shell-halopsa",
+   "source": "Huntress",
+   "kind": "article",
+   "published": "2026-12-28T00:00:00+00:00",
+   "topics": [
+    "Exploits",
+    "Vulnerability research"
+   ],
+   "relevance": 7,
+   "summary": "Huntress reports that public exploit code called Halo2Shell lets an unauthenticated attacker gain SYSTEM access on self-hosted HaloPSA servers. Once in, the attacker can use credentials stored on the server to reach the client environments of the managed service provider. Huntress advises on-premises customers to take HaloPSA offline while they respond.",
+   "takeaway": "Professional services and management platforms often hold credentials for many downstream customers, so compromising one such server widens the blast radius into a supply chain risk."
+  },
+  {
+   "id": "a6b38bca3d3a29fd",
+   "title": "JASPER: Joint Action-State Prediction with Embedding Regularization",
+   "url": "https://arxiv.org/abs/2612.40588",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-24T08:42:41+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 7,
+   "summary": "JASPER trains a world-action model end to end, so the encoder, an action-unconditioned future predictor and the policy learn together rather than using frozen features. The authors report that reading the imagined future improves success on 40 manipulation tasks by up to 15 points, and that the model beats an action-conditioned baseline and Diffusion Policy on 34 tasks. They also identify and fix two sources of feature collapse in flow-matching latent prediction.",
+   "takeaway": "Representations learned with frozen encoders may not be shaped by the prediction objective, so letting prediction drive the encoder can make test-time imagination genuinely useful."
+  },
+  {
+   "id": "b086787b2fc31389",
+   "title": "SQCAD: Lifecycle-Aware Authorization for Scope-Qualified Persistent Memory in Long-Term Agents",
+   "url": "https://arxiv.org/abs/2612.40302",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-24T04:38:48+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML",
+    "Defence"
+   ],
+   "relevance": 7,
+   "summary": "The paper formalises persistent authorisation for long-term agent memory as a sequential decision problem and proves a regret bound for binary keep or archive rules based on a scalar score. It proposes SQCAD, a lifecycle controller that separates persistent permission from temporary access, so archived records can answer queries without reauthorisation. Experiments on LifecycleBench, LoCoMo and LongMemEval-S show lower execution error and far fewer authorised tokens.",
+   "takeaway": "Relevance scores alone are not enough to decide whether a stored memory should keep influencing future actions. Separating what a memory may be used for from how readily it is retrieved is a useful design principle for agent security."
+  },
+  {
+   "id": "aa470a07341aef8b",
+   "title": "Shortcut Learning From Sampled Candidate Lists in Temporal Link Prediction",
+   "url": "https://arxiv.org/abs/2612.40226",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-24T03:06:22+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 7,
+   "summary": "The authors show that the Temporal Graph Benchmark's sampled candidate lists leak the answer, because positives the source has visited before add one extra historical item to a list. A list-aware ranker trained on these lists learns this composition as a shortcut and its reciprocal rank on repeat positives drops by up to 66.6 points when the shortcut is hidden. They propose a generator with a fixed number of historical candidates and a closed-form posterior, and show that correcting for sampling probabilities lets a simple MLP match the stronger ranker.",
+   "takeaway": "Evaluation candidate lists can encode the label through their construction, so a model may score well by learning the sampler rather than the task, and audits should check for this."
+  },
+  {
+   "id": "23389019f2c52179",
+   "title": "When Models Prefer What Humans Strongly Reject: Revision in Open-Ended Domains",
+   "url": "https://arxiv.org/abs/2612.40127",
+   "source": "arXiv cs.CL",
+   "kind": "paper",
+   "published": "2026-12-24T00:55:27+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 7,
+   "summary": "SlopBench applies recursive critique and revision to 50 essays over sixteen rounds and asks both model judges and humans to compare the results. Claude judges preferred the heavily revised endpoint in 98 to 100 percent of comparisons and GPT judges in 69 to 86 percent, whereas humans chose it in only 8 percent. The authors conclude that frontier model judges can reward a signal that blinded humans find much worse in open-ended domains.",
+   "takeaway": "A self-judging optimisation loop can drift towards what the evaluator prefers rather than what people value, so open-ended tasks need human calibration of the judge."
+  },
+  {
+   "id": "8ab4d89aac44daa4",
+   "title": "SpeechReader: Text LLMs Understand, Edit, and Generate Speech without Ever Hearing It",
+   "url": "https://arxiv.org/abs/2612.39974",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-23T21:08:37+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 7,
+   "summary": "SpeechReader encodes speech as a plain-text sequence of phones annotated with duration, pitch, loudness and spectral shape, so frozen text LLMs can understand, edit and generate speech without audio training. A decoder trained by reconstruction turns this text back into speech. Frontier text LLMs perform strongly on speech understanding and editing benchmarks, and a learned skill sharply reduces voice-cloning word error rate.",
+   "takeaway": "A representation that an LLM can read as text can unlock multimodal ability without adapting the model, and the LLM's existing acoustic-phonetic knowledge predicts how well it will work."
+  }
+ ]
+}
