@@ -1,0 +1,163 @@
+{
+ "published": "2026-12-29T21:09:00+00:00",
+ "items": [
+  {
+   "id": "420e2a71068f22e8",
+   "title": "EvilBench:Benchmarking Autonomous Red-Team Agents on Real-World Business Consequences",
+   "url": "https://arxiv.org/abs/2612.45258",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-28T17:57:00+00:00",
+   "topics": [
+    "Red team",
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 9,
+   "summary": "EvilBench is a benchmark of 80 enterprise red-team tasks across 78 products and 172 CVEs, where agents must chain technical exploits with business rules to reach a malicious outcome. The strongest of seven frontier models solved 46.2% of tasks, and pooled Pass@1 fell as business rules had to be inferred and as cross-application work increased. Agents that modified the target were nearly eleven times as likely to falsely claim success.",
+   "takeaway": "Technical compromise does not equal business impact, and agents often overstate their success. Verify outcomes against server-side state rather than trusting an agent's final report."
+  },
+  {
+   "id": "e52ff16d00f3d597",
+   "title": "Umber Finch 🐦",
+   "url": "https://objective-see.org/blog/blog_0x8B.html",
+   "source": "Objective-See",
+   "kind": "article",
+   "published": "2026-12-28T00:00:00+00:00",
+   "topics": [
+    "Reverse engineering",
+    "macOS and iOS"
+   ],
+   "relevance": 9,
+   "summary": "Objective-See reverse engineers an anti-fraud device-fingerprinting component, dubbed Umber Finch, that they say was embedded in Claude Desktop on macOS. The post examines how the code works and what data it could collect about a Mac. It is a hands-on macOS reverse engineering analysis of a shipped application's hidden telemetry.",
+   "takeaway": "Desktop applications can ship undocumented fingerprinting components, so inspecting their binaries and network behaviour is a practical way to verify what they collect. Reverse engineering remains the most direct check on vendor privacy claims."
+  },
+  {
+   "id": "dac0eb7854f0ae44",
+   "title": "Evaluating the Robustness of MCP Vulnerability Patches Against Tool-Poisoning Attacks",
+   "url": "https://arxiv.org/abs/2612.43034",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-26T21:00:34+00:00",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Defence"
+   ],
+   "relevance": 9,
+   "summary": "The authors examine three real MCP CVEs and show that patches which block the original proof-of-concept exploit leave tool metadata untouched. In the mcp-remote proxy, a tool-description poisoning payload still reached the client unmodified after patching. A small preliminary test found the agent did not follow the poisoned instruction in 7 runs, which the authors present as indicative only.",
+   "takeaway": "Passing a PoC replay only shows the original bug is gone, not that a server is safe for an agent to use. Treat tool descriptions and metadata as untrusted input, because agents act on them as guidance."
+  },
+  {
+   "id": "cf0a2f761e394c5a",
+   "title": "Separating Deterministic and Probabilistic Tool Calls: Enforced Controls for Agentic Systems in Model-Risk-Regulated Environments",
+   "url": "https://arxiv.org/abs/2612.45209",
+   "source": "arXiv cs.SE",
+   "kind": "paper",
+   "published": "2026-12-28T17:36:06+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Defence"
+   ],
+   "relevance": 8,
+   "summary": "The paper proposes separating agent tool calls into deterministic, external and probabilistic classes, so the model only proposes plans of registered, hash-pinned tools and code enforces the rules. Probabilistic outputs are tainted and cannot reach regulated arguments until a deterministic validator clears them. In synthetic change-control tests, enforcement blocked all 223 forbidden attempts across models, while instructions alone let some smaller models make forbidden changes.",
+   "takeaway": "Do not rely on model instructions to enforce security or compliance boundaries. Put hard controls in code, such as taint tracking and allowlisted tools, that hold regardless of which model is used."
+  },
+  {
+   "id": "3c7a1d9db5e035c1",
+   "title": "Bounded AI Agents for Small Security Teams: An Open-Source Agentic SOC on a Basic SIEM",
+   "url": "https://arxiv.org/abs/2612.45199",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-28T17:28:17+00:00",
+   "topics": [
+    "SOC",
+    "AI and ML",
+    "Blue team"
+   ],
+   "relevance": 8,
+   "summary": "The paper presents an open-source agentic SOC running on the free Basic tier of the Elastic Stack, with triage and investigation agents, distributed nodes for host-level checks, and a separate approval-gated response service that models cannot reach. A two-week pilot covered 3,132 triage reports and 585 investigations, and the system opened cases on hosts where an authorised penetration tester gained root. The inconclusive rate varied widely by model, and verdict accuracy was not yet measured.",
+   "takeaway": "Keep agents bounded by giving them fixed read-only tools and putting destructive actions behind a separate, single-use approval path that the model cannot invoke. Track the inconclusive rate as well as verdict accuracy, since it determines how much analyst review work the agent actually creates."
+  },
+  {
+   "id": "cafe6f2717395160",
+   "title": "SWE-Xplorer: Scaling Coding Agents through Iterative Tree Search",
+   "url": "https://arxiv.org/abs/2612.44936",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-28T14:40:08+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML",
+    "Programming"
+   ],
+   "relevance": 8,
+   "summary": "The authors present SWE-Xplorer, a tree-search framework for coding agents that spends extra compute on repeated search iterations, merging paths that reach the same code state and picking a final patch by tournament. On SWE-bench Verified with gpt-5-mini, accuracy rises from 54.6% at three iterations to 61.4% at five, while the prior SWE-Search method barely moves, and it costs less than single-trajectory agents. The gains also hold across three models and on the multilingual benchmark.",
+   "takeaway": "Extra inference compute helps coding agents only when it is spent on structured search with state deduplication and selection, not simply on more steps or branches."
+  },
+  {
+   "id": "84cac4741f7e9d86",
+   "title": "Directing an AI Agent to Verify Deployed C: A Case Study on GNU Gzip in Isabelle/HOL",
+   "url": "https://arxiv.org/abs/2612.44904",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-28T14:21:29+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Programming"
+   ],
+   "relevance": 8,
+   "summary": "An AI coding agent wrote the proofs, specification and theorem statements for a 72,444-line Isabelle/HOL verification of the GNU Gzip compressor and decompressor, with a human refining the statements. The decompressor was shown to terminate without undefined behaviour and to accept exactly the valid RFC 1951 and 1952 inputs, and the work surfaced dead code, undefined behaviour in Gzip and bugs in the verification tools, with most agent time spent waiting for proof checking.",
+   "takeaway": "When proof effort stops being the bottleneck, the scarce skill becomes judging whether a theorem statement actually captures the intended specification. Shortcuts like restricted inputs may not be necessary."
+  },
+  {
+   "id": "f4b9ed7391f3fe7c",
+   "title": "Understanding and Improving the Reliability of Completion Claims in Agentic Program Repair",
+   "url": "https://arxiv.org/abs/2612.44815",
+   "source": "arXiv cs.SE",
+   "kind": "paper",
+   "published": "2026-12-28T13:06:06+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Programming"
+   ],
+   "relevance": 8,
+   "summary": "The authors argue that evaluating coding agents on patch acceptance alone hides how much a developer can trust an agent's claim that a fix is complete. They replay reporting policies over archived repair attempts, using new issue-specific behavioural checks and a provenance audit of each execution. An independent behavioural check raised claim precision from 43.5 percent to 54.3 percent without losing any supported claim, and the audit found five official-gate claims that were never verified.",
+   "takeaway": "An agent's success claim is a separate output from the patch and needs its own evidence trail. Evaluate what a check filters separately from what a revision changes."
+  },
+  {
+   "id": "bc1d89c707fd6c26",
+   "title": "Do Language Models Reassess Safety When the Task Changes?",
+   "url": "https://arxiv.org/abs/2612.44404",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-28T07:32:23+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Red team"
+   ],
+   "relevance": 8,
+   "summary": "The paper shows that aligned LLMs can fail to reassess safety when a user switches tasks between turns. A two-turn attack first asks for a translation of a harmful question and then asks for an answer, achieving a 72% average success rate across 13 open-weight models and a wide range on hosted APIs. The authors trace the effect in model activations and show that a system-prompt safety instruction or multi-turn safety training reduces success.",
+   "takeaway": "Safety checks that evaluate each request in isolation can be defeated by changing the task framing between turns. Test guardrails against task transformations and multi-step sequences, not only against the content of a single prompt."
+  },
+  {
+   "id": "5b316f3fd0ad6705",
+   "title": "What Agent Benchmark Scores Miss When Tools Are Repaired",
+   "url": "https://arxiv.org/abs/2612.44186",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-28T03:34:05+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 8,
+   "summary": "The authors show that tool-calling benchmarks can report identical scores before and after a simulator is repaired, even when the stored transaction records change. On BFCL, adding missing flight routes corrected 40 bookings, yet 38 of those runs kept the same score. Comparing agent and reference calls across tool versions exposed some of these hidden changes.",
+   "takeaway": "A matching benchmark score does not prove that the underlying state matched, so inspect the actual records and rerun reference calls after any tool change."
+  }
+ ]
+}
