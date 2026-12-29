@@ -1,0 +1,160 @@
+{
+ "published": "2026-12-29T02:53:22+00:00",
+ "items": [
+  {
+   "id": "ce9f318df1f39d03",
+   "title": "The Ear of Dionysius: A Timing Side Channel Between AI Agents That Share a Mixture-of-Experts Model",
+   "url": "https://arxiv.org/abs/2612.41835",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-25T06:35:46+00:00",
+   "topics": [
+    "Vulnerability research",
+    "AI and ML",
+    "Exploits"
+   ],
+   "relevance": 9,
+   "summary": "The authors show that when agents with different permissions share one llama.cpp server handling parallel requests, timing side channels leak information between them through shared mixture-of-experts computation. In local tests, an observer identified the topic of another agent's reply in 88 to 90% of trials against a 12.5% chance baseline, and the language in up to 81% of trials. A larger expert-weight cache enabled a finer leak that recovered a single typed word in 83% of runs, and serving one request at a time stopped the topic leak.",
+   "takeaway": "Performance optimisations that share computation across tenants can create cross-tenant timing channels, so isolation boundaries must include latency and cache behaviour, not just data access."
+  },
+  {
+   "id": "7311c7068b88ddfb",
+   "title": "Authorized Yet Leaky: Inferring Private Activity from Task Handoffs",
+   "url": "https://arxiv.org/abs/2612.41757",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-25T04:35:29+00:00",
+   "topics": [
+    "Vulnerability research",
+    "Defence",
+    "Blue team"
+   ],
+   "relevance": 9,
+   "summary": "The authors show that a contractor who only sees authorised public bulletins can infer that a vendor has replied about an unpublished case. The leak comes from a service that selects the newest records from a shared queue and then removes private ones, so a shorter list reveals a hidden reply. Replaying twenty years of CERT/CC dates, the method exposed replies on 44% of days with no false detections, often before public signals appeared.",
+   "takeaway": "Filtering after truncating a shared list is a side channel, so apply private-record filtering before applying any size limit, or the result size can leak what was removed."
+  },
+  {
+   "id": "253d5dd7d2a8f926",
+   "title": "Just Look at the Weights: Auditing LoRA Adapters Without Running the Model",
+   "url": "https://arxiv.org/abs/2612.41691",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-25T03:07:49+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Defence"
+   ],
+   "relevance": 9,
+   "summary": "The authors audit LoRA adapters by projecting their weight updates onto the vocabulary, standardising word scores against benign adapters, and passing the top words to an LLM auditor, without running the model. The auditor identified the hidden behaviour of all 45 held-out adapters when given word lists for about 20 adapters at once, and recovered 37 of 45 when given one adapter at a time, with 4 false flags. Alternative auditors and a non-LLM baseline performed worse, and the word lists captured the subject of a behaviour more reliably than its direction.",
+   "takeaway": "Inspecting weights can reveal hidden fine-tuned behaviour without the model's cooperation, which matters because models can detect evaluation and change their conduct. Auditor results may also reflect prior knowledge or benchmark contamination, so controls are essential."
+  },
+  {
+   "id": "6e02da9eb264c491",
+   "title": "Read Forward, Diagnose Backward: Decoupling Decisions in Multi-Agent Failure Attribution",
+   "url": "https://arxiv.org/abs/2612.41921",
+   "source": "arXiv cs.MA",
+   "kind": "paper",
+   "published": "2026-12-25T08:13:37+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The authors propose AFALens, a training-free method that uses one LLM judge to first identify the responsible agent in a multi-agent execution trace, then find the decisive step and error mode. Reading the trace forward to judge how predictable each action was, and then diagnosing backward in light of the full outcome, improves localisation on Who&When Pro and AEGIS. Shared-prefix execution also cuts processed input tokens by roughly 85 percent.",
+   "takeaway": "When debugging multi-agent failures, identifying the culpable agent before the faulty step can work better than the reverse order, because the step-first approach often mislabels the agent."
+  },
+  {
+   "id": "a59104e35a5d1eb6",
+   "title": "Narrow Neurons Mediate Broad Misalignments",
+   "url": "https://arxiv.org/abs/2612.41736",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-25T04:03:25+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The authors find that a sparse set of fewer than 0.05% of feed-forward neurons causally mediates emergent misalignment after narrow fine-tuning across nine models from five families. Shifting about 100 of these neurons toward their fine-tuned state induces broad misalignment without weight updates, while reversing the shift or zeroing their outputs suppresses it. Activity in these neurons also precedes misalignment during training and flags harmful outputs from their first tokens.",
+   "takeaway": "Emergent misalignment may route through a compact, domain-general set of neurons, so monitoring and anchoring those units offers a practical lever for detecting and limiting it."
+  },
+  {
+   "id": "7090510357c1ec87",
+   "title": "Did My Injection Work? The Execution-Feedback Gap in Black-Box Indirect Prompt Injection",
+   "url": "https://arxiv.org/abs/2612.41719",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-25T03:36:36+00:00",
+   "topics": [
+    "AI and ML",
+    "Exploits",
+    "Red team"
+   ],
+   "relevance": 8,
+   "summary": "The paper identifies an execution-feedback gap in black-box indirect prompt injection, where an agent may carry out an injected action while reporting only the legitimate task, or claim completion without achieving the attacker's goal. The proposed ECHO method gathers evidence from final responses, external observations and elicited reports to judge outcomes. On AgentDojo with GPT-5 nano, it raised verified autonomous successes from 48 to 59 percent and cut round-level false negatives from 34.25 to 6.35 percent.",
+   "takeaway": "An attacker who relies on the agent's own report of success will be misled, so independent observation of side effects is needed to judge whether an injection has actually worked."
+  },
+  {
+   "id": "5f1cd447426d1136",
+   "title": "Real-Time Computer Use Agents with Asymmetric Self-Play",
+   "url": "https://arxiv.org/abs/2612.41976",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-25T09:11:00+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 7,
+   "summary": "SpeedCUA pairs a 4B executor model that performs GUI and coding actions with a 27B supervisor that plans, reviews and takes over hard steps. The two models are trained with Collaborative Self-Play RL, which alternates freezing one model while updating the other, and share a reward that favours task success and fewer steps. The authors report state-of-the-art results among similarly sized computer-use agents on OSWorld-Verified and OSWorld 2.0, with faster completion.",
+   "takeaway": "Splitting an agent into a fast small executor and a slower supervisor, trained with a shared reward for both success and step count, is a practical route to lower latency without giving up task completion."
+  },
+  {
+   "id": "9144a7350c465fd3",
+   "title": "Don't Wait for the Brain: Latency-Aware Plan Prefetching and Re-grounding for Hierarchical VLA Agents",
+   "url": "https://arxiv.org/abs/2612.41960",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-25T08:52:16+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 7,
+   "summary": "The authors present a scheduler for hierarchical robot agents that pairs a slow vision-language planner with a fast action policy, requesting plans ahead of need and choosing how far ahead to plan from the planner's lookahead accuracy and the latency. Cached subgoals are re-grounded on the current image when adopted, and no retraining is needed. The adaptive scheduler matches a per-condition tuned selector and keeps its advantage when latency or deadlines shift after selection, with gains for a 17.6 s reasoning planner, though absolute success with fully learned components stays low.",
+   "takeaway": "In agent pipelines with slow planners, cached plans go stale, so the system should decide at run time how far ahead to plan and re-check cached steps against current observations before acting on them."
+  },
+  {
+   "id": "87b304d4ea695aa7",
+   "title": "When Debiasing Changes the Answer: Context, Bias, and Culture in Japanese LLMs",
+   "url": "https://arxiv.org/abs/2612.41951",
+   "source": "arXiv cs.CL",
+   "kind": "paper",
+   "published": "2026-12-25T08:43:03+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 7,
+   "summary": "The authors evaluate several Japanese-capable LLMs under six inference-time reasoning and debiasing procedures on JBBQ and SOBACO. Debiasing often improves accuracy on ambiguous contexts but can overturn correct answers when disambiguating evidence is present, and on culturally grounded items it can reduce accuracy and increase Unknown responses. The paper argues that near-zero bias can hide conservative responding or offsetting errors, so rankings and metrics need context-specific breakdowns.",
+   "takeaway": "A low aggregate bias score does not prove a model is reliable, so evaluate whether mitigation rejects unsupported inferences while still keeping answers the evidence supports."
+  },
+  {
+   "id": "e31467d89ab9fd71",
+   "title": "Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents",
+   "url": "https://arxiv.org/abs/2612.41935",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-25T08:30:04+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Programming"
+   ],
+   "relevance": 7,
+   "summary": "Engram is a shared memory and verification layer for tool-using agents that stores verified lessons, cause-indexed plans and findings, and records the cost of every reuse decision. In a deployment for SQL Server engineering agents, it correctly answered historical investigations, blocked misleading draft actions, and found cause-compatible plan templates for 58.1% of eligible bugs. Across live runs, most individual runs were not net-positive, and net savings were only about 2.2% of counterfactual cost, with 11.5% in a controlled two-agent case.",
+   "takeaway": "Shared agent memory only pays off when reuse is specific, verifiable and valuable enough to cover retrieval and review costs, so teams should measure net cost per reuse rather than assume savings."
+  }
+ ]
+}

@@ -1,5 +1,185 @@
 [
  {
+  "id": "c16dd16b9519fc68",
+  "title": "Will It Flip? Single-Run Detection of Answer Flips in Greedy LLM Inference",
+  "url": "https://arxiv.org/abs/2612.41823",
+  "source": "arXiv cs.CL",
+  "kind": "paper",
+  "published": "2026-12-25T06:16:37+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "The paper shows that greedy LLM decoding can return different answers across repeated runs because batching changes floating-point reduction order, which flips near-tied tokens. It introduces single-run flip detection and finds that a simple probe on the final hidden state predicts flip probability best across four models and six benchmarks. Re-running only the top-scored questions with batch-invariant kernels halves mean flip probability at 17% added latency.",
+  "takeaway": "Nondeterminism in LLM outputs is concentrated in a small set of near-tied decisions, so a cheap signal from one run can target expensive consistency measures where they matter most.",
+  "carried_at": "2026-12-29T02:53:22+00:00"
+ },
+ {
+  "id": "e691137e317b4dbe",
+  "title": "SOLAR-MA: Automated ReAct with Planning-Time Determinism and Bounded Repair",
+  "url": "https://arxiv.org/abs/2612.41797",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-25T05:45:21+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "SOLAR-MA is a plan-centric agent framework that executes deterministic plan graphs and lets the LLM emit bounded chunks of nodes between semantic boundaries, with an Engineer agent for branch-scoped repair. On a 336-run benchmark with composite faults it solved 84/84 tasks versus 72/84 for ReAct, while cutting tokens by 74% against a legacy state machine. On GAIA Level-1, the automated ReAct variant beat ReAct by 11.6 points on a paired subset, though the McNemar test was not significant (p=0.0625).",
+  "takeaway": "Reducing how often the model must decide the next action, while keeping execution deterministic and guarded by budgets, can improve reliability and cost together, but small paired samples need caution before claiming gains.",
+  "carried_at": "2026-12-29T02:53:22+00:00"
+ },
+ {
+  "id": "88a17fcb436de9ff",
+  "title": "Chronicle: A Unified Data, Post-Training, and Evaluation Framework for Real-Time Dual-Brain Voice Agents",
+  "url": "https://arxiv.org/abs/2612.41890",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-25T07:40:15+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "The paper presents Chronicle and WavAgentBench, a framework for voice agents that pairs a real-time full-duplex front-brain with an asynchronous back-brain. It includes a live-execution data pipeline, a benchmark of 1,007 sandbox instances, and a post-training method combining SFT, online RL, process rewards and counterfactual replay. Post-trained models outperform their bases and reach frontier closed-source realtime voice model performance on the benchmark, and the authors open-source the framework, data and weights.",
+  "takeaway": "For multi-step agents, sparse end-of-task rewards make credit assignment hard, so process-level rewards and counterfactual replay of alternative branches can give more useful training signal.",
+  "carried_at": "2026-12-29T02:53:22+00:00"
+ },
+ {
+  "id": "509cf7353f4e00c1",
+  "title": "Solo or Spawn: Do Coding Agents Delegate When It Pays Off?",
+  "url": "https://arxiv.org/abs/2612.41716",
+  "source": "arXiv cs.CL",
+  "kind": "paper",
+  "published": "2026-12-25T03:34:39+00:00",
+  "topics": [
+   "AI research",
+   "Programming",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "The Solo or Spawn benchmark tests whether coding agents choose to delegate work to subagents when it would save time or cost on fifteen CI repair tasks. Five of eight tested systems complete every repair, yet for each one an alternative strategy exists that halves time or cost without hurting success. Explicitly asking a model to use subagents produces delegation, but only one of three tasks shows a real reduction in waiting time.",
+  "takeaway": "Agent delegation is not automatically beneficial, so measure whether subagent use actually saves time or cost rather than assuming parallelism helps.",
+  "carried_at": "2026-12-29T02:53:22+00:00"
+ },
+ {
+  "id": "caafdaab2280156a",
+  "title": "AfterSWE: What Coding Agents Leave Behind",
+  "url": "https://arxiv.org/abs/2612.41689",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-25T03:04:31+00:00",
+  "topics": [
+   "AI research",
+   "Programming",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "AfterSWE measures how much coding agents alter a command-line interface beyond what was asked when given open-ended requests. Across 4,640 runs, two or more unrequested interface changes occur in 26 percent of runs, but only 0.5 percent for narrow requests. Among passing patches on the most prone tasks, the share with at least four extra changes ranges from about 10 percent to 50 percent depending on the model.",
+  "takeaway": "Passing tests does not mean a patch is safe, so check for unrequested interface and behaviour changes when reviewing agent-generated code.",
+  "carried_at": "2026-12-29T02:53:22+00:00"
+ },
+ {
+  "id": "06c778a7350936a0",
+  "title": "Right Format, Wrong Value: Diagnosing Argument Failures in LLM Tool Use",
+  "url": "https://arxiv.org/abs/2612.41743",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-25T04:14:35+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "The study separates schema violations from wrong argument values in LLM tool calls across 25 models. Schema enforcement removes nearly all structural failures, yet 83 percent of remaining schema-valid failures involve incorrect values. On Llama-3.1-8B-Instruct, activation steering improves aggregate accuracy only through type repairs, not value failures.",
+  "takeaway": "Aggregate tool-call accuracy hides the dominant failure mode, so evaluate tool use at the argument level to tell structural fixes apart from genuine semantic correctness.",
+  "carried_at": "2026-12-29T02:53:22+00:00"
+ },
+ {
+  "id": "f03573af554500e0",
+  "title": "What the Explanation Gives Away: Measuring Disclosure in Alert-Attached Attributions for IoT Intrusion Detection",
+  "url": "https://arxiv.org/abs/2612.41728",
+  "source": "arXiv cs.CR",
+  "kind": "paper",
+  "published": "2026-12-25T03:57:26+00:00",
+  "topics": [
+   "AI and ML",
+   "SOC",
+   "Blue team"
+  ],
+  "relevance": 7,
+  "summary": "The study shows that explanations attached to IoT intrusion alerts can reveal which device generated the traffic, even when the payload is shrunk to 16 bytes. Balanced accuracy for device identification ranged from 0.771 to 0.834 for the compact release, compared with 0.856 to 0.927 for the full payload. The authors conclude that payload minimisation is not a disclosure control and that a release assessment must name the protected information and the recipient's access.",
+  "takeaway": "Explainability output is itself a data leak, so treat alert explanations crossing a trust boundary as sensitive and assess what they disclose, not merely how large they are.",
+  "carried_at": "2026-12-29T02:53:22+00:00"
+ },
+ {
+  "id": "5384392223570cce",
+  "title": "Who Verifies the Agent? Agent Work Recorded as Human Inflates the Measured Effects of Coding-Agent Adoption",
+  "url": "https://arxiv.org/abs/2612.41889",
+  "source": "arXiv cs.SE",
+  "kind": "paper",
+  "published": "2026-12-25T07:39:35+00:00",
+  "topics": [
+   "AI research",
+   "Programming",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "The authors show that pull requests opened by coding agents such as Claude Code, Codex and Cursor appear under human accounts and inflate measured effects of agent adoption on GitHub. Removing recorded agent work cuts the apparent rise in single-person merges by about 57 percent in a registered confirmation sample. They propose FOUR-EYES measures and an open-source tool to check attribution.",
+  "takeaway": "Agent-authored changes recorded under human identities can silently contaminate mining studies, and the error begins at adoption so trend tests will not catch it. Validate that your identifier matching actually finds the records you intended to exclude.",
+  "carried_at": "2026-12-29T02:53:22+00:00"
+ },
+ {
+  "id": "88397bee77864cc1",
+  "title": "Atomic Bilateral Flow Contracts and Offline-Attenuatable Capabilities for Cross-Domain Agent Workflows",
+  "url": "https://arxiv.org/abs/2612.41825",
+  "source": "arXiv cs.CR",
+  "kind": "paper",
+  "published": "2026-12-25T06:18:56+00:00",
+  "topics": [
+   "AI and ML",
+   "Defence"
+  ],
+  "relevance": 7,
+  "summary": "The paper addresses security for stateless LLM agent protocols that move data across organisations, covering prompt-injected relays, repudiation disputes and atomic fairness under active deviation. It proposes offline-attenuatable Schnorr capability chains, a compressed verifiable encryption proof and a FROST-based threshold witness quorum that issues a receipt without seeing the payload. The design is checked with 22 TLA+ models and a multi-suite C++ and Node.js implementation.",
+  "takeaway": "Fair exchange between mutually distrusting parties needs a witness that can attest to an outcome without seeing the data, which avoids the disclosure gap left by bearer tokens and plain logs.",
+  "carried_at": "2026-12-29T02:53:22+00:00"
+ },
+ {
+  "id": "45595ca2de1f3782",
+  "title": "The Speed--Accuracy--Diversity Trilemma in Diffusion Language Models",
+  "url": "https://arxiv.org/abs/2612.41707",
+  "source": "arXiv cs.LG",
+  "kind": "paper",
+  "published": "2026-12-25T03:22:06+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "The authors show that RL and self-distillation improve single-shot accuracy in discrete diffusion language models but reduce solution diversity, with a proof of a speed-accuracy-diversity trade-off under factorised parallel decoding. They introduce a coverage metric, cDV@m, showing diversity drops of up to 57.5% after post-training. Their training-free schedules, SE-PT and H-Gated, recover most of the parallel-sequential gap, with H-Gated reaching near-sequential accuracy at 1.61x speedup on DiffuCoder-7B.",
+  "takeaway": "Parallel decoding collides on competing answers unless tokens are made conditionally independent before unmasking, so speed and diversity are coupled through coordination rather than just model quality.",
+  "carried_at": "2026-12-29T02:53:22+00:00"
+ },
+ {
+  "id": "e275c55f0961e7a4",
+  "title": "Position Without Positional Embeddings: A Directional Mechanism in NoPE Transformers",
+  "url": "https://arxiv.org/abs/2612.41896",
+  "source": "arXiv cs.LG",
+  "kind": "paper",
+  "published": "2026-12-25T07:47:03+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "The paper explains how transformers without positional embeddings still recover absolute position, pointing to a two-layer mechanism rather than causal attention variance alone. The first layer writes a beginning-of-sequence direction into every position, and the second layer's attention share on that token falls as k/(k+i) with position. The authors confirm this in trained models using both position-prediction and language-modelling losses, through measurement and intervention.",
+  "takeaway": "LayerNorm and shared sink tokens can together create a clean, readable position signal, so interpretability work should check normalisation and attention sinks before assuming position is encoded by attention patterns alone.",
+  "carried_at": "2026-12-29T02:53:22+00:00"
+ },
+ {
   "id": "c604752b1247c4c2",
   "title": "Obs2Act: Co-Evolving Reusable Tools and Task Experience from Structured Execution Feedback",
   "url": "https://arxiv.org/abs/2612.40783",
