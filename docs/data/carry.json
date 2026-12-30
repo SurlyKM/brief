@@ -1,5 +1,393 @@
 [
  {
+  "id": "b357362d85a9724f",
+  "title": "Agentic Weight Programming: Gradient-Free Fine-Tuning that Learns New Tasks While Preserving Safety",
+  "url": "https://arxiv.org/abs/2612.44735",
+  "source": "arXiv cs.LG",
+  "kind": "paper",
+  "published": "2026-12-28T12:15:03+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "The paper proves that a gradient step on a task loss disturbs the activations used for safety, while an edit with a control penalty needs only independent task and control spans. It introduces Agentic Weight Programming, where an LLM agent writes code to edit weights without target gradients and tests candidates on a locked gate. Across 11 model-task pairs the method raises accuracy on all 11 while keeping hidden harm within a 2.0 point bound, which LoRA does not.",
+  "takeaway": "Gradient-based fine-tuning on benign data can erode safety through overlapping representations, so constraining the edit with a control penalty is a principled way to protect behaviour.",
+  "carried_at": "2026-12-30T01:17:12+00:00"
+ },
+ {
+  "id": "e799dd4014a46e86",
+  "title": "Forget as if Never Learned: LLM Unlearning by Agentic Weight Programming",
+  "url": "https://arxiv.org/abs/2612.44693",
+  "source": "arXiv cs.LG",
+  "kind": "paper",
+  "published": "2026-12-28T11:38:20+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "The authors frame LLM unlearning as a causal problem, where each forgotten fact should be reversed to the loss the model would have had without learning it. They prove that forgotten and retained data alone cannot reveal these targets, but the base model and new facts can. An LLM agent, Astra, edits weights in code using the stated targets and correlates with retrained models at 0.86 to 0.88, outperforming trained methods, which stay at or below 0.68.",
+  "takeaway": "Average unlearning scores can hide fact-level failures, so evaluate forgetting against a retrained reference for each individual fact rather than in aggregate.",
+  "carried_at": "2026-12-30T01:17:12+00:00"
+ },
+ {
+  "id": "ce8465cf835e5461",
+  "title": "Validator Acceptance Alone Does Not Establish Behavioral Fidelity: Auditing Synthetic Benchmarks for LLM Agents",
+  "url": "https://arxiv.org/abs/2612.44534",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-28T09:18:17+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "The study tests whether synthetic benchmark items accepted by an LLM-based validator reproduce the unsafe-action rate of a reference benchmark better than rejected items. In a preregistered design, the validator's acceptance made little difference to distance from the reference, and prompt rules raised acceptance much more than they changed behaviour. The results also shifted substantially depending on which reference benchmark was used, and all checks were LLM-based without human validation.",
+  "takeaway": "A validator's acceptance rate is not evidence that a synthetic agent benchmark reproduces real agent behaviour, so fidelity should be reported against a specified reference. Changing the reference can reverse conclusions, so evaluation results need sensitivity checks.",
+  "carried_at": "2026-12-30T01:17:12+00:00"
+ },
+ {
+  "id": "8905528a4de774be",
+  "title": "SwitchPoint: Learning When an Autonomous Post-Training Agent Should Change Strategy",
+  "url": "https://arxiv.org/abs/2612.44306",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-28T06:05:22+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "The paper frames mid-run strategy switching in autonomous post-training agents as a supervised decision problem, using counterfactual branches from the same checkpoint. Among 1,338 trajectories, agents rarely changed algorithm or data source, even when a single switch recovered double-digit accuracy. Gradient-boosted decision models trained on state features recover most of the oracle switching value on a small GSM8K setup, while a zero-shot large model performs worse and degrades when given other states' outcomes.",
+  "takeaway": "Agents tend to persist with failing strategies, and a counterfactual branching protocol with repeat-seed controls can turn that choice into something learnable. Always comparing a candidate change against the noise floor of repeated runs stops small random gains being mistaken for improvements.",
+  "carried_at": "2026-12-30T01:17:12+00:00"
+ },
+ {
+  "id": "0dcc0d3d604a05d8",
+  "title": "When Agents Can Rewrite Model Weights",
+  "url": "https://arxiv.org/abs/2612.44245",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-28T04:45:56+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "The authors test whether coding agents can improve models by directly editing weights without gradients. They find that many reported reasoning gains came from fixing a repetition bug, while agents succeed more at output format control, repairing training faults and restructuring architectures. The paper reports that editing around a thousand weights in an 800M model nearly eliminated post-answer restarts, though the model names cited are unusual and the claims rest on the authors' own experiments.",
+  "takeaway": "Before crediting a model improvement to a method, check whether a simple artefact such as a generation bug explains much of the gain. Direct weight inspection by agents may offer a new way to diagnose and repair training failures.",
+  "carried_at": "2026-12-30T01:17:12+00:00"
+ },
+ {
+  "id": "7afc215f28d75417",
+  "title": "An Executable Benchmark for Faithful Evidence Revision in LLM-Based Scientific Synthesis",
+  "url": "https://arxiv.org/abs/2612.44205",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-28T04:05:56+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "The authors introduce EvidenceRevisionBench, an executable benchmark that tests whether LLMs update scientific syntheses correctly when evidence changes. Across four model families and 48 cases, models often kept the right conclusion label while their underlying evidence state was wrong, for example Claude Sonnet 4.6 scored 81.3% on decision accuracy but only 47.9% on joint endpoint accuracy. The paper argues that final-answer evaluation hides incorrect intermediate states.",
+  "takeaway": "A correct final answer can mask a wrong reasoning state, so evaluate the relationship between successive states rather than only the endpoint decision.",
+  "carried_at": "2026-12-30T01:17:12+00:00"
+ },
+ {
+  "id": "a0de52c28350f44c",
+  "title": "Can Personalized Agents Really Forget? A Multi-Scenario Benchmark for Selective Forgetting",
+  "url": "https://arxiv.org/abs/2612.44150",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-28T02:56:46+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "MEMFORGET is a benchmark for selective forgetting in long-term memory agents, covering temporal updates, revoked preferences, privacy erasure and targeted forgetting. Across six memory agents and five full-context LLMs, no system met all forgetting constraints, and revoked preferences still influenced decisions. Agents achieved only 2% to 15% target forgetting, and adjusting retrieval budgets shifted recall against leakage without solving the problem.",
+  "takeaway": "Deleting a memory from storage does not remove its influence on generated behaviour, so forgetting must be verified at both the retrieval and generation layers.",
+  "carried_at": "2026-12-30T01:17:12+00:00"
+ },
+ {
+  "id": "2659b494809541d6",
+  "title": "Science Intelligence Index: Measuring How AI Agents Discover, Test, and Improve Scientific Programs",
+  "url": "https://arxiv.org/abs/2612.44011",
+  "source": "arXiv cs.CL",
+  "kind": "paper",
+  "published": "2026-12-27T23:05:53+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "The Science Intelligence Index measures how ten agents discover patterns through experiments and turn them into programs that generalise to sealed data across 124 tasks. The largest adoption gap between top and bottom agents appeared when tasks gave no hint of the idea, and implementation fidelity also differed sharply. Some apparent leads disappeared after removing tasks with data-generation artefacts.",
+  "takeaway": "Benchmark leaderboards can be driven by dataset artefacts, so check whether results survive after removing tasks with exploitable patterns in how the data was made.",
+  "carried_at": "2026-12-30T01:17:12+00:00"
+ },
+ {
+  "id": "ccd0f90f01f058b4",
+  "title": "Agentic Program Discovery with Local LLMs for Intermittent Spare-Part Demand Forecasting",
+  "url": "https://arxiv.org/abs/2612.43594",
+  "source": "arXiv cs.LG",
+  "kind": "paper",
+  "published": "2026-12-27T14:00:30+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML",
+   "Programming"
+  ],
+  "relevance": 7,
+  "summary": "The authors had a local-hardware LLM agent write short, readable forecasting programs for intermittent spare-part demand, and these were competitive with Croston-type, state-space, Gaussian process and neural baselines at much lower cost. They also showed that a common item-by-item error averaging makes an unfitted in-sample median beat every fitted forecaster, and proposed two alternative aggregations.",
+  "takeaway": "Benchmark aggregation choices can silently decide the winner, so check whether a trivial parameter-free baseline is beating fitted models for reasons of metric design rather than model quality.",
+  "carried_at": "2026-12-30T01:17:12+00:00"
+ },
+ {
+  "id": "fa7539c01849abd6",
+  "title": "RICA: Retrospectively Informed Credit Attribution for Agentic Reinforcement Learning",
+  "url": "https://arxiv.org/abs/2612.42666",
+  "source": "arXiv cs.LG",
+  "kind": "paper",
+  "published": "2026-12-26T09:14:44+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 8,
+  "summary": "RICA proposes a way to assign credit to individual turns and tokens in multi-turn agentic reinforcement learning by learning from past successful and failed trajectories which teacher-student signals to trust. Its weights rescale policy advantages while preserving sign, needing no intermediate labels or extra rollouts. On ALFWorld, WebShop and SearchQA with Qwen3 models it beats GRPO and self-distillation baselines, reaching 79.7% ALFWorld success.",
+  "takeaway": "Sparse outcome rewards can be turned into denser, more useful credit signals by retrospectively checking which decisions actually moved the outcome, rather than trusting a teacher's preference alone.",
+  "carried_at": "2026-12-30T01:17:12+00:00"
+ },
+ {
+  "id": "81aa37d6da0bcf91",
+  "title": "Where Cross-Modal Reasoning Distillation Hurts, and How to Undo It",
+  "url": "https://arxiv.org/abs/2612.44510",
+  "source": "arXiv cs.LG",
+  "kind": "paper",
+  "published": "2026-12-28T08:53:36+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "The authors find that distilling text-only chain-of-thought into vision-language models shows no measurable gain once two widely used evaluation tools are repaired. The cost to perception and hallucination has three separate causes: unstated answers, length-driven hallucination, and a teacher that cannot see the image. Interpolating the distilled weights back toward the original recovers much of the lost accuracy while keeping most of the reasoning behaviour.",
+  "takeaway": "Benchmark totals can hide both the true size of a gain and where the cost falls, so audit the evaluation tools before trusting a reported improvement.",
+  "carried_at": "2026-12-30T01:17:12+00:00"
+ },
+ {
+  "id": "72b890ac2b95d7f7",
+  "title": "Retrieval Layers: Fast End-to-End Retrieval with Sparse Attention",
+  "url": "https://arxiv.org/abs/2612.44477",
+  "source": "arXiv cs.CL",
+  "kind": "paper",
+  "published": "2026-12-28T08:31:00+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "Retrieval Layers are learnable sparse cross-attention layers that look up external text in latent space instead of prefilling retrieved passages into the context. Inserted into Qwen3-4B and fine-tuned, the resulting model beats vanilla and post-trained RAG on multi-hop QA while cutting time to first token by more than a factor of three. The authors also report needle-in-a-haystack retrieval extended to 32M tokens.",
+  "takeaway": "Retrieval can be made part of the model's end-to-end training rather than a post-hoc lookup, trading prompt length for learned attention over a memory.",
+  "carried_at": "2026-12-30T01:17:12+00:00"
+ },
+ {
+  "id": "8246d55dd5e92a57",
+  "title": "SPECTRA: Structured Pointer Evidence Compilation over Trajectories for Long-Horizon Agentic Memory",
+  "url": "https://arxiv.org/abs/2612.44151",
+  "source": "arXiv cs.CL",
+  "kind": "paper",
+  "published": "2026-12-28T02:59:08+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research"
+  ],
+  "relevance": 7,
+  "summary": "SPECTRA replaces lossy prose summaries of agent trajectories with structured pointer evidence that compiles verbatim spans from an offline state-diff store. A budget-conditioned navigator, trained with multi-teacher consensus and step preference optimisation, selects what to retrieve under a completeness check. The authors report consistent gains over retrieval, abstractive, graph and summary memories, with matched-stack query latency cut by more than five times.",
+  "takeaway": "Compressing agent memory into prose loses state structure and causal transitions, so keeping verbatim evidence pointers with completeness checks can be both more faithful and faster.",
+  "carried_at": "2026-12-30T01:17:12+00:00"
+ },
+ {
+  "id": "73993c2bbc45675e",
+  "title": "Reproducible Is Not Faithful: Shift-Left CPU Checks Before GPU Replay",
+  "url": "https://arxiv.org/abs/2612.42587",
+  "source": "arXiv cs.LG",
+  "kind": "paper",
+  "published": "2026-12-26T07:03:58+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research"
+  ],
+  "relevance": 7,
+  "summary": "The authors examined twenty ML paper repositories and found that code which runs and reproduces numbers often does not implement the paper's method faithfully. Seven had major discrepancies, such as a fine-tuning script that leaks test subjects into training, and many runs labelled as reproduced executed these flawed paths. They propose a CPU-based pre-replay gate of witness tests that runs in about three seconds once written.",
+  "takeaway": "Reproducibility is not the same as faithfulness, so check that the code path actually executed implements the described method and evaluation split. Cheap CPU tests can catch serious flaws before expensive GPU reruns.",
+  "carried_at": "2026-12-30T01:17:12+00:00"
+ },
+ {
+  "id": "1f46dd6467ef035d",
+  "title": "The Cost of Autonomy for AI Agents with Hidden Errors",
+  "url": "https://arxiv.org/abs/2612.45280",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-28T18:06:01+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research"
+  ],
+  "relevance": 7,
+  "summary": "The paper studies how an AI agent making autonomous decisions, such as approving payments, can keep the cumulative harm of hidden errors under a budget with high probability. If error rates are steady, a single initial test may suffice, but if errors shift unpredictably, the agent needs ongoing random audits and a larger budget even with a perfect record. A simple audit rule meets the proven lower bound, and in experiments it kept budget breaches under 5% on harder tasks where a fixed confidence threshold breached in over 90% of runs.",
+  "takeaway": "A clean track record does not prove safety when error rates can drift, so agents need continuous random auditing and sufficient harm budgets. A fixed confidence threshold can look reliable on easy tasks and fail badly once the task distribution changes.",
+  "carried_at": "2026-12-30T01:17:12+00:00"
+ },
+ {
+  "id": "654661d1ba54e498",
+  "title": "Privacy-Preserving Edge-Cloud Agent Collaboration through Commitment-Boundary Verification",
+  "url": "https://arxiv.org/abs/2612.44822",
+  "source": "arXiv cs.CR",
+  "kind": "paper",
+  "published": "2026-12-28T13:13:29+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research"
+  ],
+  "relevance": 7,
+  "summary": "The paper proposes Privacy-Preserving Control Offloading, where a local edge model keeps plaintext execution authority while a stateless cloud critic audits only committal drafts. Drafts are checked under per-call randomised aliases and relation-preserving abstractions, with a fail-closed barrier. The authors report reliability matching plaintext cloud planning with fewer remote calls, no direct literal disclosure and no cross-call linkability.",
+  "takeaway": "Put the cloud in the role of auditing high-risk commitments rather than planning on redacted data, since policy violations cluster at commitment boundaries. Per-call aliasing prevents an honest-but-curious provider from linking entities across calls.",
+  "carried_at": "2026-12-30T01:17:12+00:00"
+ },
+ {
+  "id": "1ac37b08d62dff68",
+  "title": "Don't Summarize, Tether: Breaking Epistemic Decoupling in Long-Horizon Search Agent",
+  "url": "https://arxiv.org/abs/2612.44278",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-28T05:34:07+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "The paper identifies epistemic decoupling in long-horizon search agents, where an agent answers correctly without its supporting evidence or finds the right documents but answers wrongly. It attributes this to lossy summaries dropping source qualifiers and to stale judgments carried across candidate switches. TETHER keeps pointers to verified spans for exact recovery after eviction and scopes verification state to the active candidate, outperforming seven baselines.",
+  "takeaway": "Summarising away evidence breaks the link between an answer and its sources, so keep persistent pointers to verified spans rather than paraphrases. Scope any verification state to the candidate it was made for, so stale judgments do not leak across switches.",
+  "carried_at": "2026-12-30T01:17:12+00:00"
+ },
+ {
+  "id": "cf5ae79b0bdbaa90",
+  "title": "Where the Policy Moves Matters: Capability Preservation via Cumulative Fisher Protection in Post-Training",
+  "url": "https://arxiv.org/abs/2612.44069",
+  "source": "arXiv cs.LG",
+  "kind": "paper",
+  "published": "2026-12-28T00:47:05+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research"
+  ],
+  "relevance": 7,
+  "summary": "Cumulative Fisher Protection (CFP) is a closed-form correction that shrinks the parameter displacement accumulated since initialisation, most strongly in directions sensitive to protected capabilities. In Llama and Qwen fine-tuning experiments it retains much of the target gain while cutting harmful compliance on SORRY-Bench, and it also raises IFEval accuracy without retraining. The authors show that correcting cumulative drift matters more than correcting only the latest step.",
+  "takeaway": "Constraining how far a model moves matters less than constraining the direction of movement, especially along sensitive directions. Correcting accumulated drift rather than only the latest update can prevent capability loss during post-training.",
+  "carried_at": "2026-12-30T01:17:12+00:00"
+ },
+ {
+  "id": "0bca774efe83fbd7",
+  "title": "How Does Communication Fail in Distributed Runtime Agent Coordination?",
+  "url": "https://arxiv.org/abs/2612.43804",
+  "source": "arXiv cs.MA",
+  "kind": "paper",
+  "published": "2026-12-27T17:09:49+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "The authors study how messages fail in multi-agent teams that coordinate without a central orchestrator, building a failure taxonomy and SharedNet, a modular framework. Across 845 annotated runs, delivery failures were the most common, failures grew with team size, and most were repaired later in the run, so they mainly affected cost rather than final performance. Failure dynamics also depended strongly on the team harness connecting the agents.",
+  "takeaway": "In decentralised agent systems, the transport and harness design matters as much as the agents, so build explicit delivery confirmation and repair paths for inter-agent messages.",
+  "carried_at": "2026-12-30T01:17:12+00:00"
+ },
+ {
+  "id": "775fe51abc7f7b75",
+  "title": "RightCall: Routing Agentic Vision by Track Record, Not Tool Descriptions",
+  "url": "https://arxiv.org/abs/2612.43463",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-27T11:32:05+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 8,
+  "summary": "The authors show that agentic vision systems with many specialist tools can underperform their backbone model, because tool descriptions do not reveal whether a tool will work on a particular image. RightCall routes calls using performance profiles fitted to past executed outcomes, plus experience retrieval keyed to the procedure a task needs. It retains most of the attainable quality as the toolset grows and beats OctoTools and its backbone on several benchmarks at about one-eighth of the tokens.",
+  "takeaway": "Choose tools by their observed track record on similar inputs rather than by how they describe themselves, since a description cannot predict reliability on a specific case.",
+  "carried_at": "2026-12-30T01:17:12+00:00"
+ },
+ {
+  "id": "07ac20f53d5fbe3b",
+  "title": "AgentOS Governance: Approval, Scope, and Kill-Switch Architecture for Autonomous AI Agents in Regulated Finance",
+  "url": "https://arxiv.org/abs/2612.43320",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-27T07:23:50+00:00",
+  "topics": [
+   "Defence",
+   "Blue team",
+   "AI and ML"
+  ],
+  "relevance": 8,
+  "summary": "The paper proposes an AgentOS governance architecture for autonomous agents in finance, combining a deterministic least-privilege scope, a human approval gate above impact thresholds and an out-of-band kill switch. In a simulation of 40,000 proposed actions, scope alone blocked 57.1% of harmful actions, and adding approval raised blocking to 91.1% while routing 22.6% to a human. An overly sensitive kill switch sharply cut legitimate completion, so tuning the thresholds was a central trade-off.",
+  "takeaway": "Every guardrail on an agent carries a measurable cost to legitimate work, so set kill-switch and approval thresholds empirically, because an over-sensitive control can become its own denial of service.",
+  "carried_at": "2026-12-30T01:17:12+00:00"
+ },
+ {
+  "id": "213a491563e9d7ce",
+  "title": "FakeWorldEval400: A Contract-Grounded Benchmark for Evaluating Multi-User Coordination in Language Agents",
+  "url": "https://arxiv.org/abs/2612.43175",
+  "source": "arXiv cs.CL",
+  "kind": "paper",
+  "published": "2026-12-27T03:36:06+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "FakeWorldEval400 is a benchmark of 400 hand-written tasks that tests whether language agents reach the right recipient, respect disclosure limits, and follow current authority across multi-user workflows. Its hybrid evaluation combines deterministic contract checks with semantic judgments and localises failures through traces. Four baselines achieved strict pass rates of only 38% to 55%, with most failures occurring on obligations other than the checked criterion.",
+  "takeaway": "Task success and response quality do not show that an agent respected permissions and disclosure boundaries, so evaluate agents against explicit, checkable contracts about who may see what.",
+  "carried_at": "2026-12-30T01:17:12+00:00"
+ },
+ {
+  "id": "ebb9342eb2a6d10d",
+  "title": "The Shape of Robustness: Understanding and Mitigating Corpus Poisoning Through Embedding Geometry",
+  "url": "https://arxiv.org/abs/2612.42831",
+  "source": "arXiv cs.CR",
+  "kind": "paper",
+  "published": "2026-12-26T14:18:59+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research",
+   "Vulnerability research"
+  ],
+  "relevance": 8,
+  "summary": "The authors study 40 retrievers and find that those resistant to corpus poisoning tend to have low intrinsic dimensionality, high uniformity and low hubness in their embedding spaces. They propose HEART, a contrastive fine-tuning defence that reshapes embeddings toward these properties without adding query-time cost. HEART substantially reduces the success of the attacks tested, including adaptive ones, in both isolated retrieval and end-to-end RAG pipelines.",
+  "takeaway": "Retrieval poisoning robustness is partly a property of the embedding geometry, so defences can be built into training rather than bolted on as post-hoc filters at query time.",
+  "carried_at": "2026-12-30T01:17:12+00:00"
+ },
+ {
+  "id": "7d4fd351974252ae",
+  "title": "A fast, formally verified, and trustworthy Wasm compiler",
+  "url": "https://arxiv.org/abs/2612.42643",
+  "source": "arXiv cs.PL",
+  "kind": "paper",
+  "published": "2026-12-26T08:39:07+00:00",
+  "topics": [
+   "Programming",
+   "AI and ML",
+   "Vulnerability research"
+  ],
+  "relevance": 8,
+  "summary": "The authors present Unute, a WebAssembly compiler written and formally verified in Rocq, with AI agents helping to develop the proof. An agent-only attempt produced a fully checked proof, but its specifications were subtly wrong, so the team wrote a smaller specification themselves and built on WasmCert-Coq and CompCert semantics. The resulting compiler matches production wasm2c speed on SPEC 2006 and is more than twice as fast as vWasm.",
+  "takeaway": "A machine-checked proof only proves what the specification says, so the specification is the real trust base and should be written and owned by humans. Agents can do the proof labour, but they cannot be trusted to define correctness.",
+  "carried_at": "2026-12-30T01:17:12+00:00"
+ },
+ {
   "id": "8b5b3bc86868a18b",
   "title": "Language as an Attack Surface: Defending Multilingual RAG Against Language-Allocation Poisoning",
   "url": "https://arxiv.org/abs/2612.44789",
@@ -97,23 +485,6 @@
   "relevance": 7,
   "summary": "SERAM is a runtime anomaly detector for LLM agents that keeps the LLM frozen and updates an editable behaviour graph and lightweight models from delayed feedback. Updates are validated before deployment and LLM analysis is budgeted to a fraction of steps. On the new StreamAD benchmark it improves average precision by 10.25% over its frozen counterpart and cuts mean detection latency by 33%, and it is the only LLM-based detector evaluated whose latency is below the agent's mean step time.",
   "takeaway": "Runtime monitoring of agents can improve over time by correcting rules from delayed labels, but updates should be staged and validated before deployment. Latency budgets matter as much as accuracy when a detector sits in the agent's execution path.",
-  "carried_at": "2026-12-29T21:09:00+00:00"
- },
- {
-  "id": "13692fcb98ee9cb9",
-  "title": "Do LLM Vulnerability Detection Agents Respond to Retrieved Evidence? A Counterfactual Audit with TrustLens",
-  "url": "https://arxiv.org/abs/2612.43901",
-  "source": "arXiv cs.CR",
-  "kind": "paper",
-  "published": "2026-12-27T19:30:38+00:00",
-  "topics": [
-   "AI and ML",
-   "AI research",
-   "Vulnerability research"
-  ],
-  "relevance": 8,
-  "summary": "TrustLens audits read-only LLM agents on vulnerable and patched code pairs to check whether their verdicts respond to the specific defect an official fix removed. Results vary by model and protocol: a short tool budget showed no detectable response, while extended protocols showed responses in some models, and several models shifted where they placed alarms rather than finding the defect. The authors argue that evaluators must report protocol budget, verdict-level scoring and slice versus full-repository setups, as each can change the conclusion.",
-  "takeaway": "When evaluating AI vulnerability detectors, a verdict-only score can hide whether the model actually found the real defect or just raised alarms elsewhere. Always check where the model's findings land relative to the known fix.",
   "carried_at": "2026-12-29T21:09:00+00:00"
  },
  {
@@ -425,23 +796,6 @@
   "relevance": 7,
   "summary": "The paper proposes a design where each agent authority is a non-transferable token on a shared ledger, and every protected target reads that ledger to decide access. A gateway wraps unmodified MCP servers and keeps their credentials away from the agent, allowing the principal to revoke or expire authority in one step. The prototype added 1.5 ms median latency locally and 46 ms on a public testnet, and no denied call reached an upstream server in any fault scenario or agent trial.",
   "takeaway": "Keep credentials outside the agent's reach and centralise revocation as a single authoritative state that every target checks. This avoids stale per-application permission copies that outlive the principal's intent.",
-  "carried_at": "2026-12-29T21:09:00+00:00"
- },
- {
-  "id": "c0a7817694ff205e",
-  "title": "Design of a Sound Static Analyzer with an AI Agent",
-  "url": "https://arxiv.org/abs/2612.44039",
-  "source": "arXiv cs.AI",
-  "kind": "paper",
-  "published": "2026-12-27T23:55:13+00:00",
-  "topics": [
-   "AI research",
-   "Programming",
-   "Vulnerability research"
-  ],
-  "relevance": 8,
-  "summary": "The authors guided Claude to build a sound static analyser for a small heap-manipulating language using abstract interpretation. The agent defined the semantics, implemented three abstract domains in OCaml and proved the soundness of the algorithms in Rocq, but not the OCaml implementation itself. The analyser infers invariants, reports possible runtime errors and proves specifications such as in-place list reversal, assuming termination.",
-  "takeaway": "Machine-checked proofs of an algorithm do not cover its implementation, so assurance has a gap that must be tracked explicitly. Treat proved design and unproved code as separate claims when assessing a verified tool.",
   "carried_at": "2026-12-29T21:09:00+00:00"
  },
  {

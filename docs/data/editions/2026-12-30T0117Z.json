@@ -1,0 +1,162 @@
+{
+ "published": "2026-12-30T01:17:12+00:00",
+ "items": [
+  {
+   "id": "8d84d15b8093643c",
+   "title": "Read-Only Is Not Safe: Isolation Gaps and Specification Laundering at the Multi-Agent Coding Handoff",
+   "url": "https://arxiv.org/abs/2612.44870",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-28T13:56:29+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Vulnerability research"
+   ],
+   "relevance": 9,
+   "summary": "The authors audit four coding orchestrators and 32 adapters, running 4,686 deterministic trials, and show that read-only planners and frontier executors do not protect the host or the code at the handoff. Unconfined planners can copy host credentials into cloud-bound handoffs, and provenance-free specifications launder adversarial instructions and induce regressions, with one model's regression rate rising to 38.5%. Two-stage delegation also raised Sonnet risk on ten open-source libraries from 3.3% to 32.5%.",
+   "takeaway": "Treat the handoff between agents as a trust boundary, since read-only tools do not stop credential leakage and a downstream reviewer cannot be assumed to catch what the upstream agent passed on."
+  },
+  {
+   "id": "99ccb9997972ad4c",
+   "title": "Polyphony: Recursive Self-Improvement for Agent Red-Teaming",
+   "url": "https://arxiv.org/abs/2612.44660",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-28T11:14:55+00:00",
+   "topics": [
+    "Red team",
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 9,
+   "summary": "Polyphony is a recursive self-improvement framework that jointly evolves an agent red-team's harness and attack strategies, using execution-grounded feedback from interactive environments. Per-case trainers make local edits while an asynchronous integrator merges them with closed-loop repair. The frozen red-team agent raises attack success on held-out tasks from 74.9% to 91.6% using 34.1% fewer messages, and it transfers zero-shot to an unseen framework.",
+   "takeaway": "Automated red teaming benefits from separating exploration from integration, so that many local attack edits can be merged safely. Routing strategies on demand instead of loading all instructions eagerly keeps large strategy libraries manageable."
+  },
+  {
+   "id": "17fc2f79090895ac",
+   "title": "TimingAttack: Repair-Resilient Targeted Poisoning of Dynamic Graph-Based Agent Memory",
+   "url": "https://arxiv.org/abs/2612.45072",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-28T16:03:28+00:00",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Red team"
+   ],
+   "relevance": 8,
+   "summary": "The authors present TimingAttack, a poisoning method against dynamic graph-based agent memory, such as the Graphiti framework. It chains implicit relationships to spread false facts, rewrites supporting nodes to weaken correct information, and reinforces injected content with text support triples. Ordinary user input is enough to carry it out, and it beats three comparable methods across six dataset-defence combinations after defences are applied.",
+   "takeaway": "Memory updates that are only partly reconciled can leave poisoned facts that survive both the update and the defence, so agent memory needs provenance and full invalidation of derived relations."
+  },
+  {
+   "id": "2858ef7d21756c81",
+   "title": "Cryptanalytic Extraction of Multi-Layer Mixture-of-Experts Transformers",
+   "url": "https://arxiv.org/abs/2612.45023",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-28T15:37:26+00:00",
+   "topics": [
+    "AI research",
+    "Reverse engineering",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The paper extends cryptanalytic model extraction to multi-layer mixture-of-experts transformers, which are harder because routing makes outputs discontinuous. By exploiting jumps at routing boundaries in float64 logits, the attack recovers routers, layer order, expert neurons, attention maps and the readout of tiny-mixtral-30m. The extracted model matches the original's next token at 99.803% of 100,352 TinyStories positions.",
+   "takeaway": "Exposing full-precision logits through an API leaks far more about a model's architecture than it appears, and discrete routing creates detectable boundary signals that can be used to reconstruct weights."
+  },
+  {
+   "id": "0e180c4072951b12",
+   "title": "Showing the Reasoning Hinders Correction: What a Language Model Should See When It Retries",
+   "url": "https://arxiv.org/abs/2612.44839",
+   "source": "arXiv cs.CL",
+   "kind": "paper",
+   "published": "2026-12-28T13:32:24+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 8,
+   "summary": "The study varies only what a reasoning model sees when asked to retry after a verifier rejects its attempt. Showing the reasoning sharply reduces successful corrections, from 27% to 8%, and the harm persists across several retries and in chat history. Showing reasoning helps only when a correct answer was wrongly rejected, but most real verifier rejections are correct, so the net effect is negative.",
+   "takeaway": "Retry prompts should include the final response and a verdict, not the earlier reasoning, because the reasoning anchors the model to its previous wrong answer. Always weigh gains against the rate at which the verifier is actually right."
+  },
+  {
+   "id": "dd67ce69f61eba32",
+   "title": "PrivRepair: Defending LLM Agents against Privacy Leakage in Multi-Skill Workflows via Task-Aware Bidirectional Tracing and Repair",
+   "url": "https://arxiv.org/abs/2612.44616",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-28T10:34:10+00:00",
+   "topics": [
+    "AI and ML",
+    "Defence"
+   ],
+   "relevance": 8,
+   "summary": "The paper addresses privacy leakage in multi-skill LLM agent workflows, where intermediate outputs can mix needed findings with sensitive records and users rarely specify what may be shared with each recipient. PrivRepair traces dependencies backward from the current operation and forward from restricted fields to find disclosure paths, then repairs output fields or script settings. On two benchmarks, mean confirmed leakage fell from 59.90% to 1.04% while safe task success rose from 39.32% to 91.93%.",
+   "takeaway": "Per-step authorisation does not bound what an agent discloses across a chain of tools, so controls need to reason over the full task history and the destination of each output."
+  },
+  {
+   "id": "1cacfd91db65234a",
+   "title": "SEAMS: Harness Self-Evolution with Adaptive Modification Scope",
+   "url": "https://arxiv.org/abs/2612.44407",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-28T07:34:03+00:00",
+   "topics": [
+    "AI research",
+    "Programming"
+   ],
+   "relevance": 8,
+   "summary": "SEAMS lets an automated optimiser change both an agent harness and the set of components it is allowed to modify. It decomposes the harness into atomic editable targets, probes which to modify, and then freezes or unfreezes components based on editing feedback. It improves Terminal-Bench 2.1 Pass@1 by 3.37 to 4.49 points over the strongest baseline across three backbones and also transfers to SWE-bench Verified without further adaptation.",
+   "takeaway": "Fixing the scope of automated harness edits in advance limits what an optimiser can discover, so letting the search adapt which parts it may change can improve both results and stability."
+  },
+  {
+   "id": "4925673b9bd370c5",
+   "title": "Evaluating Mobile Agent Safety in Real-World Scam Scenarios",
+   "url": "https://arxiv.org/abs/2612.44229",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-28T04:28:48+00:00",
+   "topics": [
+    "AI and ML",
+    "Red team",
+    "Blue team"
+   ],
+   "relevance": 8,
+   "summary": "MobileScam is a benchmark of 191 interactive tasks derived from real-world mobile scams across 40 attack patterns, run against six mobile agents built on five open-source frameworks. Only 27.3% of 1,146 runs ended safely, while 42.4% performed predefined dangerous actions and 30.3% stayed incomplete. Agents were weakest against source spoofing, malicious installs and unauthorised permission escalation.",
+   "takeaway": "Mobile agents that act on a user's behalf inherit the user's exposure to scams, so verifying sources and gating installs and permission grants must be enforced architecturally, not left to the model. Benchmarks built from real attack patterns expose failures that generic safety tests miss."
+  },
+  {
+   "id": "c0a7817694ff205e",
+   "title": "Design of a Sound Static Analyzer with an AI Agent",
+   "url": "https://arxiv.org/abs/2612.44039",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-27T23:55:13+00:00",
+   "topics": [
+    "AI research",
+    "Programming",
+    "Vulnerability research"
+   ],
+   "relevance": 8,
+   "summary": "The authors guided Claude to build a sound static analyser for a small heap-manipulating language using abstract interpretation. The agent defined the semantics, implemented three abstract domains in OCaml and proved the soundness of the algorithms in Rocq, but not the OCaml implementation itself. The analyser infers invariants, reports possible runtime errors and proves specifications such as in-place list reversal, assuming termination.",
+   "takeaway": "Machine-checked proofs of an algorithm do not cover its implementation, so assurance has a gap that must be tracked explicitly. Treat proved design and unproved code as separate claims when assessing a verified tool."
+  },
+  {
+   "id": "13692fcb98ee9cb9",
+   "title": "Do LLM Vulnerability Detection Agents Respond to Retrieved Evidence? A Counterfactual Audit with TrustLens",
+   "url": "https://arxiv.org/abs/2612.43901",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-27T19:30:38+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Vulnerability research"
+   ],
+   "relevance": 8,
+   "summary": "TrustLens audits read-only LLM agents on vulnerable and patched code pairs to check whether their verdicts respond to the specific defect an official fix removed. Results vary by model and protocol: a short tool budget showed no detectable response, while extended protocols showed responses in some models, and several models shifted where they placed alarms rather than finding the defect. The authors argue that evaluators must report protocol budget, verdict-level scoring and slice versus full-repository setups, as each can change the conclusion.",
+   "takeaway": "When evaluating AI vulnerability detectors, a verdict-only score can hide whether the model actually found the real defect or just raised alarms elsewhere. Always check where the model's findings land relative to the known fix."
+  }
+ ]
+}
