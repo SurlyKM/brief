@@ -1,5 +1,352 @@
 [
  {
+  "id": "79c0737b7ca96837",
+  "title": "MCP-TRIDENT: Finding MCP Server Vulnerabilities through Repository-Adaptive Query Synthesis",
+  "url": "https://arxiv.org/abs/2612.46434",
+  "source": "arXiv cs.CR",
+  "kind": "paper",
+  "published": "2026-12-29T11:37:21+00:00",
+  "topics": [
+   "Vulnerability research",
+   "AI and ML",
+   "Programming"
+  ],
+  "relevance": 8,
+  "summary": "MCP-TRIDENT is a repository-adaptive tool that finds vulnerabilities in MCP servers by identifying externally influenced inputs and generating CodeQL queries for each repository. It assesses candidate data flows against capability intent and security checks. On a new benchmark of 129 disclosed CVEs, it reports up to 91.47% recall and 79.46% F1, and an ablation shows that repository-specific query generation drives much of the gain.",
+  "takeaway": "Static analysis of agent tool servers works better when queries are adapted to each repository's own entry points and flows, rather than relying only on generic models.",
+  "carried_at": "2026-12-30T20:39:33+00:00"
+ },
+ {
+  "id": "3ed49cd4396f6c0d",
+  "title": "Democratizing AI Safety Training: A Framework for Federated Inference Guardrail Deployed on Language Models",
+  "url": "https://arxiv.org/abs/2612.47121",
+  "source": "arXiv cs.LG",
+  "kind": "paper",
+  "published": "2026-12-29T18:27:29+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research",
+   "Defence"
+  ],
+  "relevance": 7,
+  "summary": "Federated Inference Guardrail (FIG) lets separate LLM deployments share activation statistics from harmful and benign inference data to build a single shared safety probe in one round. The authors report that it matches a centrally trained probe and beats a single deployment's guardrail, while adding much less latency than dedicated guard models. Adding noise to the shared statistics comes close to DP-SGD at strong privacy, with far fewer training rounds.",
+  "takeaway": "Sharing aggregated activation statistics rather than raw prompts or gradients can make privacy-preserving guardrails feasible on small local models, with noise added once at the aggregate level.",
+  "carried_at": "2026-12-30T20:39:33+00:00"
+ },
+ {
+  "id": "6a3fab2c66f2e402",
+  "title": "How Many Agents Can an LLM Route Over? Accuracy, Latency, and Cost in a Production Multi-Agent Routing System",
+  "url": "https://arxiv.org/abs/2612.45484",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-28T19:44:45+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research",
+   "Programming"
+  ],
+  "relevance": 8,
+  "summary": "The authors show that a training-free three-stage pipeline of semantic search, cross-encoder reranking and LLM selection can route requests across over 1,200 enterprise sub-agents. It lifts the smaller Haiku 4.5 model to Opus-level routing accuracy at about a tenth of the cost, and it matches a fine-tuned retriever on a public benchmark of 9,700+ sub-agents. The paper also reports ablations on how many candidates an LLM can reliably choose between.",
+  "takeaway": "Narrowing a large tool catalogue with cheap retrieval and reranking before the LLM decides is often more practical than fine-tuning, and it lets smaller models perform near frontier level.",
+  "carried_at": "2026-12-30T20:39:33+00:00"
+ },
+ {
+  "id": "15946612cbd1117a",
+  "title": "Tell Only What You Know: An Empirical Study of How Coding-Agent Harnesses Report Interrupted Tool Calls",
+  "url": "https://arxiv.org/abs/2612.46686",
+  "source": "arXiv cs.SE",
+  "kind": "paper",
+  "published": "2026-12-29T14:28:28+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research",
+   "Programming"
+  ],
+  "relevance": 8,
+  "summary": "The authors test 15 coding-agent harnesses on interrupted tool calls and find 144 of 226 scenarios where the harness drops started calls or reports failures it cannot verify. Interrupted commands often keep running, so misleading reports push models to repeat side-effecting actions such as deployments or payments. A minimal fix that keeps call records and reports unknown outcomes cut repeated actions from 203 of 315 to 11 of 314.",
+  "takeaway": "When an action's outcome is unknown, agent tooling should say so and prompt a state check rather than report failure, since false certainty drives duplicate side effects.",
+  "carried_at": "2026-12-30T20:39:33+00:00"
+ },
+ {
+  "id": "456738d2c25c7b90",
+  "title": "When Requirements Leave Choices Open: How Coding Agents Ask, Assume, and Implement",
+  "url": "https://arxiv.org/abs/2612.46079",
+  "source": "arXiv cs.SE",
+  "kind": "paper",
+  "published": "2026-12-29T07:04:18+00:00",
+  "topics": [
+   "AI research",
+   "Programming",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "The DClar-Bench study traces 95 stakeholder decisions across coding agents in OpenHands, from clarification through to implementation. Agents often silently resolve unresolved choices by defaulting to repository precedent, which works when it matches intent but fails under conflict. Question-asking also drops when a plausible codebase precedent exists, even for high-impact decisions.",
+  "takeaway": "Correct final code does not prove an agent handled underspecification well, because silent precedent-following can produce the right result for the wrong reason.",
+  "carried_at": "2026-12-30T20:39:33+00:00"
+ },
+ {
+  "id": "28c9bf2ac7885f15",
+  "title": "PATH: Policy Learning for Audio-Grounded Tool Use in Hop-Aware Agentic Retrieval-Augmented Spoken Question Answering",
+  "url": "https://arxiv.org/abs/2612.46021",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-29T06:20:35+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "The authors define agentic retrieval-augmented spoken question answering, where an audio-language model must spot spoken clues, decide whether to search, write a query and reason over the results. They release a corpus of 11,332 audio-grounded tool-use trajectories and a live web benchmark, then train a policy that lifts F1 by about 38 to 40 points over direct answering and a standard agent harness on the same backbone. The paper frames web search as a learned retrieval policy rather than a simple callable tool.",
+  "takeaway": "Treating tool use as a learned decision policy, covering when to search and how to query, can beat simply giving an agent access to a search tool. The gain comes from training on trajectories that show when retrieval is actually needed.",
+  "carried_at": "2026-12-30T20:39:33+00:00"
+ },
+ {
+  "id": "3d424c5a3f361bb0",
+  "title": "CanaryIPI: Turning Model Susceptibility into a Defense against Visual Indirect Prompt Injection",
+  "url": "https://arxiv.org/abs/2612.46006",
+  "source": "arXiv cs.CR",
+  "kind": "paper",
+  "published": "2026-12-29T06:06:51+00:00",
+  "topics": [
+   "AI and ML",
+   "Defence"
+  ],
+  "relevance": 8,
+  "summary": "CanaryIPI defends vision-language models against instructions hidden in untrusted images by placing a lightweight, deliberately susceptible auxiliary model in front of the protected model. A linear probe on its activations flags hijacking, and a spatial head uses causal interventions to locate the image regions responsible. The authors report a better balance between defence effectiveness and task utility than existing methods, without needing to recognise the concealed instructions directly.",
+  "takeaway": "A model that is intentionally sensitive to an attack can serve as a cheap early-warning sensor, and its internal activations can be probed for hijacking. This avoids the hard problem of recognising every concealed payload in advance.",
+  "carried_at": "2026-12-30T20:39:33+00:00"
+ },
+ {
+  "id": "d68af3a32c8f178a",
+  "title": "Claim vs. State: Evidence-Conditioned Recovery and Shared-Error Consensus in Multi-Agent Systems under Partial Observation",
+  "url": "https://arxiv.org/abs/2612.45840",
+  "source": "arXiv cs.SE",
+  "kind": "paper",
+  "published": "2026-12-29T03:13:08+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "The study examines multi-agent workflows where a lost tool receipt leads agents to claim completion too early or repeat effects that already happened. Across 12,000 controlled runs, an evidence-conditioned policy using direct state receipts performed best, while model judges either approved many false claims or rejected valid completions. The authors show that a judge lacking access to the effect log cannot reliably verify outcomes.",
+  "takeaway": "Completion checks for agents should rely on direct evidence of state, such as an effect log, rather than on a model judge reading a transcript. Without that evidence, a judge will either wave through false claims or reject correct work.",
+  "carried_at": "2026-12-30T20:39:33+00:00"
+ },
+ {
+  "id": "b57ecab8ae19c585",
+  "title": "GhostRepo: Benchmarking Repository Reconstruction from Coding-Agent Sessions",
+  "url": "https://arxiv.org/abs/2612.45632",
+  "source": "arXiv cs.CR",
+  "kind": "paper",
+  "published": "2026-12-28T22:35:11+00:00",
+  "topics": [
+   "AI and ML",
+   "Vulnerability research",
+   "Defence"
+  ],
+  "relevance": 8,
+  "summary": "GhostRepo is a benchmark measuring how much of a private repository's structure, including file paths and definition names, a cloud coding agent's inference provider can reconstruct from session traffic. A single session reveals files it never mentions, and linking sessions across agents or over time reveals more. The authors show that a small public model can estimate this disclosure, and that identifiers unrelated to the issue's fix carry most of the leakage.",
+  "takeaway": "Metadata sent to coding agents, such as directory listings and identifier names, can leak a team's architecture even when no source code is exposed. Teams should measure what a session reveals and limit how sessions are linked and retained.",
+  "carried_at": "2026-12-30T20:39:33+00:00"
+ },
+ {
+  "id": "2612772ccf9bb1d3",
+  "title": "MemGist: Towards Autonomous Hybrid Memory for Large Language Models",
+  "url": "https://arxiv.org/abs/2612.45943",
+  "source": "Hugging Face Papers",
+  "kind": "paper",
+  "published": "2026-12-28T19:00:00+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "MemGist proposes a native memory architecture where selected memory tokens hold compressed hidden states that act both as working memory and as indices to verbatim text. Training uses three stages of supervised fine-tuning followed by reinforcement learning so the model learns when to store, recall latent memories, or retrieve raw text. It reports a 3.66x decoding speedup over a full KV cache baseline at a 128K-token history.",
+  "takeaway": "Treating memory as learned tokens that serve as both compressed state and retrieval keys can trade fidelity against cost, and the retrieval policy itself can be learned rather than hard-coded.",
+  "carried_at": "2026-12-30T20:39:33+00:00"
+ },
+ {
+  "id": "18c72fedec339824",
+  "title": "Cadence: bounded two-tempo recursive self-improvement in language-model agents",
+  "url": "https://arxiv.org/abs/2612.46053",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-29T06:48:41+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 7,
+  "summary": "Cadence is a two-tempo architecture for bounded recursive self-improvement in an LLM agent, keeping a per-game skill library, a persistent versioned playbook, and a promotion rule as separate objects. A coach rewrites the playbook between games, and a revision is promoted only if it strictly beats the incumbent on a held-out promotion world that the coach cannot edit. On a six-milestone Minecraft benchmark the selected playbook averaged 4.88 milestones, above 4.00 for the initial playbook and 3.50 for a Voyager-style comparator.",
+  "takeaway": "Self-improvement is safer when what the agent may rewrite, the test that accepts changes and the evaluation seeds are kept outside its edit scope. Separating episode-local memory from persistent strategy makes each change auditable.",
+  "carried_at": "2026-12-30T20:39:33+00:00"
+ },
+ {
+  "id": "7102fd1106e94f74",
+  "title": "HistBound: Checking and Enforcing Authorization History Scopes for Persistent LLM Agents",
+  "url": "https://arxiv.org/abs/2612.45906",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-29T04:23:12+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research",
+   "Defence"
+  ],
+  "relevance": 8,
+  "summary": "HistBound tackles authorisation for persistent LLM agents, where approvals, data accesses and resource use must be tracked across sessions, handoffs and crashes. It makes each policy's history owner explicit, checks that events and storage keys preserve that scope, and uses transactional gates to mediate external effects. Evaluation over a 2,304-episode benchmark with fault injection reportedly caught structural misconfigurations and prevented unauthorised provider commits.",
+  "takeaway": "For agents, authorisation state must be bound to the correct logical scope, since too narrow a scope lets unsafe actions through and too broad a scope blocks legitimate ones. Transactional gates around external side effects are a practical way to keep this consistent under failure.",
+  "carried_at": "2026-12-30T20:39:33+00:00"
+ },
+ {
+  "id": "93b77b16a76730cf",
+  "title": "Beyond Attack Success Rates: Understanding and Evaluating Cross-Agent Attacks with MASRange",
+  "url": "https://arxiv.org/abs/2612.45723",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-29T00:58:00+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research",
+   "Red team"
+  ],
+  "relevance": 8,
+  "summary": "MASRange is a live cyber range that recreates declared agent dependencies in fresh trial environments and verifies attack outcomes against service records rather than traces alone. Memory poisoning caused downstream clerk agents, which never saw the original malicious email, to pay an unknown account in 23 of 24 trials. Trace-based scoring and service verdicts disagreed in one trial, where a relaying agent truncated an identifier and hid the leak.",
+  "takeaway": "Attack success rates measured on the target agent understate real harm in multi-agent systems, because effects propagate to downstream agents. Validate your detection rules against independent ground truth such as service records, not just the agent's own trace.",
+  "carried_at": "2026-12-30T20:39:33+00:00"
+ },
+ {
+  "id": "f473b7b8d2c6263c",
+  "title": "Deleted Rare Successes: Importance-Ratio Masking and Knowledge Collapse in Agentic RL",
+  "url": "https://arxiv.org/abs/2612.45716",
+  "source": "arXiv cs.CL",
+  "kind": "paper",
+  "published": "2026-12-29T00:51:01+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research"
+  ],
+  "relevance": 8,
+  "summary": "The authors show that agentic reinforcement learning erodes long-tail factual knowledge, partly because common gradient-deletion stabilisers remove updates from rare correct answers. They argue and test that deleting these rare successes, not deletion itself, drives most of the harm. Their Tail-Aware Masking caps token weights instead of deleting gradients and cuts tail-knowledge loss by 50 to 68 percent across four settings.",
+  "takeaway": "Stability tricks that drop low-probability tokens can silently sharpen a model's distribution and erase rare knowledge. Capping the weight of such tokens instead of removing them keeps the stability benefit while protecting the tail.",
+  "carried_at": "2026-12-30T20:39:33+00:00"
+ },
+ {
+  "id": "893a7ca4d878bd39",
+  "title": "RelShield: Maximally Permissive Shields for Tool-Using Agents over Relational Data",
+  "url": "https://arxiv.org/abs/2612.45692",
+  "source": "arXiv cs.AI",
+  "kind": "paper",
+  "published": "2026-12-29T00:06:14+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research",
+   "Defence"
+  ],
+  "relevance": 7,
+  "summary": "RelShield synthesises shields for tool-using agents directly from a first-order safety requirement over the relational application state, rather than from simplified views. The authors prove shield synthesis is undecidable in general, give a sound symbolic procedure, and a sound and complete method for bounded-size reachable safe states. On instances from three agentic benchmarks it synthesised maximally permissive shields for 97.6 percent of cases, and an LLM baseline failed on over a quarter.",
+  "takeaway": "Guardrails that check against simplified state views either permit unsafe calls or block safe ones. Writing the safety requirement over the full relational state gives a more precise and provable control.",
+  "carried_at": "2026-12-30T20:39:33+00:00"
+ },
+ {
+  "id": "eccae209fbbb0e50",
+  "title": "ForenEvolve: Hypothesis-Driven Program Evolution for AI-Generated Image Detection",
+  "url": "https://arxiv.org/abs/2612.47029",
+  "source": "Hugging Face Papers",
+  "kind": "paper",
+  "published": "2026-12-28T19:00:00+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research",
+   "Defence"
+  ],
+  "relevance": 7,
+  "summary": "The authors present ForenEvolve, an agentic framework where a language model agent records a hypothesis before each experiment, then tests detector revisions across image sources and processed copies. The discovered detector reaches 94.34% mean balanced accuracy across 12 public benchmarks, beating the strongest published detector by 9.12 points. Persistent experiment lineages let later revisions build on earlier evidence.",
+  "takeaway": "Pairing a prediction with each experiment and keeping a lineage of outcomes lets an automated search accumulate evidence instead of repeating failed ideas. Testing on processed copies of the same images is a useful check for robustness in any detector.",
+  "carried_at": "2026-12-30T20:39:33+00:00"
+ },
+ {
+  "id": "bdace6bf3c128e88",
+  "title": "Human-Readable Values Improve Hallucination Detection by Decision Models: A Pre-Specified Study of Tool-Result Formats for Reply Validation",
+  "url": "https://arxiv.org/abs/2612.46346",
+  "source": "arXiv cs.CL",
+  "kind": "paper",
+  "published": "2026-12-29T10:25:08+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 8,
+  "summary": "The authors find that decision models are much worse than LLM judges at detecting hallucinated replies from raw tool results, at 84.5% against 96.0% accuracy. In a factorial study across 64 result formats, writing dates, times and amounts in human-readable form alone lifts accuracy from 84.0% to 97.4%. The gain comes mainly from stated weekdays and local times, which models otherwise fail to infer.",
+  "takeaway": "Cheap validators can fail on facts they must infer from structured data, so make those facts explicit in the representation rather than expecting the model to derive them. A representation change can close much of the gap to an expensive judge.",
+  "carried_at": "2026-12-30T20:39:33+00:00"
+ },
+ {
+  "id": "97d5e319b99cbcb9",
+  "title": "Did My Change Break the Agent? How Often Single-Run Testing Gets It Wrong",
+  "url": "https://arxiv.org/abs/2612.45641",
+  "source": "arXiv cs.CL",
+  "kind": "paper",
+  "published": "2026-12-28T22:53:47+00:00",
+  "topics": [
+   "AI research",
+   "AI and ML"
+  ],
+  "relevance": 8,
+  "summary": "Using tau-bench 2.0 retail, the authors ran 28,500 conversations and found that a single before and after comparison labelled 52 to 73% of do-nothing changes as a gain or loss. Comparing aggregate totals also missed regressions confined to one task type. A sequential gate that tests each task type after every run caught large planted regressions 96 to 100% of the time in the larger types.",
+  "takeaway": "Aggregate benchmark scores can hide regressions in specific task categories and can look like improvements from noise alone. Evaluate each slice of the workload separately and account for run-to-run variance before shipping an agent change.",
+  "carried_at": "2026-12-30T20:39:33+00:00"
+ },
+ {
+  "id": "9acde2cf2de44fa1",
+  "title": "Where Should Capacity Go? Rethinking Channel Pruning in Mixture-of-Experts Language Models",
+  "url": "https://arxiv.org/abs/2612.46404",
+  "source": "arXiv cs.LG",
+  "kind": "paper",
+  "published": "2026-12-29T11:16:31+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research"
+  ],
+  "relevance": 7,
+  "summary": "HARP is a channel pruning framework for mixture-of-experts language models that separates how capacity is allocated across layers and experts from which channels are kept. Its calibration-free allocator assigns hardware-aligned width tiers under an exact global budget. On Qwen3 and Qwen3.6 at 50 percent pruning it improves mean retained performance by 9.2 to 15.9 points and gives 1.13 to 1.26 times prefill speedup on a single H20.",
+  "takeaway": "When pruning under a fixed budget, deciding where capacity goes can matter more than which individual channels are scored highest. Calibration-free allocation based on weight structure can also avoid overfitting to a single dataset.",
+  "carried_at": "2026-12-30T20:39:33+00:00"
+ },
+ {
+  "id": "70cc2c3ee09e2301",
+  "title": "Benchmark Choices Can Reverse Detector Rankings: A Measurement Study of Network Intrusion Detection",
+  "url": "https://arxiv.org/abs/2612.46376",
+  "source": "arXiv cs.CR",
+  "kind": "paper",
+  "published": "2026-12-29T10:47:02+00:00",
+  "topics": [
+   "AI and ML",
+   "Blue team",
+   "SOC"
+  ],
+  "relevance": 8,
+  "summary": "The authors combine a literature review of benchmark use with controlled experiments on harmonised NetFlow versions of UNSW-NB15, CSE-CIC-IDS2018 and ToN-IoT. A classifier can identify the source dataset of benign traffic with Macro-F1 0.995, and chronological splits reverse the Logistic Regression and Random Forest ranking on CSE. Both models still miss about 90 percent of attacks, and the paper assesses how claim scope in 24 papers affects interpretation.",
+  "takeaway": "A detector's reported score is only meaningful alongside its dataset, split method, threshold and class-level errors. Random splits can hide temporal drift, so use chronological evaluation before trusting a ranking.",
+  "carried_at": "2026-12-30T20:39:33+00:00"
+ },
+ {
+  "id": "39691f9f9f6b2ab0",
+  "title": "Same Checkpoints, Opposite Conclusions: How Evaluation Choices Shape Measured Evidence Use Across Post-Training",
+  "url": "https://arxiv.org/abs/2612.46119",
+  "source": "arXiv cs.CL",
+  "kind": "paper",
+  "published": "2026-12-29T07:33:03+00:00",
+  "topics": [
+   "AI and ML",
+   "AI research"
+  ],
+  "relevance": 7,
+  "summary": "Testing OLMo 2 7B on 4,798 PopQA items, the authors find that the measured tendency to repeat a false passage answer depends heavily on prompt format and generation length. The budget effect differed by 7.46 points between plain text and native chat formats, and post-trained checkpoints named only the false candidate on 97 to 98 percent of items in native chat. Human raters also judged checkpoints to repeat the false candidate far more often than the scoring implied.",
+  "takeaway": "Conclusions about whether post-training improves or worsens evidence use can reverse with the prompt template, truncation limit or scoring method. Use native chat templates, allow answers to finish, and report truncation rates.",
+  "carried_at": "2026-12-30T20:39:33+00:00"
+ },
+ {
   "id": "b357362d85a9724f",
   "title": "Agentic Weight Programming: Gradient-Free Fine-Tuning that Learns New Tasks While Preserving Safety",
   "url": "https://arxiv.org/abs/2612.44735",
