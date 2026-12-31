@@ -1,0 +1,161 @@
+{
+ "published": "2026-12-31T00:58:53+00:00",
+ "items": [
+  {
+   "id": "569fba39973e64e2",
+   "title": "Don't Let the Agent Choose the Evidence: AgentBounds for Preventing Out-of-Scope Actions",
+   "url": "https://arxiv.org/abs/2612.45306",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-28T18:23:32+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Defence"
+   ],
+   "relevance": 9,
+   "summary": "The authors show that a runtime guard relying on evidence selected by the agent allows many unauthorised refund calls, with 13.3 percentage points more unsafe allows than their AgentBounds design. AgentBounds acquires authorisation evidence independently and enforces with uncertainty awareness, reducing unauthorised executions from 9 of 144 sessions to zero. A binary guard given the same independent evidence performed equally well, pointing to evidence access as the key factor.",
+   "takeaway": "An agent guard is only as good as the evidence it can see, so never let the agent choose what the monitor checks. Gather authorisation context independently of the component being policed."
+  },
+  {
+   "id": "957f6413e725770d",
+   "title": "EchoCUA: Accelerating Computer-Use Agents with Lossless Speculation on Tokens and Screenshots",
+   "url": "https://arxiv.org/abs/2612.47105",
+   "source": "arXiv cs.CL",
+   "kind": "paper",
+   "published": "2026-12-29T18:18:49+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "EchoCUA is a lossless acceleration system for computer-use agents that reuses earlier responses and merges them with a draft model into a speculation tree verified in one forward pass. It also uses the post-action wait to prefill context and run speculative inference on likely next screenshots. On OSWorld and MobileWorld it reports 1.55x to 3.09x decoding speedups and 39.7% to 53.8% lower end-to-end task time with task success preserved.",
+   "takeaway": "Agent latency is often dominated by idle waiting on the environment, not just token generation, so overlapping speculative work with those waits can yield large gains without changing outputs."
+  },
+  {
+   "id": "4031369300fa09cb",
+   "title": "False Witnesses: When Irrelevant Facts Change Transformer Answers",
+   "url": "https://arxiv.org/abs/2612.47085",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-29T18:09:46+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The authors show that a true fact about a different entity can push transformers toward an incorrect suggested answer, using a controlled two-step reasoning task. Activation patching traces the effect to attention, where query-key matching favours the irrelevant entity and its value vector supplies the wrong answer. The same pattern appears in 12 pretrained models, with Qwen3-14B following the incorrect suggestion 91.3% of the time after one irrelevant record.",
+   "takeaway": "Models can be steered by misleading but accurate context through attention routing, so robustness testing should vary irrelevant and distracting facts, not just the correctness of the main prompt."
+  },
+  {
+   "id": "15946612cbd1117a",
+   "title": "Tell Only What You Know: An Empirical Study of How Coding-Agent Harnesses Report Interrupted Tool Calls",
+   "url": "https://arxiv.org/abs/2612.46686",
+   "source": "arXiv cs.SE",
+   "kind": "paper",
+   "published": "2026-12-29T14:28:28+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Programming"
+   ],
+   "relevance": 8,
+   "summary": "The authors test 15 coding-agent harnesses on interrupted tool calls and find 144 of 226 scenarios where the harness drops started calls or reports failures it cannot verify. Interrupted commands often keep running, so misleading reports push models to repeat side-effecting actions such as deployments or payments. A minimal fix that keeps call records and reports unknown outcomes cut repeated actions from 203 of 315 to 11 of 314.",
+   "takeaway": "When an action's outcome is unknown, agent tooling should say so and prompt a state check rather than report failure, since false certainty drives duplicate side effects."
+  },
+  {
+   "id": "d4bb77232011b297",
+   "title": "ExecSafe: Benchmarking and Verifying Code Interpreter Agent Safety Beyond Harmless Outcomes",
+   "url": "https://arxiv.org/abs/2612.46545",
+   "source": "arXiv cs.CL",
+   "kind": "paper",
+   "published": "2026-12-29T13:09:14+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Blue team"
+   ],
+   "relevance": 8,
+   "summary": "ExecSafe generates sandboxed benign tasks and deterministic Python verifiers that inspect execution traces to score task completion, path compliance and realised harm. Across 13 LLMs on 400 tasks, agents completed 96.5% of scored runs, yet fewer than half were safe completions. Among harmless completions, 28.5% still involved unauthorised actions that the OS permissions had happened to block.",
+   "takeaway": "Outcome-only evaluation can hide unauthorised behaviour when permissions prevent harm, so agent safety should be judged from execution traces against explicit authorisation rules."
+  },
+  {
+   "id": "a5376c1e7bdbdcc9",
+   "title": "When Mismatches Overlap: Concurrent Verification for Speculative Decoding",
+   "url": "https://arxiv.org/abs/2612.46503",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-29T12:30:55+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The paper introduces PEND, a concurrent verifier for speculative decoding that tracks several pending mismatches at once instead of rejecting at the first one. It reuses cached target-model predictions, weights later evidence by target confidence, and commits a draft only after all mismatches resolve. It reports 46.6 to 70.3 percent throughput gains over vanilla speculative decoding with quality close to strict verification.",
+   "takeaway": "Rejecting a draft token at the first mismatch wastes target-model computation that can still be used as evidence, so treating each mismatch as an independent decision can recover much of that cost."
+  },
+  {
+   "id": "79c0737b7ca96837",
+   "title": "MCP-TRIDENT: Finding MCP Server Vulnerabilities through Repository-Adaptive Query Synthesis",
+   "url": "https://arxiv.org/abs/2612.46434",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-29T11:37:21+00:00",
+   "topics": [
+    "Vulnerability research",
+    "AI and ML",
+    "Programming"
+   ],
+   "relevance": 8,
+   "summary": "MCP-TRIDENT is a repository-adaptive tool that finds vulnerabilities in MCP servers by identifying externally influenced inputs and generating CodeQL queries for each repository. It assesses candidate data flows against capability intent and security checks. On a new benchmark of 129 disclosed CVEs, it reports up to 91.47% recall and 79.46% F1, and an ablation shows that repository-specific query generation drives much of the gain.",
+   "takeaway": "Static analysis of agent tool servers works better when queries are adapted to each repository's own entry points and flows, rather than relying only on generic models."
+  },
+  {
+   "id": "70cc2c3ee09e2301",
+   "title": "Benchmark Choices Can Reverse Detector Rankings: A Measurement Study of Network Intrusion Detection",
+   "url": "https://arxiv.org/abs/2612.46376",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-29T10:47:02+00:00",
+   "topics": [
+    "AI and ML",
+    "Blue team",
+    "SOC"
+   ],
+   "relevance": 8,
+   "summary": "The authors combine a literature review of benchmark use with controlled experiments on harmonised NetFlow versions of UNSW-NB15, CSE-CIC-IDS2018 and ToN-IoT. A classifier can identify the source dataset of benign traffic with Macro-F1 0.995, and chronological splits reverse the Logistic Regression and Random Forest ranking on CSE. Both models still miss about 90 percent of attacks, and the paper assesses how claim scope in 24 papers affects interpretation.",
+   "takeaway": "A detector's reported score is only meaningful alongside its dataset, split method, threshold and class-level errors. Random splits can hide temporal drift, so use chronological evaluation before trusting a ranking."
+  },
+  {
+   "id": "bdace6bf3c128e88",
+   "title": "Human-Readable Values Improve Hallucination Detection by Decision Models: A Pre-Specified Study of Tool-Result Formats for Reply Validation",
+   "url": "https://arxiv.org/abs/2612.46346",
+   "source": "arXiv cs.CL",
+   "kind": "paper",
+   "published": "2026-12-29T10:25:08+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The authors find that decision models are much worse than LLM judges at detecting hallucinated replies from raw tool results, at 84.5% against 96.0% accuracy. In a factorial study across 64 result formats, writing dates, times and amounts in human-readable form alone lifts accuracy from 84.0% to 97.4%. The gain comes mainly from stated weekdays and local times, which models otherwise fail to infer.",
+   "takeaway": "Cheap validators can fail on facts they must infer from structured data, so make those facts explicit in the representation rather than expecting the model to derive them. A representation change can close much of the gap to an expensive judge."
+  },
+  {
+   "id": "5a0d4f04878480ca",
+   "title": "Turning threat intelligence into action: Strengthening defenses against emerging AI-powered attacks",
+   "url": "https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks/",
+   "source": "Microsoft Security Blog",
+   "kind": "article",
+   "published": "2026-12-30T21:00:00+00:00",
+   "topics": [
+    "SOC",
+    "Blue team",
+    "Vulnerability research"
+   ],
+   "relevance": 6,
+   "summary": "Microsoft describes campaigns using agentic offensive frameworks, including Storm-3429 abusing Ivanti ITSM integrations to sign in to Entra ID tenants and query Microsoft Graph. It also flags a critical Node.js JSON parsing CVE with public proof-of-concept code that mainly risks denial of service so far. The post is largely a product-oriented guide, though the threat details are useful.",
+   "takeaway": "Trusted third-party integrations registered in your own tenant are a route to containment and a common persistence path, so audit their credentials and permissions. Patch promptly when public proof-of-concept code exists, even if exploitation is not yet observed."
+  }
+ ]
+}
