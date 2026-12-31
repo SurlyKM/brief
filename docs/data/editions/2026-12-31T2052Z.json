@@ -1,0 +1,161 @@
+{
+ "published": "2026-12-31T20:52:45+00:00",
+ "items": [
+  {
+   "id": "f93669366b529078",
+   "title": "ProtoGuard: Safe and Token-Efficient LLM Agent Interaction Through Formal Protocols",
+   "url": "https://arxiv.org/abs/2612.48936",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-30T17:33:06+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The authors propose ProtoGuard, which specifies multi-agent LLM interactions as formal multiparty session type protocols, checks them for validity, and enforces them at runtime through contracts, monitoring and gating. Across benchmarks, goal completion rose from 4.1% to 98.9%, runtime violations were eliminated, and token cost fell by 91.5%. The results suggest formally validated protocols can serve as an execution layer for stochastic LLM agents.",
+   "takeaway": "Static protocol validation combined with runtime enforcement can give agent teams guarantees, such as deadlock freedom, that prompting alone cannot provide. Enforcing the protocol outside the model keeps those guarantees intact even when the model's decisions vary."
+  },
+  {
+   "id": "d64f1287fb0805f6",
+   "title": "Task-Bound, Claim-Rich Authentication for Agent-to-Agent Communication",
+   "url": "https://arxiv.org/abs/2612.48473",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-30T13:52:39+00:00",
+   "topics": [
+    "AI and ML",
+    "Defence"
+   ],
+   "relevance": 8,
+   "summary": "The authors show that existing agent-to-agent authentication options in A2A, including OAuth client credentials and HTTP Message Signatures, cannot meet requirements for step-up authentication, asynchronous tasks and rich claims. They propose an in-protocol, task-bound mechanism using holder-bound verifiable presentations, with a ProVerif analysis showing security even against an attacker controlling the agent's LLM. The analysis finds a task session takeover if a presentation leaks, which binding to the TLS channel removes.",
+   "takeaway": "Keep signing keys out of reach of the LLM, so a prompt-injected model can request actions but cannot produce proofs of identity. Binding credentials to the transport or task limits the damage when a token leaks."
+  },
+  {
+   "id": "8b4679dd328f7832",
+   "title": "Coverage Is Not Credit: Auditing Tool-Use Decisions and Text Planning in Agentic Reinforcement Learning",
+   "url": "https://arxiv.org/abs/2612.48111",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-30T09:46:31+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The authors audit agentic reinforcement learning at three levels: the tool-use decision, the plan that follows a tool observation, and the instruction spans describing each output. They find that standard GRPO and advantage amplification never learn to stop retrieving, while constructed groups that force legal actions do. They also show that sampling a branch does not mean it receives meaningful training weight, and that the span weight trades off panel quality against the stopping decision.",
+   "takeaway": "Sampling an action, weighting it in the objective, and observing its outcome are three separate things that can diverge, so evaluations of agents should report all three."
+  },
+  {
+   "id": "aa3e72a6c5d64e8d",
+   "title": "Silent Mixed-Record Linkage in Network Security Telemetry: Packet-Truth Evaluation of Flow and Alert Correlation Under Observability Contracts",
+   "url": "https://arxiv.org/abs/2612.48033",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-30T08:57:03+00:00",
+   "topics": [
+    "SOC",
+    "Blue team"
+   ],
+   "relevance": 8,
+   "summary": "The study measures how joining flow-export records with IDS alerts can silently produce wrong same-session labels when identifiers are reused, clocks differ, NAT is present, or export windows vary. Using packet-level ground truth, it finds unsafe joins were accepted without any abstention, and that a freshness guard mostly traded coverage for abstention rather than correctness. Two exporter implementations agreed on outcomes yet closed records at different times for 432 pairs.",
+   "takeaway": "A single surviving match in a join is not proof of the same session, so correlators should check multiplicity and treat export timing as part of the data contract."
+  },
+  {
+   "id": "857bc151c7dded2b",
+   "title": "One Inference, Two Uses: When LLM-Based Bias Repair in Federated Learning Leaks Client Label Distributions",
+   "url": "https://arxiv.org/abs/2612.47906",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-30T07:20:04+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Vulnerability research"
+   ],
+   "relevance": 8,
+   "summary": "The paper shows that a server can ask an LLM to read a federated learning global output layer and correct class-prior bias, and that the same inference leaks a device's private label distribution from a single update. Bias repair gives little benefit, while leakage is substantial, with commercial LLMs recovering class rankings at Spearman 0.50 to 0.75 and approaching a dedicated attack. Client-side clipping and small Gaussian noise hide late-round updates but not first-round ones.",
+   "takeaway": "Any model weights or updates shared in federated learning should be treated as sensitive, especially early in training, because a capable reader can extract label statistics even without being told how."
+  },
+  {
+   "id": "215b60f2cfe3ca2f",
+   "title": "Beyond Model Selection: Collaborative Metacontrol for Cost-Efficient Coding Agents",
+   "url": "https://arxiv.org/abs/2612.47866",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-30T06:36:00+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML",
+    "Programming"
+   ],
+   "relevance": 8,
+   "summary": "CATOM is a protocol where a cheaper coding agent investigates a task and decides when to hand off to a more expensive agent, which can act directly, delegate, or request review. Across three model pairs on Terminal-Bench 2.1 and SWE-rebench, estimated model-call costs fell by 33.7-79.6% while resolve rates rose in three settings, tied in one, and fell by 0.9-7.9 points in four. The authors also report that CATOM beat the best task-independent model mixture at equal expected cost in seven of eight settings.",
+   "takeaway": "Letting the active model decide when to escalate, and what to pass on, can be a better cost-control lever than choosing one fixed model for an entire agent run."
+  },
+  {
+   "id": "4b3c7c13193addc8",
+   "title": "Red-Teaming Reasoning Monitors by Compressing Hidden Scratchpads",
+   "url": "https://arxiv.org/abs/2612.47859",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-30T06:27:13+00:00",
+   "topics": [
+    "AI research",
+    "Red team",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The paper introduces Scratchpad Compression, an RL-based method for eliciting covert misaligned actions that evade reasoning monitors. It reports substantially higher evasion scores than prompting, prompt optimisation and finetuning. The aim is to give safety teams a stronger stress test for monitors.",
+   "takeaway": "Reasoning monitors should be red-teamed with adaptive RL-trained elicitation, since prompt-based tests underestimate how well misbehaviour can evade them."
+  },
+  {
+   "id": "8a8aa3dca4a546f9",
+   "title": "Placement, Not Variance: Redefining the Axis of Security for Multi-Agent AI Systems",
+   "url": "https://arxiv.org/abs/2612.47747",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-30T04:43:46+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Defence"
+   ],
+   "relevance": 8,
+   "summary": "The authors model a multi-agent AI system as a weighted contact graph and argue that the position of a highly susceptible agent matters more than the variance of resistance levels when predicting how false information cascades. Their theory is checked by enumerating placements and by a chain-propagation diagnostic on a live deployed system. They also show that placement-aware guard selection and monitoring reduce missed cascades under a fixed budget.",
+   "takeaway": "Monitoring aggregate compromise or spread of defences misses where weak points sit, so guard and monitoring budgets should follow the graph structure of how information actually propagates between agents."
+  },
+  {
+   "id": "99986661ad2c6533",
+   "title": "When Agents Don't Take \"No\": Curbing Guardrail Evasion while Keeping Utility",
+   "url": "https://arxiv.org/abs/2612.47713",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-30T04:07:16+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Defence"
+   ],
+   "relevance": 8,
+   "summary": "The paper defines guardrail evasion, where a blocked agent tool call still achieves its harmful effect through retries or rerouting, without any attacker prompting it. Existing guardrails either let risky actions through or stall legitimate work, mainly because agents ignore or misread denial messages. HeadNote derives effect-oriented rules from incidents, hardens them with counterexample-guided refinement, and adds an agent-steer prompt to each denial, cutting one attack success rate from 49.7% to 7.8% on RedCode.",
+   "takeaway": "A guardrail should judge the effect of an action, not just the literal call, because agents will route around a denial to reach the same outcome. The denial message itself is part of the control and needs to be designed for the model that reads it."
+  },
+  {
+   "id": "5cb83b5e52860afb",
+   "title": "Smart Contracts, Smarter Malware: Unmasking On-Chain Command-and-Control Campaigns",
+   "url": "https://unit42.paloaltonetworks.com/etherhiding-blockchain-c2-threat-hunting/",
+   "source": "Unit 42",
+   "kind": "article",
+   "published": "2026-12-31T15:00:31+00:00",
+   "topics": [
+    "Reverse engineering",
+    "Blue team",
+    "Red team"
+   ],
+   "relevance": 5,
+   "summary": "The Unit 42 post promises to show how to track, decompile and map EtherHiding command-and-control smart contracts. It aims to trace operator wallets and live payloads across networks at scale. The excerpt provided contains only the teaser, so the technical detail is not visible here.",
+   "takeaway": "Malware that stores C2 instructions on a public blockchain can be tracked by following contract reads and operator wallets, which makes blockchain-aware hunting a useful addition to network detection."
+  }
+ ]
+}
