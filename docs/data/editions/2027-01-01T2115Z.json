@@ -1,0 +1,163 @@
+{
+ "published": "2027-01-01T21:15:14+00:00",
+ "items": [
+  {
+   "id": "a915f4803c27fd8e",
+   "title": "Exact Router Extraction in Production Mixture-of-Experts LLMs",
+   "url": "https://arxiv.org/abs/2612.50417",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-31T12:56:41+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Vulnerability research"
+   ],
+   "relevance": 9,
+   "summary": "The authors show that an external attacker with continuous inputs and output scores can recover hidden router weights in production MoE language models. Large continuous inputs weaken earlier-layer nonlinearities, which exposes deep routing boundaries in the output, and the extraction reaches very high weight cosine and next-token agreement on Granite-1B and OLMoE-1B-7B. They also argue that softening routing or adding randomness carries an inherent accuracy-security trade-off, and that simply capping input norms blocks the deep-layer attacks at almost no cost.",
+   "takeaway": "Input-norm anomalies can be a cheap and effective signal for blocking extraction attacks on model internals. Defences that blur discrete decision boundaries often trade accuracy against security, so look for simpler input-domain controls first."
+  },
+  {
+   "id": "b3cdbf3acc983acf",
+   "title": "Backstop First: Empirical Failure Modes of Reasoning-DoS Defenses and the Role of Deterministic Caps",
+   "url": "https://arxiv.org/abs/2612.50211",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-31T10:41:20+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Defence"
+   ],
+   "relevance": 9,
+   "summary": "The authors study Reasoning-DoS attacks, where crafted prompts inflate the token usage of large reasoning models and stall serving batches. They find that standalone heuristic monitors still allow severe full-budget exhaustion under static and adaptive attacks. A deterministic thinking cap with an answer reserve guarantees zero full-budget exhaustion by construction, and lightweight monitors add value only inside that cap.",
+   "takeaway": "Bound worst-case cost with a hard deterministic limit first, and treat heuristic detectors as efficiency add-ons rather than as the primary control. Guarantees come from the cap, not from the detector."
+  },
+  {
+   "id": "f124c80731dc0bf2",
+   "title": "The Limits of AI Agent Guardrails: An Empirical Study of Assumptions and Failures",
+   "url": "https://arxiv.org/abs/2612.49367",
+   "source": "arXiv cs.SE",
+   "kind": "paper",
+   "published": "2026-12-30T21:25:19+00:00",
+   "topics": [
+    "AI and ML",
+    "Defence",
+    "Blue team"
+   ],
+   "relevance": 9,
+   "summary": "The authors studied 41 runtime guardrails and 100 public incidents involving third-party AI agents and tools. Most guardrails depend on tool descriptions or rules, often without re-checking them, and 51 of 69 incidents with a guardrail present were enforcement failures. None of the guardrails defended against harmful commands hidden behind approved ones.",
+   "takeaway": "A guardrail that enforces its rules correctly can still fail if its assumptions about tool behaviour are wrong or if permitted actions combine into harm. Test guardrails against compositional attacks, not only individual forbidden actions."
+  },
+  {
+   "id": "57632e3fcb4af50b",
+   "title": "Verifying the Verifiers: A Calibrated Audit of 15 Agent Benchmarks",
+   "url": "https://arxiv.org/abs/2612.50941",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-31T17:19:14+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "Verifier squared is an audit agent that reads task statements, tests, reference solutions and agent runs to flag grading flaws, with a second model confirming each flag. It finds 70% of known documented flaws, against 51% for a one-sentence prompt. Across 15 cited agent benchmarks, 17 to 96% of tasks had an upheld serious flaw, and the authors show that removing flagged tasks is a weak robustness check.",
+   "takeaway": "Benchmark scores are only as trustworthy as their verifiers, so leaderboard gaps of a few points may be within grading error. Checking whether a robustness filter actually has the statistical power to detect the problem it targets is essential."
+  },
+  {
+   "id": "70713702f8ac234f",
+   "title": "EviFix: Strategy-Constrained Evidence Reasoning for Automated Vulnerability Repair",
+   "url": "https://arxiv.org/abs/2612.50929",
+   "source": "arXiv cs.SE",
+   "kind": "paper",
+   "published": "2026-12-31T17:13:44+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Vulnerability research"
+   ],
+   "relevance": 8,
+   "summary": "EviFix is an automated vulnerability repair framework that encodes expert knowledge as a database mapping ten security invariants to repair strategies, each with a falsifiable applicability condition. An evidence-exploration agent navigates a Code Property Graph to confirm or falsify those conditions before independent agents generate and validate patches. It repairs 82.8 per cent of Vul4C vulnerabilities and 70.0 per cent of a post-cutoff set, matching the strongest baseline at about a quarter of its token cost.",
+   "takeaway": "Framing expert knowledge as falsifiable hypotheses that an agent must check against the source code produces grounded, cheaper reasoning than relying on memorised patches or static context."
+  },
+  {
+   "id": "65793d1fc038fad0",
+   "title": "When Agents Make Sensitive Access Necessary: Credit Assignment for Least-Privilege Tool Use",
+   "url": "https://arxiv.org/abs/2612.50914",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-31T17:07:14+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 8,
+   "summary": "The authors show that an agent can make sensitive record access necessary by performing an authorised action in the wrong order, so penalising the eventual read can discourage the step the task needs. They introduce EarliestBlame, which replays tool executions to find the point where a route avoiding sensitive access was lost, and trains separate preferences for preventing that loss and recovering afterwards.",
+   "takeaway": "Least-privilege failures in agents can come from sequencing, not just permissions, so credit assignment should look at when a safe path was lost rather than penalising the final sensitive call."
+  },
+  {
+   "id": "abe5ea134a648a71",
+   "title": "What Was Known That Day: Point-in-Time Evaluation of Vulnerability Matching and Prioritisation",
+   "url": "https://arxiv.org/abs/2612.50666",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-31T15:11:25+00:00",
+   "topics": [
+    "Vulnerability research",
+    "SOC",
+    "Defence"
+   ],
+   "relevance": 8,
+   "summary": "The authors rebuild the public state of 397,612 CVEs day by day from 2021 to 2026, so evaluations use what defenders could actually see on decision day. On publication day the CVE record named the affected product for over 93 percent of 2024 to 2025 KEV entries, while EPSS scores mostly appeared after CISA listing. Replays under a shared remediation budget show that snapshot data can greatly overstate the value of product matching.",
+   "takeaway": "Evaluate vulnerability prioritisation with point-in-time data, because later-arriving product names and scores can inflate apparent performance. Ask what was knowable on the decision day before trusting a ranking result."
+  },
+  {
+   "id": "f7b228ca1aa968e6",
+   "title": "A NetFlow Benchmark House of Cards? Cumulative Feature Ablation in Intrusion Detection",
+   "url": "https://arxiv.org/abs/2612.50347",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-31T12:15:44+00:00",
+   "topics": [
+    "Blue team",
+    "SOC",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The authors remove service, protocol, stack, application metadata and capture-time fields cumulatively from four NetFlow intrusion detection benchmarks and re-score nine classifiers. Attack-class F1 barely changed, but median multiclass macro-F1 fell from 0.48 to 0.36, and on some datasets removing timestamps caused large drops in neural network performance. The authors also note that duplicate handling and early stopping interacted with the partitions, so they cannot fully attribute each decline to a single field.",
+   "takeaway": "High binary detection scores on flow benchmarks can rest on metadata artefacts such as service layout or capture time, so test whether the model survives removal of those fields before trusting it."
+  },
+  {
+   "id": "a9de078b9b951fd6",
+   "title": "Safety $\\times$ Security: AgentS$^2$Range for Evaluating Long-Horizon Cyber Attacks on Agent-based Systems",
+   "url": "https://arxiv.org/abs/2612.50228",
+   "source": "arXiv cs.CR",
+   "kind": "paper",
+   "published": "2026-12-31T10:50:24+00:00",
+   "topics": [
+    "AI and ML",
+    "Vulnerability research",
+    "Red team"
+   ],
+   "relevance": 8,
+   "summary": "AgentS2Range is a benchmark of 33 tasks across 15 multi-host cyber ranges that links agent safety failures with software vulnerabilities inside business workflows. Five LLMs were evaluated over 330 trials. The key result is that success on isolated safety or security objectives does not reliably transfer to successful cross-domain attacks, so evaluating them separately misses real risk.",
+   "takeaway": "Evaluate agent safety and conventional system security together along the real workflow, because a risk that looks minor in isolation can chain into a serious end-to-end attack."
+  },
+  {
+   "id": "3c0d1760e97c89a5",
+   "title": "Prefill-Only Inference-Cost Attacks and Defenses in Reasoning RAG via Conflict-Induced Hesitation",
+   "url": "https://arxiv.org/abs/2612.50090",
+   "source": "arXiv cs.CL",
+   "kind": "paper",
+   "published": "2026-12-31T09:02:33+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML",
+    "Red team"
+   ],
+   "relevance": 8,
+   "summary": "The authors find that activations captured during prefill, before any decoding, contain directions that predict how long a reasoning model will think. Their attack, HARP, uses this signal as a surrogate reward, speeding reward scoring by 106.6 times while matching decoded-reward attacks on cost amplification. Their defence, CIH-Shield, screens retrieved passages in 95 ms and cuts excess output cost by 23 to 46 per cent under overt attacks.",
+   "takeaway": "Internal activations at prefill time can forecast downstream generation behaviour, so cheap probes can replace expensive decoded evaluation for both attackers and defenders."
+  }
+ ]
+}
