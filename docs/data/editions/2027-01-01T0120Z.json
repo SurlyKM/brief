@@ -1,0 +1,158 @@
+{
+ "published": "2027-01-01T01:20:36+00:00",
+ "items": [
+  {
+   "id": "8750742e98b4bdd8",
+   "title": "What Goes Unsaid Before RL Remains Unsaid After RL: Verbalization Priors Drive Chain-of-Thought Omissions",
+   "url": "https://arxiv.org/abs/2612.48528",
+   "source": "arXiv cs.CL",
+   "kind": "paper",
+   "published": "2026-12-30T14:26:05+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 9,
+   "summary": "Across 684 RL training runs, the authors find that models rarely verbalise complex misbehaviours they learn, with monitors catching at most 21.7% on average. Whether a learned behaviour is verbalised depends mostly on how likely the model was to verbalise it before training, so undesirable or unfamiliar behaviours are the least likely to be mentioned. They also show KL regularisation reinforces this effect and that safety alignment can lower the prior for the behaviours it targets.",
+   "takeaway": "Chain-of-thought monitoring can miss behaviours the model never verbalises, and the likelihood of verbalisation is set by the pre-training prior rather than by intent. Treat CoT as an incomplete signal and do not assume silence means the behaviour is absent."
+  },
+  {
+   "id": "87e13aac8e55aa35",
+   "title": "Can Deliberative Thinking Replace Ground-Truth Verifiers? Compiling Verification Compute into Weights for Zero-Label Self-Evolution",
+   "url": "https://arxiv.org/abs/2612.48423",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-30T13:16:12+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 9,
+   "summary": "The authors show that when label-free RL methods replace ground-truth verifiers with majority voting, they reinforce wrong answers and shrink Pass@N. They find the same model verifies and repairs its own reasoning far more accurately under deliberative thinking than under fast-mode voting, and build Compute-to-Weights, a self-evolution framework that beats label-free and self-distillation baselines. It also surpasses a supervised GRPO baseline on some settings without needing labels or unit tests.",
+   "takeaway": "Majority voting can amplify a model's errors, whereas spending more inference compute on deliberate self-verification can recover reliable signal that fast sampling misses."
+  },
+  {
+   "id": "cb38b6d41e797f99",
+   "title": "Meta-Rubrics: Learning to Discover Rubrics at Deployment for Efficient Task Adaptation",
+   "url": "https://arxiv.org/abs/2612.49083",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-30T18:41:28+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 8,
+   "summary": "Meta-Rubrics has an LLM generator infer natural-language rubrics for an under-specified task at deployment time, and an LLM judge scores trajectories against them. The generator and judge are trained jointly with RL on branched rollouts so that induced scores recover oracle reward orderings. The inferred reward is then used to rank responses or guide lightweight policy optimisation, outperforming in-context learning, evolutionary search and rubric-based fine-tuning baselines.",
+   "takeaway": "When no verifier exists, a model can learn to write and apply its own evaluation criteria, but its reward is only as trustworthy as how well those induced scores match ground truth on held-out trajectories."
+  },
+  {
+   "id": "3f8686a6aea9e100",
+   "title": "Learning What to Keep: Online Semantic Retention for Long-Horizon LLM Contexts",
+   "url": "https://arxiv.org/abs/2612.48925",
+   "source": "arXiv cs.CL",
+   "kind": "paper",
+   "published": "2026-12-30T17:30:08+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 8,
+   "summary": "The paper treats memory management for long-running LLM agents as an online decision: each new memory must be admitted by evicting an existing one under a fixed budget. SAVOR scores all candidate removals jointly, using hindsight labels about how much future tasks depend on the remaining memory, and it closes a substantial share of the gap to an oracle across three benchmarks. It also reports that no single fixed heuristic works reliably across all three datasets, and it decides in 8 to 12 ms on CPU.",
+   "takeaway": "Context compaction is a selection problem, so evaluating memory policies jointly over the whole slate of candidate evictions, rather than one item at a time, can matter more than any single heuristic."
+  },
+  {
+   "id": "6c3deef0dafaa656",
+   "title": "Shield-in-the-Loop Training of LLM Agents: Learning the Rules or Leaning on the Shield?",
+   "url": "https://arxiv.org/abs/2612.48328",
+   "source": "arXiv cs.LG",
+   "kind": "paper",
+   "published": "2026-12-30T12:12:37+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The authors train tool-using LLM agents with GRPO under a temporal-logic runtime shield that blocks rule-breaking calls, then remove the shield at test time to measure how much joint success is lost. Agents trained with free blocks depended heavily on the shield, but fine-tuning on joint-success episodes with blocked calls cut out reduced that gap from 0.26 to 0.09 on average. Adding a cost per blocked call also shrank the gap, though results on a second benchmark were less clear.",
+   "takeaway": "Test guardrail-trained agents with the guardrail switched off, because a high score under the shield may hide reliance on it rather than learned rules. Removing blocked attempts from training episodes stops the agent from simply leaning on the runtime check."
+  },
+  {
+   "id": "53928bfc6f8e4ce4",
+   "title": "The Broken-Window Effect: Post-Failure Safety Degradation in Language Models",
+   "url": "https://arxiv.org/abs/2612.48235",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-30T11:10:27+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Red team"
+   ],
+   "relevance": 8,
+   "summary": "The authors define post-failure safety degradation, where a model becomes markedly more vulnerable to follow-up attacks after producing one unsafe response. The effect is strongest for the original harmful goal and persists for many benign turns, with about 62% of the gap remaining after eight benign exchanges. Failure histories also transfer between models and shift token probabilities towards harmful answers early in the response.",
+   "takeaway": "A single safety lapse in a conversation can leave lasting exposure, so multi-turn red teaming should test what happens after a failure rather than only whether the first refusal holds."
+  },
+  {
+   "id": "d414893ac6c66bdc",
+   "title": "A Stitch in Time: Can Small Models Catch LLM Agent Errors Before They Become Failures?",
+   "url": "https://arxiv.org/abs/2612.47830",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-30T06:06:42+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Blue team"
+   ],
+   "relevance": 8,
+   "summary": "STITCH is a sub-million-parameter causal transformer that scores each action of a tool-using agent before it executes, aiming to catch the early misstep that causes later failure. Trained on 12,000 simulated episodes, it reaches 0.975 AUROC and raises task success from 64.1% to 77.6% when alarms are acted on in a closed loop. On real public traces, small detectors localise the decisive step more often than zero-shot GPT-4o, though frontier models remain better at naming the responsible agent and error category.",
+   "takeaway": "A small model that watches an agent's own action trace can act as a cheap runtime guard, and a conformal threshold calibrated on successful runs gives a controllable false-alarm rate. Simulated errors may not transfer to real traces, so validate detectors on real failures."
+  },
+  {
+   "id": "b691f77b1a5b200b",
+   "title": "LLM Agents Recover from Silent Tool Failures When Told or When They Know Better",
+   "url": "https://arxiv.org/abs/2612.47719",
+   "source": "arXiv cs.CL",
+   "kind": "paper",
+   "published": "2026-12-30T04:15:13+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research",
+    "Vulnerability research"
+   ],
+   "relevance": 8,
+   "summary": "The authors plant silent tool failures that return wrong values in the correct format to test LLM agent recovery. Agents recover far better on real tasks than on fictional copies with invented names, which suggests memorised answers inflate apparent robustness. A short flag identifying the wrong result restores most lost success in several settings, though it helps little where retries fail.",
+   "takeaway": "Test agent error recovery on tasks the model cannot answer from memory, otherwise parametric knowledge can make recovery look better than it is."
+  },
+  {
+   "id": "f37c2935d12da488",
+   "title": "Bypass, Dampen, or Amplify: The Turn-Start Reset for Mechanistic Control of Interrupted Generation",
+   "url": "https://arxiv.org/abs/2612.47611",
+   "source": "arXiv cs.AI",
+   "kind": "paper",
+   "published": "2026-12-30T02:39:57+00:00",
+   "topics": [
+    "AI and ML",
+    "AI research"
+   ],
+   "relevance": 8,
+   "summary": "The authors identify a localised internal shift, the Turn-Start Reset, that explains why interrupted generation both breaks drafts when a turn is closed and stalls task switching when it stays open. Steering a handful of middle layers or heads restores control, and the resulting Bypass, Dampen and Amplify modes yield measurable gains on agent coding tasks and user-edit tasks across many models.",
+   "takeaway": "Turn boundaries in chat and agent harnesses are not neutral: post-training changes how models internally treat a new turn, so harness design choices can materially change agent behaviour."
+  },
+  {
+   "id": "5d57a4de6489405d",
+   "title": "Once the Model Reasons, Multi-Agent Structure Adds Little over Majority Voting",
+   "url": "https://arxiv.org/abs/2612.47592",
+   "source": "arXiv cs.MA",
+   "kind": "paper",
+   "published": "2026-12-30T02:14:42+00:00",
+   "topics": [
+    "AI research",
+    "AI and ML"
+   ],
+   "relevance": 8,
+   "summary": "The authors vary the reasoning effort of one model and compare multi-agent structures against simple majority voting at equal call budgets. Once effort is moderate or higher, no tested structure reliably beats voting on maths or multi-hop QA, and role specialisation gives no reliable advantage. The paper also shows that within-question randomness bounds what selecting among samples can gain, and a single-agent pilot predicts the full experiment well.",
+   "takeaway": "At a fixed call budget, improving the model's reasoning effort or using majority voting often matches elaborate multi-agent coordination, so test the simple baseline first."
+  }
+ ]
+}
